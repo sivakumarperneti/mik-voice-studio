@@ -844,13 +844,30 @@
           const res = await fetch(sampleUrl);
           if (!res.ok) throw new Error('No built-in sample clip for this supporting group yet.');
           const blob = await res.blob();
-          state.lastBlob = blob;
-          state.lastFilename = `${voice.id}_sample.mp3`;
+          const mod = currentMod();
+          let playBlob = blob;
+          if (mod.id !== 'natural' && A.applyDspModulation) {
+            try {
+              const ab = await blob.arrayBuffer();
+              const ac = new (window.AudioContext || window.webkitAudioContext)();
+              const decoded = await ac.decodeAudioData(ab.slice(0));
+              const modulated = await A.applyDspModulation(decoded, currentDsp(), {
+                flowMode: false,
+                useModTable: true,
+                modulationId: mod.id,
+                intensity: state.intensity
+              });
+              playBlob = A.audioBufferToWavBlob(modulated);
+              try { ac.close(); } catch {}
+            } catch {}
+          }
+          state.lastBlob = playBlob;
+          state.lastFilename = `${voice.id}_${mod.id}_sample.wav`;
           $('downloadWavBtn').disabled = false;
-          $('statusText').textContent = `Playing built-in Telugu sample · ${voice.name}`;
+          $('statusText').textContent = `Playing sample · ${voice.name} (${mod.label})`;
           startWaveformAnim(true);
           const el = A.playBlobReliable(
-            blob,
+            playBlob,
             () => {
               state.isPlaying = false;
               $('stopBtn').disabled = true;

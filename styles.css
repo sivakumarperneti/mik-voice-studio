@@ -59,6 +59,34 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Global GTK3 / WebKit2 dark control reset — eliminates ALL whitish native backdrops under white text! */
+button,
+input:not([type="range"]):not([type="checkbox"]),
+select,
+textarea {
+  -webkit-appearance: none;
+  appearance: none;
+  color-scheme: dark;
+  background-color: var(--surface-2);
+  color: var(--text);
+}
+[data-theme="light"] button,
+[data-theme="light"] input:not([type="range"]):not([type="checkbox"]),
+[data-theme="light"] select,
+[data-theme="light"] textarea {
+  color-scheme: light;
+}
+audio.native-player {
+  color-scheme: dark;
+  background: #13161e;
+  border: 1px solid #272d3d;
+  border-radius: 8px;
+}
+[data-theme="light"] audio.native-player {
+  color-scheme: light;
+  background: #eef0f4;
+}
+
 .studio-shell {
   min-height: 100vh;
   display: flex;
@@ -247,9 +275,9 @@ body.embed-mode .console-grid { grid-template-columns: 260px 1fr; }
 }
 
 .link-btn {
-  background: none;
+  background-color: transparent !important;
   border: 0;
-  color: var(--amber);
+  color: var(--amber) !important;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -275,19 +303,19 @@ body.embed-mode .console-grid { grid-template-columns: 260px 1fr; }
 }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-primary {
-  background: var(--amber);
-  color: #111318;
+  background-color: var(--amber) !important;
+  color: #111318 !important;
 }
 .btn-primary:hover:not(:disabled) {
-  background: var(--amber-hover);
+  background-color: var(--amber-hover) !important;
   transform: translateY(-1px);
 }
 .btn-ghost {
-  background: var(--surface-2);
-  color: var(--text);
-  border-color: var(--border);
+  background-color: var(--surface-2) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
 }
-.btn-ghost:hover:not(:disabled) { border-color: var(--border-strong); }
+.btn-ghost:hover:not(:disabled) { border-color: var(--border-strong) !important; }
 .btn-lg { padding: 10px 20px; font-size: 14px; }
 .btn-sm { padding: 6px 11px; font-size: 12px; }
 .btn-xs { padding: 4px 8px; font-size: 11px; }
@@ -552,8 +580,8 @@ body.embed-mode .console-grid { grid-template-columns: 260px 1fr; }
 
 .mod-pad {
   border: 1px solid var(--border);
-  background: var(--bg-elevated);
-  color: var(--text);
+  background-color: var(--bg-elevated) !important;
+  color: var(--text) !important;
   border-radius: 10px;
   padding: 9px 8px;
   cursor: pointer;

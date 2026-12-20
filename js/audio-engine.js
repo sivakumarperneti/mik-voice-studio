@@ -246,10 +246,27 @@
       ? tightenFlowSilence(rawBuffer, Math.max(35, dsp.pauseMs || 65))
       : rawBuffer;
 
-    // Gentle pitch-rate offset in offline render for unmistakable age/emotion color
+    const k = Math.max(0.15, Math.min(1.0, Number(options.intensity || 0.85)));
+    const modId = options.modulationId || 'natural';
+    // Unmistakable, natural Web Audio modulation deltas (used whenever server hasn't already run ffmpeg!)
+    const MOD_WEB = {
+      natural:    { st:  0.0, rate: 1.00, vol: 1.00, low:  0.0, mid: 0.0, high:  0.0, hp:   0, trF: 0.0, trD: 0.0,  breath: 0.0 },
+      angry:      { st:  1.1, rate: 1.10, vol: 1.28, low: -1.5, mid: 5.0, high:  2.4, hp: 120, trF: 0.0, trD: 0.0,  breath: 0.0 },
+      yelling:    { st:  2.4, rate: 1.15, vol: 1.48, low: -3.0, mid: 6.5, high:  3.8, hp: 180, trF: 0.0, trD: 0.0,  breath: 0.04 },
+      smiling:    { st:  1.4, rate: 1.05, vol: 1.12, low: -1.0, mid: 2.2, high:  4.0, hp:   0, trF: 0.0, trD: 0.0,  breath: 0.0 },
+      weeping:    { st: -1.1, rate: 0.87, vol: 0.72, low:  1.8, mid: -1.0, high: -1.8, hp:   0, trF: 5.4, trD: 0.30, breath: 0.24 },
+      whispering: { st: -0.5, rate: 0.90, vol: 0.44, low: -9.5, mid: 2.0, high:  6.0, hp: 320, trF: 0.0, trD: 0.0,  breath: 0.46 },
+      sad:        { st: -1.8, rate: 0.87, vol: 0.72, low:  3.0, mid: -1.2, high: -4.2, hp:   0, trF: 3.2, trD: 0.08, breath: 0.08 },
+      excited:    { st:  2.1, rate: 1.16, vol: 1.26, low: -1.2, mid: 3.0, high:  4.2, hp:   0, trF: 0.0, trD: 0.0,  breath: 0.0 },
+      fearful:    { st:  1.6, rate: 1.13, vol: 0.84, low: -3.5, mid: 2.4, high:  2.5, hp: 160, trF: 8.4, trD: 0.22, breath: 0.16 },
+      commanding: { st: -2.1, rate: 0.93, vol: 1.28, low:  5.2, mid: 2.5, high:  0.8, hp:   0, trF: 0.0, trD: 0.0,  breath: 0.0 }
+    };
+    const m = MOD_WEB[modId] || MOD_WEB.natural;
+    const effSt = options.useModTable ? (m.st * k) : (dsp.pitchSemitones || 0);
+    const effRate = options.useModTable ? (1 + (m.rate - 1) * k) : 1.0;
     const playbackFactor = options.skipPitchShift
       ? 1.0
-      : Math.max(0.76, Math.min(1.36, Math.pow(2, (dsp.pitchSemitones || 0) * 0.42 / 12)));
+      : Math.max(0.76, Math.min(1.36, Math.pow(2, effSt / 12) * effRate));
 
     const outLength = Math.max(256, Math.ceil(trimmed.length / playbackFactor) + Math.floor(sr * 0.08));
     const offline = new OfflineAudioContext(trimmed.numberOfChannels, outLength, sr);
@@ -260,26 +277,34 @@
 
     let node = src;
 
+    if (options.useModTable && m.hp > 0) {
+      const hp = offline.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = m.hp;
+      node.connect(hp);
+      node = hp;
+    }
+
     // 3-band voice coloration EQ
     const low = offline.createBiquadFilter();
     low.type = 'lowshelf';
-    low.frequency.value = 230;
-    low.gain.value = Math.max(-12, Math.min(12, dsp.lowGain || 0));
+    low.frequency.value = 220;
+    low.gain.value = Math.max(-14, Math.min(12, options.useModTable ? m.low * k : (dsp.lowGain || 0)));
     node.connect(low);
     node = low;
 
     const mid = offline.createBiquadFilter();
     mid.type = 'peaking';
-    mid.frequency.value = 1550;
+    mid.frequency.value = 1600;
     mid.Q.value = 1.1;
-    mid.gain.value = Math.max(-8, Math.min(10, dsp.midGain || 0));
+    mid.gain.value = Math.max(-10, Math.min(12, options.useModTable ? m.mid * k : (dsp.midGain || 0)));
     node.connect(mid);
     node = mid;
 
     const high = offline.createBiquadFilter();
     high.type = 'highshelf';
     high.frequency.value = 3900;
-    high.gain.value = Math.max(-10, Math.min(12, dsp.highGain || 0));
+    high.gain.value = Math.max(-10, Math.min(12, options.useModTable ? m.high * k : (dsp.highGain || 0)));
     node.connect(high);
     node = high;
 
@@ -305,12 +330,14 @@
     // Tremolo / emotional vibrato (weeping, fearful, elder voices)
     const modGain = offline.createGain();
     modGain.gain.value = 1.0;
-    if ((dsp.tremoloDepth || 0) > 0.02 && (dsp.tremoloFreq || 0) > 0.5) {
+    const tFreq = options.useModTable ? m.trF : (dsp.tremoloFreq || 0);
+    const tDepth = options.useModTable ? (m.trD * k) : (dsp.tremoloDepth || 0);
+    if (tDepth > 0.02 && tFreq > 0.5) {
       const lfo = offline.createOscillator();
       const lfoGain = offline.createGain();
       lfo.type = 'sine';
-      lfo.frequency.value = dsp.tremoloFreq;
-      lfoGain.gain.value = Math.min(0.32, dsp.tremoloDepth * 0.7);
+      lfo.frequency.value = tFreq;
+      lfoGain.gain.value = Math.min(0.36, tDepth);
       lfo.connect(lfoGain);
       lfoGain.connect(modGain.gain);
       lfo.start(0);
@@ -319,7 +346,8 @@
     node = modGain;
 
     // Subtle airy breath texture for whispering / weeping
-    if ((dsp.breath || 0) > 0.18) {
+    const bAmt = options.useModTable ? (m.breath * k) : (dsp.breath || 0);
+    if (bAmt > 0.14) {
       const noiseBuf = offline.createBuffer(1, outLength, sr);
       const ch = noiseBuf.getChannelData(0);
       for (let i = 0; i < outLength; i++) ch[i] = (Math.random() * 2 - 1) * 0.45;
@@ -327,10 +355,10 @@
       noise.buffer = noiseBuf;
       const bp = offline.createBiquadFilter();
       bp.type = 'bandpass';
-      bp.frequency.value = 3200;
-      bp.Q.value = 0.8;
+      bp.frequency.value = 3400;
+      bp.Q.value = 0.7;
       const nGain = offline.createGain();
-      nGain.gain.value = Math.min(0.06, (dsp.breath - 0.16) * 0.09);
+      nGain.gain.value = Math.min(0.08, (bAmt - 0.12) * 0.11);
       noise.connect(bp);
       bp.connect(nGain);
       nGain.connect(offline.destination);
@@ -338,7 +366,9 @@
     }
 
     const master = offline.createGain();
-    master.gain.value = Math.max(0.35, Math.min(1.45, dsp.volume || 1.0));
+    master.gain.value = options.useModTable
+      ? Math.max(0.32, Math.min(1.55, 1 + (m.vol - 1) * k))
+      : Math.max(0.35, Math.min(1.45, dsp.volume || 1.0));
     node.connect(master);
     master.connect(offline.destination);
 
@@ -467,9 +497,9 @@
         const ab = base64ToArrayBuffer(audioB64);
         const ctx = getAudioContext();
         const decoded = await ctx.decodeAudioData(ab.slice(0));
-        const finalBuf = params.humanMode !== false
-          ? decoded
-          : await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode, skipPitchShift: true });
+        const finalBuf = params.modulation && params.modulation.id !== 'natural'
+          ? await applyDspModulation(decoded, params.dsp, { flowMode: false, useModTable: true, modulationId: params.modulation.id, intensity: params.intensity })
+          : decoded;
         return { buffer: finalBuf, blob: audioBufferToWavBlob(finalBuf), engine: `sarvam-${att.model}:${att.body.speaker}` };
       }
       const errBody = await res.text().catch(() => '');
@@ -527,9 +557,9 @@
     const wavBlobRaw = pcm16ToWavBlob(pcmAb, 24000, 1);
     const ctx = getAudioContext();
     const decoded = await ctx.decodeAudioData(await wavBlobRaw.arrayBuffer());
-    const finalBuf = params.humanMode !== false
-      ? decoded
-      : await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode, skipPitchShift: true });
+    const finalBuf = params.modulation && params.modulation.id !== 'natural'
+      ? await applyDspModulation(decoded, params.dsp, { flowMode: false, useModTable: true, modulationId: params.modulation.id, intensity: params.intensity })
+      : decoded;
     return { buffer: finalBuf, blob: audioBufferToWavBlob(finalBuf), engine: `gemini-2.5-tts:${voiceName}` };
   }
 
@@ -557,9 +587,9 @@
     const ab = await res.arrayBuffer();
     const ctx = getAudioContext();
     const decoded = await ctx.decodeAudioData(ab.slice(0));
-    const finalBuf = params.humanMode !== false
-      ? decoded
-      : await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode, skipPitchShift: true });
+    const finalBuf = params.modulation && params.modulation.id !== 'natural'
+      ? await applyDspModulation(decoded, params.dsp, { flowMode: false, useModTable: true, modulationId: params.modulation.id, intensity: params.intensity })
+      : decoded;
     return { buffer: finalBuf, blob: audioBufferToWavBlob(finalBuf), engine: 'azure-neural-te-IN' };
   }
 
@@ -605,9 +635,9 @@
     const ab = base64ToArrayBuffer(data.audioContent);
     const ctx = getAudioContext();
     const decoded = await ctx.decodeAudioData(ab.slice(0));
-    const finalBuf = params.humanMode !== false
-      ? decoded
-      : await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode, skipPitchShift: true });
+    const finalBuf = params.modulation && params.modulation.id !== 'natural'
+      ? await applyDspModulation(decoded, params.dsp, { flowMode: false, useModTable: true, modulationId: params.modulation.id, intensity: params.intensity })
+      : decoded;
     return { buffer: finalBuf, blob: audioBufferToWavBlob(finalBuf), engine: `google:${usedName}` };
   }
 
@@ -639,9 +669,9 @@
     const ab = await res.arrayBuffer();
     const ctx = getAudioContext();
     const decoded = await ctx.decodeAudioData(ab.slice(0));
-    const finalBuf = params.humanMode !== false
-      ? decoded
-      : await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode });
+    const finalBuf = params.modulation && params.modulation.id !== 'natural'
+      ? await applyDspModulation(decoded, params.dsp, { flowMode: false, useModTable: true, modulationId: params.modulation.id, intensity: params.intensity })
+      : decoded;
     return { buffer: finalBuf, blob: audioBufferToWavBlob(finalBuf), engine: 'elevenlabs-multilingual-v2' };
   }
 
@@ -717,10 +747,18 @@
             const ab = await blob.arrayBuffer();
             const ctx = getAudioContext();
             const decoded = await ctx.decodeAudioData(ab.slice(0));
+            const processed = params.modulation && params.modulation.id !== 'natural'
+              ? await applyDspModulation(decoded, params.dsp, {
+                  flowMode: false,
+                  useModTable: true,
+                  modulationId: params.modulation.id,
+                  intensity: params.intensity
+                })
+              : decoded;
             resolve({
-              buffer: decoded,
-              blob,
-              engine: `built-in-sample:${params.voice.categoryId}`,
+              buffer: processed,
+              blob: audioBufferToWavBlob(processed),
+              engine: `built-in-sample:${params.voice.categoryId}:${params.modulation.id}`,
               isPreviewOnly: true
             });
             return;
@@ -993,6 +1031,7 @@
     playAudioBuffer,
     stopAll,
     getAnalyserData,
+    applyDspModulation,
     audioBufferToWavBlob,
     stitchBuffers,
     listBrowserTeluguVoices

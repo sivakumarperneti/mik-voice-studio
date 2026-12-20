@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
 
 APP_NAME = "MIK voice studio"
-VERSION = "1.5.0"
+VERSION = "1.6.0"
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT_DIR / "assets" / "voices.json"
@@ -496,6 +496,8 @@ def apply_ffmpeg_dsp(
     human_mode: bool = True,
     age_sculpt: Optional[Dict[str, Any]] = None,
     gender_shift_from_female: bool = False,
+    modulation_id: str = "natural",
+    intensity: float = 0.85,
 ) -> None:
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
@@ -507,86 +509,87 @@ def apply_ffmpeg_dsp(
     base_pr = float(sculpt.get("pitchRatio", 1.0))
     if gender_shift_from_female:
         # Google Translate TTS te-IN only has a ~220 Hz female base voice — map male characters into authentic ~100–140 Hz!
-        pitch_ratio = max(0.44, min(0.68, base_pr * 0.57))
+        age_pitch = max(0.44, min(0.68, base_pr * 0.57))
         formant_mode = "shifted"
     else:
-        pitch_ratio = max(0.76, min(1.42, base_pr))
+        age_pitch = max(0.76, min(1.42, base_pr))
         formant_mode = str(sculpt.get("formant", "preserved"))
-    tempo = max(0.80, min(1.18, float(sculpt.get("tempo", 1.0))))
+    age_tempo = max(0.80, min(1.18, float(sculpt.get("tempo", 1.0))))
     low_db = float(sculpt.get("lowDb", 0.0)) + (2.5 if gender_shift_from_female else 0.0)
     mid_db = float(sculpt.get("midDb", 0.0))
     high_db = float(sculpt.get("highDb", 0.0))
+    hp_hz = int(sculpt.get("highpassHz", 0) or 0)
 
-    # Clean Studio Age-Authentic Sculpting (NO robotic distortion, NO fake tremolo, NO white-noise hiss!)
-    # Uses ffmpeg rubberband so 8–10 yr Bujji genuinely sounds like a child, 50–60 yr mature, 70+ elder.
-    if human_mode:
-        af_parts: List[str] = ["aresample=24000"]
-        vt_scale = float(sculpt.get("vocalTractScale", 1.0))
-        hp_hz = int(sculpt.get("highpassHz", 0) or 0)
-        if formant_mode == "child" and not gender_shift_from_female:
-            # TRUE 8-10 yr child vocal tract scaling:
-            # Shifts BOTH F0 AND every vocal-tract formant (F1/F2/F3/F4) proportionally via asetrate
-            # + removes adult chest boom (highpass 235 Hz) + restores lively child speaking tempo!
-            scale = max(1.18, min(1.36, vt_scale if vt_scale > 1.05 else pitch_ratio))
-            comp_tempo = max(0.72, min(1.15, tempo / scale))
-            af_parts.append(f"asetrate={int(sr * scale)},aresample={sr},atempo={comp_tempo:.3f}")
-            if hp_hz > 80:
-                af_parts.append(f"highpass=f={hp_hz}")
-            af_parts.append("equalizer=f=3200:width_type=o:width=1.4:g=3.0")
-            af_parts.append("equalizer=f=5200:width_type=o:width=1.5:g=2.2")
-        elif abs(pitch_ratio - 1.0) > 0.015 or abs(tempo - 1.0) > 0.015:
-            rb_formant = "shifted" if formant_mode == "shifted" else "preserved"
-            af_parts.append(f"rubberband=pitch={pitch_ratio:.3f}:tempo={tempo:.3f}:formant={rb_formant}:pitchq=quality:window=short")
-            if hp_hz > 80:
-                af_parts.append(f"highpass=f={hp_hz}")
-        if abs(low_db) > 0.3 and formant_mode != "child":
-            af_parts.append(f"equalizer=f=180:width_type=o:width=1.3:g={low_db:.1f}")
-        if abs(mid_db) > 0.3:
-            af_parts.append(f"equalizer=f=1800:width_type=o:width=1.4:g={mid_db:.1f}")
-        if abs(high_db) > 0.3 and formant_mode != "child":
-            af_parts.append(f"equalizer=f=4200:width_type=o:width=1.4:g={high_db:.1f}")
-        af_parts.append("loudnorm=I=-16:TP=-1.5:LRA=11")
-        cmd = [ffmpeg, "-y", "-i", str(in_path), "-ar", str(sr), "-ac", "1", "-af", ",".join(af_parts), str(out_path)]
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
-        if res.returncode != 0 or not out_path.exists() or out_path.stat().st_size < 200:
-            subprocess.run([ffmpeg, "-y", "-i", str(in_path), "-ar", str(sr), "-ac", "1", "-af", "aresample=24000,loudnorm=I=-16:TP=-1.5:LRA=11", str(out_path)], capture_output=True, timeout=30)
-        return
+    # Clear, unmistakable, natural studio modulation deltas (scaled by intensity 0..1)
+    k = max(0.15, min(1.0, float(intensity)))
+    MOD_STUDIO = {
+        "natural":    {"st":  0.0, "tp": 1.00, "vol":  0.0, "low":  0.0, "mid": 0.0, "high":  0.0, "hp":   0, "tr_f": 0.0, "tr_d": 0.0,  "echo": False},
+        "angry":      {"st":  1.1, "tp": 1.12, "vol":  2.5, "low": -1.0, "mid": 4.8, "high":  2.2, "hp": 120, "tr_f": 0.0, "tr_d": 0.0,  "echo": False},
+        "yelling":    {"st":  2.5, "tp": 1.18, "vol":  4.5, "low": -2.5, "mid": 6.0, "high":  3.5, "hp": 180, "tr_f": 0.0, "tr_d": 0.0,  "echo": True},
+        "smiling":    {"st":  1.4, "tp": 1.06, "vol":  1.0, "low": -1.0, "mid": 2.2, "high":  3.8, "hp":   0, "tr_f": 0.0, "tr_d": 0.0,  "echo": False},
+        "weeping":    {"st": -1.1, "tp": 0.86, "vol": -3.5, "low":  1.5, "mid": -1.0, "high": -1.8, "hp":   0, "tr_f": 5.4, "tr_d": 0.30, "echo": False},
+        "whispering": {"st": -0.5, "tp": 0.90, "vol": -7.5, "low": -9.0, "mid": 2.0, "high":  6.0, "hp": 320, "tr_f": 0.0, "tr_d": 0.0,  "echo": False},
+        "sad":        {"st": -1.9, "tp": 0.86, "vol": -3.5, "low":  2.8, "mid": -1.2, "high": -4.2, "hp":   0, "tr_f": 3.2, "tr_d": 0.08, "echo": False},
+        "excited":    {"st":  2.2, "tp": 1.18, "vol":  2.2, "low": -1.2, "mid": 2.8, "high":  4.2, "hp":   0, "tr_f": 0.0, "tr_d": 0.0,  "echo": False},
+        "fearful":    {"st":  1.6, "tp": 1.14, "vol": -2.0, "low": -3.5, "mid": 2.2, "high":  2.4, "hp": 160, "tr_f": 8.4, "tr_d": 0.22, "echo": False},
+        "commanding": {"st": -2.2, "tp": 0.93, "vol":  2.5, "low":  5.0, "mid": 2.4, "high":  0.8, "hp":   0, "tr_f": 0.0, "tr_d": 0.0,  "echo": False},
+    }
+    md = MOD_STUDIO.get(modulation_id, MOD_STUDIO["natural"])
+    mod_pitch = math.pow(2.0, (md["st"] * k) / 12.0)
+    mod_tempo = 1.0 + (md["tp"] - 1.0) * k
+    final_tempo = max(0.72, min(1.38, age_tempo * mod_tempo))
+    total_low = low_db + md["low"] * k
+    total_mid = mid_db + md["mid"] * k
+    total_high = high_db + md["high"] * k
+    final_hp = max(hp_hz, int(md["hp"] * k) if md["hp"] else 0)
+    vol_db = md["vol"] * k
 
-    filters: List[str] = []
+    af_parts: List[str] = ["aresample=24000"]
 
-    if not skip_pitch and abs(dsp["pitchSemitones"]) > 0.25:
-        ratio = max(0.75, min(1.38, math.pow(2.0, dsp["pitchSemitones"] * 0.48 / 12.0)))
-        comp_tempo = max(0.5, min(2.0, 1.0 / ratio))
-        filters.append(f"asetrate={int(sr * ratio)}")
-        filters.append(f"aresample={sr}")
-        filters.append(f"atempo={comp_tempo:.3f}")
+    if formant_mode == "child" and not gender_shift_from_female:
+        # TRUE 8-10 yr child vocal tract scaling + modulation pitch!
+        vt_scale = float(sculpt.get("vocalTractScale", 1.35))
+        scale = max(1.18, min(1.42, vt_scale))
+        comp_tempo = max(0.65, min(1.25, final_tempo / scale))
+        af_parts.append(f"asetrate={int(sr * scale)},aresample={sr},atempo={comp_tempo:.3f}")
+        if abs(mod_pitch - 1.0) > 0.015:
+            af_parts.append(f"rubberband=pitch={mod_pitch:.3f}:tempo=1.000:formant=preserved:pitchq=quality:window=short")
+        if final_hp > 80:
+            af_parts.append(f"highpass=f={final_hp}")
+        af_parts.append("equalizer=f=3200:width_type=o:width=1.4:g=3.0")
+        af_parts.append("equalizer=f=5200:width_type=o:width=1.5:g=2.2")
     else:
-        filters.append(f"aresample={sr}")
+        final_pitch = max(0.42, min(1.55, age_pitch * mod_pitch))
+        if abs(final_pitch - 1.0) > 0.015 or abs(final_tempo - 1.0) > 0.015:
+            rb_formant = "shifted" if formant_mode == "shifted" else "preserved"
+            af_parts.append(f"rubberband=pitch={final_pitch:.3f}:tempo={final_tempo:.3f}:formant={rb_formant}:pitchq=quality:window=short")
+        if final_hp > 80:
+            af_parts.append(f"highpass=f={final_hp}")
 
-    if abs(dsp["lowGain"]) > 0.2:
-        filters.append(f"bass=g={dsp['lowGain']:.1f}:f=220")
-    if abs(dsp["midGain"]) > 0.2:
-        filters.append(f"equalizer=f=1550:width_type=o:width=1.4:g={dsp['midGain']:.1f}")
-    if abs(dsp["highGain"]) > 0.2:
-        filters.append(f"treble=g={dsp['highGain']:.1f}:f=3900")
-    if dsp["tremoloDepth"] > 0.03 and dsp["tremoloFreq"] > 0.5:
-        filters.append(f"tremolo=f={dsp['tremoloFreq']:.2f}:d={min(0.6, dsp['tremoloDepth']):.2f}")
+    if abs(total_low) > 0.3:
+        af_parts.append(f"equalizer=f=210:width_type=o:width=1.3:g={max(-14, min(12, total_low)):.1f}")
+    if abs(total_mid) > 0.3:
+        af_parts.append(f"equalizer=f=1650:width_type=o:width=1.4:g={max(-10, min(12, total_mid)):.1f}")
+    if abs(total_high) > 0.3:
+        af_parts.append(f"equalizer=f=4000:width_type=o:width=1.4:g={max(-10, min(12, total_high)):.1f}")
 
-    filters.append("acompressor=threshold=-20dB:ratio=3:attack=6:release=140")
-    if abs(dsp["volume"] - 1.0) > 0.03:
-        filters.append(f"volume={dsp['volume']:.2f}")
+    if md["tr_d"] > 0.02 and md["tr_f"] > 0.5:
+        depth = min(0.55, md["tr_d"] * k)
+        af_parts.append(f"tremolo=f={md['tr_f']:.2f}:d={depth:.2f}")
 
-    if flow_mode:
-        stop_dur = max(0.03, min(0.5, dsp["pauseMs"] / 1000.0))
-        filters.append(
-            f"silenceremove=start_periods=1:start_threshold=-40dB:stop_periods=-1:stop_duration={stop_dur:.3f}:stop_threshold=-38dB"
-        )
+    if md["echo"] and k > 0.4:
+        af_parts.append("aecho=0.8:0.65:42:0.18")
 
-    cmd = [ffmpeg, "-y", "-i", str(in_path), "-ar", str(sr), "-ac", "1", "-af", ",".join(filters), str(out_path)]
+    # Apply broadcast loudness FIRST, THEN apply intentional modulation volume offset (so Whisper stays truly soft & Yelling truly loud!)
+    af_parts.append("acompressor=threshold=-20dB:ratio=3:attack=6:release=140")
+    af_parts.append("loudnorm=I=-16:TP=-1.5:LRA=11")
+    if abs(vol_db) > 0.3:
+        af_parts.append(f"volume={vol_db:.1f}dB")
+
+    cmd = [ffmpeg, "-y", "-i", str(in_path), "-ar", str(sr), "-ac", "1", "-af", ",".join(af_parts), str(out_path)]
     res = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
     if res.returncode != 0 or not out_path.exists() or out_path.stat().st_size < 200:
-        # Fallback clean conversion
-        subprocess.run([ffmpeg, "-y", "-i", str(in_path), "-ar", str(sr), "-ac", "1", str(out_path)], capture_output=True, timeout=30)
+        subprocess.run([ffmpeg, "-y", "-i", str(in_path), "-ar", str(sr), "-ac", "1", "-af", "aresample=24000,loudnorm=I=-16:TP=-1.5:LRA=11", str(out_path)], capture_output=True, timeout=30)
 
 
 def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, Any]]:
@@ -667,6 +670,8 @@ def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, A
             human_mode=human_mode or is_real_human,
             age_sculpt=voice.get("ageSculpt"),
             gender_shift_from_female=is_single_female_preview,
+            modulation_id=mod_id,
+            intensity=intensity,
         )
         return out_wav.read_bytes(), engine_used, dsp
 
@@ -822,6 +827,7 @@ class MikHandler(SimpleHTTPRequestHandler):
                 self.send_header("X-MIK-Engine", engine)
                 self.send_header("X-MIK-Voice", str(payload.get("voiceId", "")))
                 self.send_header("X-MIK-Modulation", str(payload.get("modulation", "natural")))
+                self.send_header("X-MIK-Mod-Applied", "1")
                 self.end_headers()
                 self.wfile.write(wav_bytes)
             except Exception as e:
