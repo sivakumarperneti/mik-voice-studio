@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2.0.0" />
+  <link rel="stylesheet" href="styles.css?v=2.1.0" />
 </head>
 <body>
   <div id="app" class="studio-shell">
@@ -153,6 +153,10 @@
                 <span class="muted-xs">Natural cadence, zero awkward pauses</span>
               </div>
               <div class="composer-tools">
+                <select id="scriptLangSelect" class="select-sm" aria-label="Script language Telugu or Tinglish" title="Choose Telugu (Te) or Tinglish (Ti) script">
+                  <option value="te">Te · తెలుగు</option>
+                  <option value="ti">Ti · Tinglish</option>
+                </select>
                 <select id="dialectSelect" class="select-sm" aria-label="Andhra dialect flavor"></select>
                 <label class="switch-label" title="Bypass artificial pitch/tremolo/distortion DSP so real neural Telugu actors sound 100% human">
                   <input id="humanModeToggle" type="checkbox" checked />
@@ -437,9 +441,9 @@
           <div class="divider"></div>
           <h3>Linux Desktop App &amp; Local Server</h3>
           <p class="muted-sm">
-            Install the generated <code>mik-voice-studio_2.0.0_all.deb</code> package on Ubuntu/Debian/Mint to launch the native app with built-in REST API on <code>127.0.0.1:8787</code>, <strong>Sarvam Bulbul v3</strong>, <strong>Gemini 2.5 TTS (30 voices)</strong>, and <strong>Google Cloud Chirp 3 HD</strong>.
+            Install the generated <code>mik-voice-studio_2.1.0_all.deb</code> package on Ubuntu/Debian/Mint to launch the native app with built-in REST API on <code>127.0.0.1:8787</code>, <strong>Sarvam Bulbul v3</strong>, <strong>Gemini 2.5 TTS (30 voices)</strong>, and <strong>Google Cloud Chirp 3 HD</strong>.
           </p>
-          <pre class="code-box"><code>sudo dpkg -i mik-voice-studio_2.0.0_all.deb
+          <pre class="code-box"><code>sudo dpkg -i mik-voice-studio_2.1.0_all.deb
 # Optional for free neural Andhra Telugu voices on Linux:
 pip install edge-tts</code></pre>
         </div>
@@ -450,12 +454,12 @@ pip install edge-tts</code></pre>
     <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="js/voices.js?v=2.0.0"></script>
-  <script src="js/free-models.js?v=2.0.0"></script>
-  <script src="js/telugu-lexicon.js?v=2.0.0"></script>
-  <script src="js/telugu-prosody.js?v=2.0.0"></script>
-  <script src="js/audio-engine.js?v=2.0.0"></script>
-  <script src="js/integration.js?v=2.0.0"></script>
-  <script src="js/app.js?v=2.0.0"></script>
+  <script src="js/voices.js?v=2.1.0"></script>
+  <script src="js/free-models.js?v=2.1.0"></script>
+  <script src="js/telugu-lexicon.js?v=2.1.0"></script>
+  <script src="js/telugu-prosody.js?v=2.1.0"></script>
+  <script src="js/audio-engine.js?v=2.1.0"></script>
+  <script src="js/integration.js?v=2.1.0"></script>
+  <script src="js/app.js?v=2.1.0"></script>
 </body>
 </html>

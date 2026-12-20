@@ -41,6 +41,10 @@ def test_manifest() -> None:
     for c in cats:
         cv = [v for v in voices if v["categoryId"] == c["id"]]
         assert len(cv) >= 5, f"Category {c['id']} has only {len(cv)} voices (need >=5)"
+        sample_te = c.get("sample", "")
+        sample_ti = c.get("sampleTinglish", "")
+        assert "," in sample_te and any(p in sample_te for p in (".", "!", "?")), f"Missing proper punctuation in Te sample for {c['id']}: {sample_te}"
+        assert "," in sample_ti and any(p in sample_ti for p in (".", "!", "?")), f"Missing proper punctuation in Ti sample for {c['id']}: {sample_ti}"
 
     required_mods = {"natural", "angry", "yelling", "smiling", "weeping", "whispering", "sad", "excited", "fearful", "commanding"}
     actual_mods = {m["id"] for m in mods}
@@ -169,7 +173,7 @@ def test_telugu_engine() -> None:
 
 
 def test_deb() -> None:
-    deb = ROOT / "dist" / "mik-voice-studio_2.0.0_all.deb"
+    deb = ROOT / "dist" / "mik-voice-studio_2.1.0_all.deb"
     assert deb.exists() and deb.stat().st_size > 10000, f"Missing or tiny .deb: {deb}"
     info = subprocess.run(["dpkg-deb", "--info", str(deb)], capture_output=True, text=True)
     assert info.returncode == 0 and "Package: mik-voice-studio" in info.stdout

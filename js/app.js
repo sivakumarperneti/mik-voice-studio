@@ -17,6 +17,7 @@
     voiceId: V.MIK_VOICES[0].id,
     modulationId: 'natural',
     dialectId: 'coastal_andhra',
+    scriptLang: (localStorage.getItem('mik_script_lang_v1') === 'ti' ? 'ti' : 'te'),
     intensity: 0.85,
     flowMode: true,
     humanMode: true,
@@ -239,8 +240,32 @@
     renderAuditionPanel();
   }
 
+  function getDisplaySample(voice) {
+    if (!voice) return '';
+    return state.scriptLang === 'ti'
+      ? (voice.sampleTinglish || voice.sampleDialogue)
+      : voice.sampleDialogue;
+  }
+
+  /**
+   * Resolves the true Telugu TTS string even when the editor is showing Tinglish (Ti):
+   * exact default dialogues & quick phrases map losslessly to native punctuated Telugu!
+   */
+  function resolveTtsText(rawText, voice) {
+    const trimmed = String(rawText || '').trim();
+    if (!trimmed) return voice ? voice.sampleDialogue : '';
+    const vMatch = V.MIK_VOICES.find((v) => v.sampleTinglish && v.sampleTinglish.trim() === trimmed);
+    if (vMatch) return vMatch.sampleDialogue;
+    const pMatch = P.QUICK_PHRASES.find((p) => p.tinglish && p.tinglish.trim() === trimmed);
+    if (pMatch) return pMatch.text;
+    const sMatch = DEMO_SCENE_LINES.find((l) => l.tinglish && l.tinglish.trim() === trimmed);
+    if (sMatch) return sMatch.text;
+    return trimmed;
+  }
+
   function updateFlowAndCode() {
-    const raw = $('scriptInput').value.trim() || currentVoice().sampleDialogue;
+    const rawEditor = $('scriptInput').value.trim() || getDisplaySample(currentVoice());
+    const raw = resolveTtsText(rawEditor, currentVoice());
     const dsp = currentDsp();
     const flowText = P.normalizeTeluguFlow(raw, {
       flowMode: state.flowMode,
@@ -463,8 +488,9 @@
   }
 
   async function handleSynthesize(voiceOverrideArg) {
-    const rawText = $('scriptInput').value.trim() || currentVoice().sampleDialogue;
+    const rawEditor = $('scriptInput').value.trim() || getDisplaySample(currentVoice());
     const voice = currentVoice();
+    const rawText = resolveTtsText(rawEditor, voice);
     const mod = currentMod();
     const dialect = currentDialect();
     const dsp = currentDsp();
@@ -603,18 +629,24 @@
     return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
+  const DEMO_SCENE_LINES = [
+    { voiceId: 'bujji_01_bujji', modulationId: 'excited', text: 'అమ్మా, నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారండీ! నాన్నకు కూడా చూపించాలి.', tinglish: 'Ammaa, naaku eeroju schoollo Divya teacher bahumathi ichaarandee! Naannaku kooda choopinchaali.' },
+    { voiceId: 'amma_01_amma', modulationId: 'smiling', text: 'భలే చేశావు తల్లీ! ముందు చేతులు కడుక్కో, కోడలు వేడిగా టిఫిన్ సిద్ధం చేసింది.', tinglish: 'Bhale chesaavu thallee! Mundu chethulu kadukko, kodalu vedigaa tiffin siddham chesindi.' },
+    { voiceId: 'kodalu_01_kodalu', modulationId: 'natural', text: 'మామయ్యా, ఇదిగోండి వేడివేడి ఇడ్లీ. మీకు అల్లం చట్నీ వడ్డించనా?', tinglish: 'Maamayyaa, idigondi vedi-vedi idli. Meeku allam chutney vaddinchanaa?' },
+    { voiceId: 'nanna_01_nanna', modulationId: 'commanding', text: 'సరే కొడుకా, తిన్నాక సర్పంచ్ గారిని కలిసి రావాలి. టీ స్టాల్ బాబాయ్ దగ్గర అందరూ ఉంటారు.', tinglish: 'Sare kodukaa, thinnaaka sarpanch gaarini kalisi raavaali. Tea stall baabaayi daggara andaroo untaaru.' },
+    { voiceId: 'tea_stall_babai_01_tea_babai', modulationId: 'smiling', text: 'రాండి బాబూ, వేడి అల్లం టీ పోస్తాను! ఊరి సంగతులన్నీ ఇక్కడే తేలిపోతాయి.', tinglish: 'Raandi baaboo, vedi allam tea posthaanu! Oori sangathulanni ikkade thelipothaayi.' },
+    { voiceId: 'pakkinti_aunty_01_pakkinti_aunty', modulationId: 'whispering', text: 'ఓయమ్మా, నిన్న సాయంత్రం చంటి వీడియో వైరల్ అయిందట... నిజమేనా చెప్పు?', tinglish: 'Oyammaa, ninna saayanthram Chanti video viral ayindata... nijamenaa cheppu?' },
+    { voiceId: 'chanti_01_chanti', modulationId: 'excited', text: 'హాయ్ ఫ్రెండ్స్, నేను మీ చంటిని! మన ఊరి స్టార్టప్ కథ ఇవాళ రీల్‌లో ట్రెండింగ్ అయిపోయింది.', tinglish: 'Hi friends, nenu mee Chantini! Mana oori startup katha ivaala reello trending ayipoyindi.' },
+    { voiceId: 'sarpanch_01_sarpanch', modulationId: 'commanding', text: 'అందరూ శ్రద్ధగా వినండి! మన ఊరి స్కూల్ కోసం కొత్త భవనం కట్టించబోతున్నాం.', tinglish: 'Andaroo shraddhagaa vinandi! Mana oori school kosam kottha bhavanam kattinchabothunnaam.' }
+  ];
+
   // Scene Script — Default Main Village Cast Demo
   function loadDemoScene() {
-    state.scene = [
-      { voiceId: 'bujji_01_bujji', modulationId: 'excited', text: 'అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారండీ నాన్నకు కూడా చూపించాలి!' },
-      { voiceId: 'amma_01_amma', modulationId: 'smiling', text: 'భలే చేశావు తల్లీ ముందు చేతులు కడుక్కో కోడలు వేడిగా టిఫిన్ సిద్ధం చేసింది.' },
-      { voiceId: 'kodalu_01_kodalu', modulationId: 'natural', text: 'మామయ్యా ఇదిగోండి వేడివేడి ఇడ్లీ మీకు అల్లం చట్నీ వడ్డించనా?' },
-      { voiceId: 'nanna_01_nanna', modulationId: 'commanding', text: 'సరే కొడుకా తిన్నాక సర్పంచ్ గారిని కలిసి రావాలి టీ స్టాల్ బాబాయ్ దగ్గర అందరూ ఉంటారు.' },
-      { voiceId: 'tea_stall_babai_01_tea_babai', modulationId: 'smiling', text: 'రాండి బాబూ వేడి అల్లం టీ పోస్తాను ఊరి సంగతులన్నీ ఇక్కడే తేలిపోతాయి!' },
-      { voiceId: 'pakkinti_aunty_01_pakkinti_aunty', modulationId: 'whispering', text: 'ఓయమ్మా నిన్న సాయంత్రం చంటి వీడియో వైరల్ అయిందట నిజమేనా చెప్పు!' },
-      { voiceId: 'chanti_01_chanti', modulationId: 'excited', text: 'హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి స్టార్టప్ కథ ఇవాళ రీల్‌లో ట్రెండింగ్ అయిపోయింది!' },
-      { voiceId: 'sarpanch_01_sarpanch', modulationId: 'commanding', text: 'అందరూ శ్రద్ధగా వినండి మన ఊరి స్కూల్ కోసం కొత్త భవనం కట్టించబోతున్నాం!' }
-    ];
+    state.scene = DEMO_SCENE_LINES.map((l) => ({
+      voiceId: l.voiceId,
+      modulationId: l.modulationId,
+      text: state.scriptLang === 'ti' ? l.tinglish : l.text
+    }));
     renderSceneLines();
   }
 
@@ -911,6 +943,18 @@
     });
 
     // Composer
+    const langSel = $('scriptLangSelect');
+    if (langSel) {
+      langSel.value = state.scriptLang;
+      langSel.addEventListener('change', (e) => {
+        state.scriptLang = e.target.value === 'ti' ? 'ti' : 'te';
+        localStorage.setItem('mik_script_lang_v1', state.scriptLang);
+        $('scriptInput').value = getDisplaySample(currentVoice());
+        loadDemoScene();
+        updateFlowAndCode();
+        showToast(state.scriptLang === 'ti' ? 'Script: Ti (Tinglish — auto-converted to Telugu for TTS)' : 'Script: Te (తెలుగు)');
+      });
+    }
     $('dialectSelect').addEventListener('change', (e) => {
       state.dialectId = e.target.value;
       updateFlowAndCode();
@@ -929,13 +973,14 @@
     $('scriptInput').addEventListener('input', updateFlowAndCode);
     $('phraseBar').addEventListener('click', (e) => {
       if (e.target.id === 'loadSampleBtn') {
-        $('scriptInput').value = currentVoice().sampleDialogue;
+        $('scriptInput').value = getDisplaySample(currentVoice());
         updateFlowAndCode();
         return;
       }
       const pBtn = e.target.closest('[data-phrase-idx]');
       if (pBtn) {
-        $('scriptInput').value = P.QUICK_PHRASES[Number(pBtn.dataset.phraseIdx)].text;
+        const phr = P.QUICK_PHRASES[Number(pBtn.dataset.phraseIdx)];
+        $('scriptInput').value = state.scriptLang === 'ti' ? (phr.tinglish || phr.text) : phr.text;
         updateFlowAndCode();
       }
     });
@@ -1269,7 +1314,8 @@
     renderActiveVoiceBanner();
     renderModulationGrid();
     renderDialectsAndPhrases();
-    $('scriptInput').value = currentVoice().sampleDialogue;
+    $('scriptInput').value = getDisplaySample(currentVoice());
+    if ($('scriptLangSelect')) $('scriptLangSelect').value = state.scriptLang;
     loadDemoScene();
     bindEvents();
     updateFlowAndCode();

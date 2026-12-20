@@ -8,12 +8,36 @@
   'use strict';
 
   const QUICK_PHRASES = [
-    { label: 'Greeting (Andhra)', text: 'నమస్కారమండీ ఎలా ఉన్నారు అంతా బాగున్నారా!' },
-    { label: 'Urgent Call', text: 'అరేయ్ ఒక్క నిమిషం ఆగండి ఇటువైపు తొందరగా రండి!' },
-    { label: 'Warm Welcome', text: 'రాండి రాండి లోపలికి రాండి కాఫీ తాగుతూ మాట్లాడుకుందాం.' },
-    { label: 'Emotional Plea', text: 'దయచేసి నన్ను అపార్థం చేసుకోకండి నా పరిస్థితి ఒక్కసారి అర్థం చేసుకోండి.' },
-    { label: 'Angry Confront', text: 'ఇంకోసారి ఆ మాట అన్నావంటే బాగోదు నా మాట స్పష్టంగా విను!' },
-    { label: 'Hushed Secret', text: 'సైలెంట్‌గా ఉండండి ఎవరూ వినకుండా నెమ్మదిగా చెప్పాలి.' }
+    {
+      label: 'Greeting (Andhra)',
+      text: 'నమస్కారమండీ! ఎలా ఉన్నారు? అంతా బాగున్నారా?',
+      tinglish: 'Namaskaramandee! Elaa unnaaru? Anthaa baagunnaaraa?'
+    },
+    {
+      label: 'Urgent Call',
+      text: 'అరేయ్, ఒక్క నిమిషం ఆగండి! ఇటువైపు తొందరగా రండి.',
+      tinglish: 'Arey, okka nimisham aagandi! Ituvaipu thondaragaa randi.'
+    },
+    {
+      label: 'Warm Welcome',
+      text: 'రాండి, రాండి... లోపలికి రాండి! కాఫీ తాగుతూ మాట్లాడుకుందాం.',
+      tinglish: 'Raandi, raandi... lopaliki raandi! Coffee thaaguthoo maatlaadukundaam.'
+    },
+    {
+      label: 'Emotional Plea',
+      text: 'దయచేసి, నన్ను అపార్థం చేసుకోకండి! నా పరిస్థితి ఒక్కసారి అర్థం చేసుకోండి.',
+      tinglish: 'Dayachesi, nannu apaardham chesukokandi! Naa paristhithi okkasaari ardham chesukondi.'
+    },
+    {
+      label: 'Angry Confront',
+      text: 'ఇంకోసారి ఆ మాట అన్నావంటే, బాగోదు! నా మాట స్పష్టంగా విను.',
+      tinglish: 'Inkosaari aa maata annaavante, baagodu! Naa maata spashtangaa vinu.'
+    },
+    {
+      label: 'Hushed Secret',
+      text: 'సైలెంట్‌గా ఉండండి... ఎవరూ వినకుండా, నెమ్మదిగా చెప్పాలి.',
+      tinglish: 'Silent-gaa undandi... evaroo vinakundaa, nemmadigaa cheppaali.'
+    }
   ];
 
   const COMMON_ABBREVIATIONS = [

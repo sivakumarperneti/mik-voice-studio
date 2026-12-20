@@ -154,7 +154,8 @@
       groupTier: 'main',
       accent: '#F472B6',
       baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'pavithra', google: 'te-IN-Standard-A' },
-      sample: 'అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!'
+      sample: 'అమ్మా, నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు! నాన్నమ్మకు కూడా చూపించాలి.',
+      sampleTinglish: 'Ammaa, naaku eeroju schoollo Divya teacher bahumathi ichaaru! Naannammaku kooda choopinchaali.'
     },
     {
       id: 'kodalu',
@@ -166,7 +167,8 @@
       groupTier: 'main',
       accent: '#FB923C',
       baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'meera', google: 'te-IN-Wavenet-A' },
-      sample: 'అత్తయ్యా వేడివేడిగా కాఫీ పెట్టాను మీరు కూడా మామయ్యతో కలిసి తాగండి నేను టిఫిన్ సిద్ధం చేస్తాను.'
+      sample: 'అత్తయ్యా, వేడివేడిగా కాఫీ పెట్టాను. మీరు కూడా మామయ్యతో కలిసి తాగండి... నేను టిఫిన్ సిద్ధం చేస్తాను.',
+      sampleTinglish: 'Atthayyaa, vedi-vedigaa coffee pettaanu. Meeru kooda maamayyatho kalisi thaagandi... nenu tiffin siddham chesthaanu.'
     },
     {
       id: 'koduku',
@@ -178,7 +180,8 @@
       groupTier: 'main',
       accent: '#F5A623',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'amol', google: 'te-IN-Wavenet-B' },
-      sample: 'అమ్మా నాన్నా మీరు ఏం కంగారు పడకండి నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి సర్పంచ్ గారిని కలిసి ఇప్పుడే వస్తాను.'
+      sample: 'అమ్మా, నాన్నా... మీరు ఏం కంగారు పడకండి. నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి, సర్పంచ్ గారిని కలిసి, ఇప్పుడే వస్తాను.',
+      sampleTinglish: 'Ammaa, naannaa... meeru em kangaaru padakandi. Nenu tea stall baabaayi daggariki velli, sarpanch gaarini kalisi, ippude vasthaanu.'
     },
     {
       id: 'amma',
@@ -190,7 +193,8 @@
       groupTier: 'main',
       accent: '#F59E0B',
       baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'arfa', google: 'te-IN-Wavenet-A' },
-      sample: 'అరేయ్ కొడుకా పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా కోడలు వేడిగా ఇడ్లీ చేసింది తిని వెళ్లు.'
+      sample: 'అరేయ్ కొడుకా, పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా! కోడలు వేడిగా ఇడ్లీ చేసింది, తిని వెళ్లు.',
+      sampleTinglish: 'Arey kodukaa, poddunne khaali kaduputho bayatiki vellaku raa! Kodalu vedigaa idli chesindi, thini vellu.'
     },
     {
       id: 'nanna',
@@ -202,7 +206,8 @@
       groupTier: 'main',
       accent: '#EAB308',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arjun', google: 'te-IN-Standard-B' },
-      sample: 'చూడు నాన్నా ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది జాగ్రత్తగా మాట్లాడు.'
+      sample: 'చూడు నాన్నా, ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది. జాగ్రత్తగా మాట్లాడు.',
+      sampleTinglish: 'Choodu naannaa, oorilo andaritho manchigaa untene mana kutumbaaniki gauravam nilabaduthundi. Jaagratthagaa maatlaadu.'
     },
     {
       id: 'tea_stall_babai',
@@ -214,7 +219,8 @@
       groupTier: 'main',
       accent: '#D97706',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'amol', google: 'te-IN-Standard-B' },
-      sample: 'రాండి బాబూ వేడివేడి అల్లం టీ పోస్తాను ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి చెప్పండి ఏంటి సంగతి!'
+      sample: 'రాండి బాబూ, వేడివేడి అల్లం టీ పోస్తాను! ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి... చెప్పండి, ఏంటి సంగతి?',
+      sampleTinglish: 'Raandi baaboo, vedi-vedi allam tea posthaanu! Oori visheshaalanni ikkade thelipothaayi... cheppandi, enti sangathi?'
     },
     {
       id: 'sarpanch',
@@ -226,7 +232,8 @@
       groupTier: 'main',
       accent: '#10B981',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arjun', google: 'te-IN-Wavenet-B' },
-      sample: 'మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి ఈరోజు సాయంత్రం పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి.'
+      sample: 'మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి. ఈరోజు సాయంత్రం, పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి!',
+      sampleTinglish: 'Mana oori abhivruddhiki prathi okkaroo sahakarinchaali. Eeroju saayanthram, panchaayathi daggara andaroo thappakundaa kalavandi!'
     },
     {
       id: 'divya_teacher',
@@ -238,7 +245,8 @@
       groupTier: 'main',
       accent: '#14B8A6',
       baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'maitreyi', google: 'te-IN-Wavenet-A' },
-      sample: 'పిల్లలూ అందరూ శ్రద్ధగా వినండి ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది బుజ్జీ నువ్వు ముందు వరుసలో కూర్చో.'
+      sample: 'పిల్లలూ, అందరూ శ్రద్ధగా వినండి! ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది. బుజ్జీ, నువ్వు ముందు వరుసలో కూర్చో.',
+      sampleTinglish: 'Pillaloo, andaroo shraddhagaa vinandi! Eeroju paatham chaalaa aasakthikarangaa untundi. Bujjee, nuvvu mundu varusalo koorcho.'
     },
     {
       id: 'chanti',
@@ -250,7 +258,8 @@
       groupTier: 'main',
       accent: '#38BDF8',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arvind', google: 'te-IN-Wavenet-B' },
-      sample: 'హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది ఫాలో కొట్టండి!'
+      sample: 'హాయ్ ఫ్రెండ్స్, నేను మీ చంటిని! మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది... వెంటనే ఫాలో కొట్టండి!',
+      sampleTinglish: 'Hi friends, nenu mee Chantini! Mana oori business idea eeroju reello viral ayipoyindi... ventane follow kottandi!'
     },
     {
       id: 'pakkinti_aunty',
@@ -262,7 +271,8 @@
       groupTier: 'main',
       accent: '#EC4899',
       baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'meera', google: 'te-IN-Wavenet-A' },
-      sample: 'ఓయమ్మా నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా చెవిలో చెప్తాను ఎవరికీ చెప్పకండి అసలు ఆ విషయం విని షాకైపోయా!'
+      sample: 'ఓయమ్మా, నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా? చెవిలో చెప్తాను, ఎవరికీ చెప్పకండి... అసలు ఆ విషయం విని షాకైపోయా!',
+      sampleTinglish: 'Oyammaa, ninna saayanthram em jarigindo thelusaa? Chevilo chepthaanu, evarikee cheppakandi... asalu aa vishayam vini shock ayipoyaa!'
     },
     {
       id: 'student_female_16',
@@ -274,7 +284,8 @@
       groupTier: 'main',
       accent: '#C084FC',
       baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'pavithra', google: 'te-IN-Wavenet-A' },
-      sample: 'అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?'
+      sample: 'అక్కా, రేపు టెన్త్ క్లాస్ మాథ్స్ టెస్ట్ ఉందంట! నాకు చాలా భయంగా ఉంది... కొంచెం సహాయం చేస్తావా?',
+      sampleTinglish: 'Akkaa, repu tenth class maths test undanta! Naaku chaalaa bhayangaa undi... konchem sahaayam chesthaavaa?'
     },
     {
       id: 'school_watchman',
@@ -286,7 +297,8 @@
       groupTier: 'main',
       accent: '#64748B',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arjun', google: 'te-IN-Standard-B' },
-      sample: 'ఏయ్ పిల్లలూ గేటు దగ్గర ఆగండి గంట కొట్టాకే లోపలికి వెళ్లాలి దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.'
+      sample: 'ఏయ్ పిల్లలూ, గేటు దగ్గర ఆగండి! గంట కొట్టాకే లోపలికి వెళ్లాలి. దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.',
+      sampleTinglish: 'Ey pillaloo, gate daggara aagandi! Ganta kottaake lopaliki vellaali. Divya teacher vachaakane register theesthaanu.'
     },
     {
       id: 'school_aaya',
@@ -298,7 +310,8 @@
       groupTier: 'main',
       accent: '#FB7185',
       baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'arfa', google: 'te-IN-Standard-A' },
-      sample: 'రా నాన్నా బుజ్జీ నీళ్ల సీసా మర్చిపోయావా ఇదిగో తీసుకో గది అంతా ఇప్పుడే తుడిచాను జాగ్రత్తగా నడవమ్మా.'
+      sample: 'రా నాన్నా బుజ్జీ, నీళ్ల సీసా మర్చిపోయావా? ఇదిగో తీసుకో. గది అంతా ఇప్పుడే తుడిచాను, జాగ్రత్తగా నడవమ్మా.',
+      sampleTinglish: 'Raa naannaa bujjee, neella seesaa marchipoyaavaa? Idigo theesuko. Gadi anthaa ippude thudichaanu, jaagratthagaa nadavammaa.'
     },
 
     // --- SUPPORTING & ADDITIONAL DIVERSE VOICES ---
@@ -312,7 +325,8 @@
       groupTier: 'supporting',
       accent: '#38BDF8',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arvind', google: 'te-IN-Standard-B' },
-      sample: 'అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!'
+      sample: 'అమ్మా, నేను హోమ్‌వర్క్ అయిపోయాను! స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా?',
+      sampleTinglish: 'Ammaa, nenu homework ayipoyaanu! Snehithulatho cheruvu gattu daggara cricket aadukovadaaniki vellanaa?'
     },
     {
       id: 'teen_boy',
@@ -324,7 +338,8 @@
       groupTier: 'supporting',
       accent: '#2DD4BF',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arvind', google: 'te-IN-Standard-B' },
-      sample: 'అరేయ్ బస్సు మిస్ అవుతుందేమో త్వరగా రా మచ్చా ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.'
+      sample: 'అరేయ్, బస్సు మిస్ అవుతుందేమో! త్వరగా రా మచ్చా, ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.',
+      sampleTinglish: 'Arey, bus miss avuthundemo! Thvaragaa raa machchaa, eeroju oori kabaddi match finals choodaali.'
     },
     {
       id: 'student_male',
@@ -336,7 +351,8 @@
       groupTier: 'supporting',
       accent: '#60A5FA',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arvind', google: 'te-IN-Wavenet-B' },
-      sample: 'సర్ ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను ఒక్కసారి చూసి మీ సలహా చెప్పగలరా?'
+      sample: 'సర్, ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను. ఒక్కసారి చూసి, మీ సలహా చెప్పగలరా?',
+      sampleTinglish: 'Sir, ee project report raathranthaa koorchuni poorthi chesaanu. Okkasaari choosi, mee salaha cheppagalaraa?'
     },
     {
       id: 'village_extras',
@@ -348,7 +364,8 @@
       groupTier: 'supporting',
       accent: '#A78BFA',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'amol', google: 'te-IN-Standard-B' },
-      sample: 'అయ్యా ఉత్తరం వచ్చింది సంతకం పెట్టండి అలాగే రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.'
+      sample: 'అయ్యా, ఉత్తరం వచ్చింది, ఇక్కడ సంతకం పెట్టండి! అలాగే, రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.',
+      sampleTinglish: 'Ayyaa, uttharam vachindi, ikkada santhakam pettandi! Alaage, repu market daggara thaajaa kooragaayalu vasthaayata.'
     },
     {
       id: 'grandfather',
@@ -360,7 +377,8 @@
       groupTier: 'supporting',
       accent: '#94A3B8',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arjun', google: 'te-IN-Standard-B' },
-      sample: 'అబ్బాయి మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా ఊరంతా ఒకే కుటుంబంలా ప్రేమగా బతికేవాళ్లం రా.'
+      sample: 'అబ్బాయ్, మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా... ఊరంతా ఒకే కుటుంబంలా, ప్రేమగా బతికేవాళ్లం రా.',
+      sampleTinglish: 'Abbaayi, maa kaalamlo inni sadupaayaalu lekapoyinaa... ooranthaa oke kutumbamlaa, premagaa bathikevaallam raa.'
     },
     {
       id: 'grandmother',
@@ -372,7 +390,8 @@
       groupTier: 'supporting',
       accent: '#E2E8F0',
       baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'arfa', google: 'te-IN-Standard-A' },
-      sample: 'ఓయమ్మా బుజ్జీ కడుపు నిండా తిన్నావా లేదా ఒంట్లో శక్తి ఉండాలంటే వేళకి ఇంత అన్నం తినాలి తల్లీ.'
+      sample: 'ఓయమ్మా బుజ్జీ, కడుపు నిండా తిన్నావా లేదా? ఒంట్లో శక్తి ఉండాలంటే, వేళకి ఇంత అన్నం తినాలి తల్లీ.',
+      sampleTinglish: 'Oyammaa bujjee, kadupu nindaa thinnaavaa ledaa? Ontlo shakthi undaalaante, velaki intha annam thinaali thallee.'
     }
   ];
 
@@ -653,6 +672,7 @@
         dialect,
         persona,
         sampleDialogue: cat.sample,
+        sampleTinglish: cat.sampleTinglish || cat.sample,
         ageSculpt: Object.assign({}, ageSculpt, { pitchRatio: varRatio }),
         acoustic: Object.assign(
           { pitch: 0, rate: 1.0, lowGain: 0, midGain: 0, highGain: 0, breath: 0.04, warmth: 1.0, rasp: 0, tremolo: 0, volume: 1.0 },
@@ -731,7 +751,7 @@
     const mainCategories = MIK_CATEGORIES.filter((c) => c.groupTier === 'main').length;
     return {
       app: 'MIK voice studio',
-      version: '1.5.0',
+      version: '2.1.0',
       language: 'te-IN',
       style: 'Andhra Telugu Village Studio',
       counts: {

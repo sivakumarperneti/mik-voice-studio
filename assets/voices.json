@@ -1,6 +1,6 @@
 {
   "app": "MIK voice studio",
-  "version": "1.5.0",
+  "version": "2.1.0",
   "language": "te-IN",
   "style": "Andhra Telugu Village Studio",
   "counts": {
@@ -349,7 +349,8 @@
         "sarvam": "pavithra",
         "google": "te-IN-Standard-A"
       },
-      "sample": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!"
+      "sample": "అమ్మా, నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు! నాన్నమ్మకు కూడా చూపించాలి.",
+      "sampleTinglish": "Ammaa, naaku eeroju schoollo Divya teacher bahumathi ichaaru! Naannammaku kooda choopinchaali."
     },
     {
       "id": "kodalu",
@@ -366,7 +367,8 @@
         "sarvam": "meera",
         "google": "te-IN-Wavenet-A"
       },
-      "sample": "అత్తయ్యా వేడివేడిగా కాఫీ పెట్టాను మీరు కూడా మామయ్యతో కలిసి తాగండి నేను టిఫిన్ సిద్ధం చేస్తాను."
+      "sample": "అత్తయ్యా, వేడివేడిగా కాఫీ పెట్టాను. మీరు కూడా మామయ్యతో కలిసి తాగండి... నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "sampleTinglish": "Atthayyaa, vedi-vedigaa coffee pettaanu. Meeru kooda maamayyatho kalisi thaagandi... nenu tiffin siddham chesthaanu."
     },
     {
       "id": "koduku",
@@ -383,7 +385,8 @@
         "sarvam": "amol",
         "google": "te-IN-Wavenet-B"
       },
-      "sample": "అమ్మా నాన్నా మీరు ఏం కంగారు పడకండి నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి సర్పంచ్ గారిని కలిసి ఇప్పుడే వస్తాను."
+      "sample": "అమ్మా, నాన్నా... మీరు ఏం కంగారు పడకండి. నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి, సర్పంచ్ గారిని కలిసి, ఇప్పుడే వస్తాను.",
+      "sampleTinglish": "Ammaa, naannaa... meeru em kangaaru padakandi. Nenu tea stall baabaayi daggariki velli, sarpanch gaarini kalisi, ippude vasthaanu."
     },
     {
       "id": "amma",
@@ -400,7 +403,8 @@
         "sarvam": "arfa",
         "google": "te-IN-Wavenet-A"
       },
-      "sample": "అరేయ్ కొడుకా పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా కోడలు వేడిగా ఇడ్లీ చేసింది తిని వెళ్లు."
+      "sample": "అరేయ్ కొడుకా, పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా! కోడలు వేడిగా ఇడ్లీ చేసింది, తిని వెళ్లు.",
+      "sampleTinglish": "Arey kodukaa, poddunne khaali kaduputho bayatiki vellaku raa! Kodalu vedigaa idli chesindi, thini vellu."
     },
     {
       "id": "nanna",
@@ -417,7 +421,8 @@
         "sarvam": "arjun",
         "google": "te-IN-Standard-B"
       },
-      "sample": "చూడు నాన్నా ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది జాగ్రత్తగా మాట్లాడు."
+      "sample": "చూడు నాన్నా, ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది. జాగ్రత్తగా మాట్లాడు.",
+      "sampleTinglish": "Choodu naannaa, oorilo andaritho manchigaa untene mana kutumbaaniki gauravam nilabaduthundi. Jaagratthagaa maatlaadu."
     },
     {
       "id": "tea_stall_babai",
@@ -434,7 +439,8 @@
         "sarvam": "amol",
         "google": "te-IN-Standard-B"
       },
-      "sample": "రాండి బాబూ వేడివేడి అల్లం టీ పోస్తాను ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి చెప్పండి ఏంటి సంగతి!"
+      "sample": "రాండి బాబూ, వేడివేడి అల్లం టీ పోస్తాను! ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి... చెప్పండి, ఏంటి సంగతి?",
+      "sampleTinglish": "Raandi baaboo, vedi-vedi allam tea posthaanu! Oori visheshaalanni ikkade thelipothaayi... cheppandi, enti sangathi?"
     },
     {
       "id": "sarpanch",
@@ -451,7 +457,8 @@
         "sarvam": "arjun",
         "google": "te-IN-Wavenet-B"
       },
-      "sample": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి ఈరోజు సాయంత్రం పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి."
+      "sample": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి. ఈరోజు సాయంత్రం, పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి!",
+      "sampleTinglish": "Mana oori abhivruddhiki prathi okkaroo sahakarinchaali. Eeroju saayanthram, panchaayathi daggara andaroo thappakundaa kalavandi!"
     },
     {
       "id": "divya_teacher",
@@ -468,7 +475,8 @@
         "sarvam": "maitreyi",
         "google": "te-IN-Wavenet-A"
       },
-      "sample": "పిల్లలూ అందరూ శ్రద్ధగా వినండి ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది బుజ్జీ నువ్వు ముందు వరుసలో కూర్చో."
+      "sample": "పిల్లలూ, అందరూ శ్రద్ధగా వినండి! ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది. బుజ్జీ, నువ్వు ముందు వరుసలో కూర్చో.",
+      "sampleTinglish": "Pillaloo, andaroo shraddhagaa vinandi! Eeroju paatham chaalaa aasakthikarangaa untundi. Bujjee, nuvvu mundu varusalo koorcho."
     },
     {
       "id": "chanti",
@@ -485,7 +493,8 @@
         "sarvam": "arvind",
         "google": "te-IN-Wavenet-B"
       },
-      "sample": "హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది ఫాలో కొట్టండి!"
+      "sample": "హాయ్ ఫ్రెండ్స్, నేను మీ చంటిని! మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది... వెంటనే ఫాలో కొట్టండి!",
+      "sampleTinglish": "Hi friends, nenu mee Chantini! Mana oori business idea eeroju reello viral ayipoyindi... ventane follow kottandi!"
     },
     {
       "id": "pakkinti_aunty",
@@ -502,7 +511,8 @@
         "sarvam": "meera",
         "google": "te-IN-Wavenet-A"
       },
-      "sample": "ఓయమ్మా నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా చెవిలో చెప్తాను ఎవరికీ చెప్పకండి అసలు ఆ విషయం విని షాకైపోయా!"
+      "sample": "ఓయమ్మా, నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా? చెవిలో చెప్తాను, ఎవరికీ చెప్పకండి... అసలు ఆ విషయం విని షాకైపోయా!",
+      "sampleTinglish": "Oyammaa, ninna saayanthram em jarigindo thelusaa? Chevilo chepthaanu, evarikee cheppakandi... asalu aa vishayam vini shock ayipoyaa!"
     },
     {
       "id": "student_female_16",
@@ -519,7 +529,8 @@
         "sarvam": "pavithra",
         "google": "te-IN-Wavenet-A"
       },
-      "sample": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?"
+      "sample": "అక్కా, రేపు టెన్త్ క్లాస్ మాథ్స్ టెస్ట్ ఉందంట! నాకు చాలా భయంగా ఉంది... కొంచెం సహాయం చేస్తావా?",
+      "sampleTinglish": "Akkaa, repu tenth class maths test undanta! Naaku chaalaa bhayangaa undi... konchem sahaayam chesthaavaa?"
     },
     {
       "id": "school_watchman",
@@ -536,7 +547,8 @@
         "sarvam": "arjun",
         "google": "te-IN-Standard-B"
       },
-      "sample": "ఏయ్ పిల్లలూ గేటు దగ్గర ఆగండి గంట కొట్టాకే లోపలికి వెళ్లాలి దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను."
+      "sample": "ఏయ్ పిల్లలూ, గేటు దగ్గర ఆగండి! గంట కొట్టాకే లోపలికి వెళ్లాలి. దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "sampleTinglish": "Ey pillaloo, gate daggara aagandi! Ganta kottaake lopaliki vellaali. Divya teacher vachaakane register theesthaanu."
     },
     {
       "id": "school_aaya",
@@ -553,7 +565,8 @@
         "sarvam": "arfa",
         "google": "te-IN-Standard-A"
       },
-      "sample": "రా నాన్నా బుజ్జీ నీళ్ల సీసా మర్చిపోయావా ఇదిగో తీసుకో గది అంతా ఇప్పుడే తుడిచాను జాగ్రత్తగా నడవమ్మా."
+      "sample": "రా నాన్నా బుజ్జీ, నీళ్ల సీసా మర్చిపోయావా? ఇదిగో తీసుకో. గది అంతా ఇప్పుడే తుడిచాను, జాగ్రత్తగా నడవమ్మా.",
+      "sampleTinglish": "Raa naannaa bujjee, neella seesaa marchipoyaavaa? Idigo theesuko. Gadi anthaa ippude thudichaanu, jaagratthagaa nadavammaa."
     },
     {
       "id": "child_boy",
@@ -570,7 +583,8 @@
         "sarvam": "arvind",
         "google": "te-IN-Standard-B"
       },
-      "sample": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!"
+      "sample": "అమ్మా, నేను హోమ్‌వర్క్ అయిపోయాను! స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా?",
+      "sampleTinglish": "Ammaa, nenu homework ayipoyaanu! Snehithulatho cheruvu gattu daggara cricket aadukovadaaniki vellanaa?"
     },
     {
       "id": "teen_boy",
@@ -587,7 +601,8 @@
         "sarvam": "arvind",
         "google": "te-IN-Standard-B"
       },
-      "sample": "అరేయ్ బస్సు మిస్ అవుతుందేమో త్వరగా రా మచ్చా ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి."
+      "sample": "అరేయ్, బస్సు మిస్ అవుతుందేమో! త్వరగా రా మచ్చా, ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "sampleTinglish": "Arey, bus miss avuthundemo! Thvaragaa raa machchaa, eeroju oori kabaddi match finals choodaali."
     },
     {
       "id": "student_male",
@@ -604,7 +619,8 @@
         "sarvam": "arvind",
         "google": "te-IN-Wavenet-B"
       },
-      "sample": "సర్ ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను ఒక్కసారి చూసి మీ సలహా చెప్పగలరా?"
+      "sample": "సర్, ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను. ఒక్కసారి చూసి, మీ సలహా చెప్పగలరా?",
+      "sampleTinglish": "Sir, ee project report raathranthaa koorchuni poorthi chesaanu. Okkasaari choosi, mee salaha cheppagalaraa?"
     },
     {
       "id": "village_extras",
@@ -621,7 +637,8 @@
         "sarvam": "amol",
         "google": "te-IN-Standard-B"
       },
-      "sample": "అయ్యా ఉత్తరం వచ్చింది సంతకం పెట్టండి అలాగే రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట."
+      "sample": "అయ్యా, ఉత్తరం వచ్చింది, ఇక్కడ సంతకం పెట్టండి! అలాగే, రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "sampleTinglish": "Ayyaa, uttharam vachindi, ikkada santhakam pettandi! Alaage, repu market daggara thaajaa kooragaayalu vasthaayata."
     },
     {
       "id": "grandfather",
@@ -638,7 +655,8 @@
         "sarvam": "arjun",
         "google": "te-IN-Standard-B"
       },
-      "sample": "అబ్బాయి మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా ఊరంతా ఒకే కుటుంబంలా ప్రేమగా బతికేవాళ్లం రా."
+      "sample": "అబ్బాయ్, మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా... ఊరంతా ఒకే కుటుంబంలా, ప్రేమగా బతికేవాళ్లం రా.",
+      "sampleTinglish": "Abbaayi, maa kaalamlo inni sadupaayaalu lekapoyinaa... ooranthaa oke kutumbamlaa, premagaa bathikevaallam raa."
     },
     {
       "id": "grandmother",
@@ -655,7 +673,8 @@
         "sarvam": "arfa",
         "google": "te-IN-Standard-A"
       },
-      "sample": "ఓయమ్మా బుజ్జీ కడుపు నిండా తిన్నావా లేదా ఒంట్లో శక్తి ఉండాలంటే వేళకి ఇంత అన్నం తినాలి తల్లీ."
+      "sample": "ఓయమ్మా బుజ్జీ, కడుపు నిండా తిన్నావా లేదా? ఒంట్లో శక్తి ఉండాలంటే, వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "sampleTinglish": "Oyammaa bujjee, kadupu nindaa thinnaavaa ledaa? Ontlo shakthi undaalaante, velaki intha annam thinaali thallee."
     }
   ],
   "voices": [
@@ -674,7 +693,8 @@
       "accent": "#F472B6",
       "dialect": "coastal_andhra",
       "persona": "Main signature playful 8–10 yr village girl",
-      "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
+      "sampleDialogue": "అమ్మా, నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు! నాన్నమ్మకు కూడా చూపించాలి.",
+      "sampleTinglish": "Ammaa, naaku eeroju schoollo Divya teacher bahumathi ichaaru! Naannammaku kooda choopinchaali.",
       "ageSculpt": {
         "pitchRatio": 1.36,
         "vocalTractScale": 1.35,
@@ -723,7 +743,8 @@
       "accent": "#F472B6",
       "dialect": "godavari",
       "persona": "Soft innocent affectionate Bujji tone",
-      "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
+      "sampleDialogue": "అమ్మా, నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు! నాన్నమ్మకు కూడా చూపించాలి.",
+      "sampleTinglish": "Ammaa, naaku eeroju schoollo Divya teacher bahumathi ichaaru! Naannammaku kooda choopinchaali.",
       "ageSculpt": {
         "pitchRatio": 1.401,
         "vocalTractScale": 1.35,
@@ -772,7 +793,8 @@
       "accent": "#F472B6",
       "dialect": "guntur_crisp",
       "persona": "Cheeky giggling mischievous Bujji",
-      "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
+      "sampleDialogue": "అమ్మా, నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు! నాన్నమ్మకు కూడా చూపించాలి.",
+      "sampleTinglish": "Ammaa, naaku eeroju schoollo Divya teacher bahumathi ichaaru! Naannammaku kooda choopinchaali.",
       "ageSculpt": {
         "pitchRatio": 1.319,
         "vocalTractScale": 1.35,
@@ -821,7 +843,8 @@
       "accent": "#F472B6",
       "dialect": "krishna_neutral",
       "persona": "Question-asking bright schoolgirl tone",
-      "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
+      "sampleDialogue": "అమ్మా, నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు! నాన్నమ్మకు కూడా చూపించాలి.",
+      "sampleTinglish": "Ammaa, naaku eeroju schoollo Divya teacher bahumathi ichaaru! Naannammaku kooda choopinchaali.",
       "ageSculpt": {
         "pitchRatio": 1.38,
         "vocalTractScale": 1.35,
@@ -870,7 +893,8 @@
       "accent": "#F472B6",
       "dialect": "godavari",
       "persona": "High-energy storytelling 10 yr girl",
-      "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
+      "sampleDialogue": "అమ్మా, నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు! నాన్నమ్మకు కూడా చూపించాలి.",
+      "sampleTinglish": "Ammaa, naaku eeroju schoollo Divya teacher bahumathi ichaaru! Naannammaku kooda choopinchaali.",
       "ageSculpt": {
         "pitchRatio": 1.333,
         "vocalTractScale": 1.35,
@@ -919,7 +943,8 @@
       "accent": "#FB923C",
       "dialect": "coastal_andhra",
       "persona": "Main warm respectful 25 yr daughter-in-law",
-      "sampleDialogue": "అత్తయ్యా వేడివేడిగా కాఫీ పెట్టాను మీరు కూడా మామయ్యతో కలిసి తాగండి నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "sampleDialogue": "అత్తయ్యా, వేడివేడిగా కాఫీ పెట్టాను. మీరు కూడా మామయ్యతో కలిసి తాగండి... నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "sampleTinglish": "Atthayyaa, vedi-vedigaa coffee pettaanu. Meeru kooda maamayyatho kalisi thaagandi... nenu tiffin siddham chesthaanu.",
       "ageSculpt": {
         "pitchRatio": 1,
         "formant": "preserved",
@@ -966,7 +991,8 @@
       "accent": "#FB923C",
       "dialect": "godavari",
       "persona": "Shy affectionate newly-married tone",
-      "sampleDialogue": "అత్తయ్యా వేడివేడిగా కాఫీ పెట్టాను మీరు కూడా మామయ్యతో కలిసి తాగండి నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "sampleDialogue": "అత్తయ్యా, వేడివేడిగా కాఫీ పెట్టాను. మీరు కూడా మామయ్యతో కలిసి తాగండి... నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "sampleTinglish": "Atthayyaa, vedi-vedigaa coffee pettaanu. Meeru kooda maamayyatho kalisi thaagandi... nenu tiffin siddham chesthaanu.",
       "ageSculpt": {
         "pitchRatio": 1.03,
         "formant": "preserved",
@@ -1013,7 +1039,8 @@
       "accent": "#FB923C",
       "dialect": "krishna_neutral",
       "persona": "Clear confident modern village kodalu",
-      "sampleDialogue": "అత్తయ్యా వేడివేడిగా కాఫీ పెట్టాను మీరు కూడా మామయ్యతో కలిసి తాగండి నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "sampleDialogue": "అత్తయ్యా, వేడివేడిగా కాఫీ పెట్టాను. మీరు కూడా మామయ్యతో కలిసి తాగండి... నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "sampleTinglish": "Atthayyaa, vedi-vedigaa coffee pettaanu. Meeru kooda maamayyatho kalisi thaagandi... nenu tiffin siddham chesthaanu.",
       "ageSculpt": {
         "pitchRatio": 0.97,
         "formant": "preserved",
@@ -1060,7 +1087,8 @@
       "accent": "#FB923C",
       "dialect": "guntur_crisp",
       "persona": "Expressive spirited young wife",
-      "sampleDialogue": "అత్తయ్యా వేడివేడిగా కాఫీ పెట్టాను మీరు కూడా మామయ్యతో కలిసి తాగండి నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "sampleDialogue": "అత్తయ్యా, వేడివేడిగా కాఫీ పెట్టాను. మీరు కూడా మామయ్యతో కలిసి తాగండి... నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "sampleTinglish": "Atthayyaa, vedi-vedigaa coffee pettaanu. Meeru kooda maamayyatho kalisi thaagandi... nenu tiffin siddham chesthaanu.",
       "ageSculpt": {
         "pitchRatio": 1.015,
         "formant": "preserved",
@@ -1107,7 +1135,8 @@
       "accent": "#FB923C",
       "dialect": "coastal_andhra",
       "persona": "Calm empathetic family pillar tone",
-      "sampleDialogue": "అత్తయ్యా వేడివేడిగా కాఫీ పెట్టాను మీరు కూడా మామయ్యతో కలిసి తాగండి నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "sampleDialogue": "అత్తయ్యా, వేడివేడిగా కాఫీ పెట్టాను. మీరు కూడా మామయ్యతో కలిసి తాగండి... నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "sampleTinglish": "Atthayyaa, vedi-vedigaa coffee pettaanu. Meeru kooda maamayyatho kalisi thaagandi... nenu tiffin siddham chesthaanu.",
       "ageSculpt": {
         "pitchRatio": 0.98,
         "formant": "preserved",
@@ -1154,7 +1183,8 @@
       "accent": "#F5A623",
       "dialect": "coastal_andhra",
       "persona": "Main grounded caring 30 yr son",
-      "sampleDialogue": "అమ్మా నాన్నా మీరు ఏం కంగారు పడకండి నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి సర్పంచ్ గారిని కలిసి ఇప్పుడే వస్తాను.",
+      "sampleDialogue": "అమ్మా, నాన్నా... మీరు ఏం కంగారు పడకండి. నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి, సర్పంచ్ గారిని కలిసి, ఇప్పుడే వస్తాను.",
+      "sampleTinglish": "Ammaa, naannaa... meeru em kangaaru padakandi. Nenu tea stall baabaayi daggariki velli, sarpanch gaarini kalisi, ippude vasthaanu.",
       "ageSculpt": {
         "pitchRatio": 1,
         "formant": "preserved",
@@ -1201,7 +1231,8 @@
       "accent": "#F5A623",
       "dialect": "godavari",
       "persona": "Affectionate respectful family son",
-      "sampleDialogue": "అమ్మా నాన్నా మీరు ఏం కంగారు పడకండి నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి సర్పంచ్ గారిని కలిసి ఇప్పుడే వస్తాను.",
+      "sampleDialogue": "అమ్మా, నాన్నా... మీరు ఏం కంగారు పడకండి. నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి, సర్పంచ్ గారిని కలిసి, ఇప్పుడే వస్తాను.",
+      "sampleTinglish": "Ammaa, naannaa... meeru em kangaaru padakandi. Nenu tea stall baabaayi daggariki velli, sarpanch gaarini kalisi, ippude vasthaanu.",
       "ageSculpt": {
         "pitchRatio": 1.03,
         "formant": "preserved",
@@ -1248,7 +1279,8 @@
       "accent": "#F5A623",
       "dialect": "guntur_crisp",
       "persona": "Confident responsible young man",
-      "sampleDialogue": "అమ్మా నాన్నా మీరు ఏం కంగారు పడకండి నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి సర్పంచ్ గారిని కలిసి ఇప్పుడే వస్తాను.",
+      "sampleDialogue": "అమ్మా, నాన్నా... మీరు ఏం కంగారు పడకండి. నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి, సర్పంచ్ గారిని కలిసి, ఇప్పుడే వస్తాను.",
+      "sampleTinglish": "Ammaa, naannaa... meeru em kangaaru padakandi. Nenu tea stall baabaayi daggariki velli, sarpanch gaarini kalisi, ippude vasthaanu.",
       "ageSculpt": {
         "pitchRatio": 0.97,
         "formant": "preserved",
@@ -1295,7 +1327,8 @@
       "accent": "#F5A623",
       "dialect": "krishna_neutral",
       "persona": "Smooth working-professional son",
-      "sampleDialogue": "అమ్మా నాన్నా మీరు ఏం కంగారు పడకండి నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి సర్పంచ్ గారిని కలిసి ఇప్పుడే వస్తాను.",
+      "sampleDialogue": "అమ్మా, నాన్నా... మీరు ఏం కంగారు పడకండి. నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి, సర్పంచ్ గారిని కలిసి, ఇప్పుడే వస్తాను.",
+      "sampleTinglish": "Ammaa, naannaa... meeru em kangaaru padakandi. Nenu tea stall baabaayi daggariki velli, sarpanch gaarini kalisi, ippude vasthaanu.",
       "ageSculpt": {
         "pitchRatio": 1.015,
         "formant": "preserved",
@@ -1342,7 +1375,8 @@
       "accent": "#F5A623",
       "dialect": "coastal_andhra",
       "persona": "Patient reassuring brother/son",
-      "sampleDialogue": "అమ్మా నాన్నా మీరు ఏం కంగారు పడకండి నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి సర్పంచ్ గారిని కలిసి ఇప్పుడే వస్తాను.",
+      "sampleDialogue": "అమ్మా, నాన్నా... మీరు ఏం కంగారు పడకండి. నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి, సర్పంచ్ గారిని కలిసి, ఇప్పుడే వస్తాను.",
+      "sampleTinglish": "Ammaa, naannaa... meeru em kangaaru padakandi. Nenu tea stall baabaayi daggariki velli, sarpanch gaarini kalisi, ippude vasthaanu.",
       "ageSculpt": {
         "pitchRatio": 0.98,
         "formant": "preserved",
@@ -1389,7 +1423,8 @@
       "accent": "#F59E0B",
       "dialect": "godavari",
       "persona": "Main loving protective 50 yr village mother",
-      "sampleDialogue": "అరేయ్ కొడుకా పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా కోడలు వేడిగా ఇడ్లీ చేసింది తిని వెళ్లు.",
+      "sampleDialogue": "అరేయ్ కొడుకా, పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా! కోడలు వేడిగా ఇడ్లీ చేసింది, తిని వెళ్లు.",
+      "sampleTinglish": "Arey kodukaa, poddunne khaali kaduputho bayatiki vellaku raa! Kodalu vedigaa idli chesindi, thini vellu.",
       "ageSculpt": {
         "pitchRatio": 0.91,
         "formant": "preserved",
@@ -1436,7 +1471,8 @@
       "accent": "#F59E0B",
       "dialect": "coastal_andhra",
       "persona": "Comforting gentle nurturing mom",
-      "sampleDialogue": "అరేయ్ కొడుకా పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా కోడలు వేడిగా ఇడ్లీ చేసింది తిని వెళ్లు.",
+      "sampleDialogue": "అరేయ్ కొడుకా, పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా! కోడలు వేడిగా ఇడ్లీ చేసింది, తిని వెళ్లు.",
+      "sampleTinglish": "Arey kodukaa, poddunne khaali kaduputho bayatiki vellaku raa! Kodalu vedigaa idli chesindi, thini vellu.",
       "ageSculpt": {
         "pitchRatio": 0.937,
         "formant": "preserved",
@@ -1483,7 +1519,8 @@
       "accent": "#F59E0B",
       "dialect": "guntur_crisp",
       "persona": "Firm household discipline Amma",
-      "sampleDialogue": "అరేయ్ కొడుకా పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా కోడలు వేడిగా ఇడ్లీ చేసింది తిని వెళ్లు.",
+      "sampleDialogue": "అరేయ్ కొడుకా, పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా! కోడలు వేడిగా ఇడ్లీ చేసింది, తిని వెళ్లు.",
+      "sampleTinglish": "Arey kodukaa, poddunne khaali kaduputho bayatiki vellaku raa! Kodalu vedigaa idli chesindi, thini vellu.",
       "ageSculpt": {
         "pitchRatio": 0.883,
         "formant": "preserved",
@@ -1530,7 +1567,8 @@
       "accent": "#F59E0B",
       "dialect": "godavari",
       "persona": "Emotional caring motherly concern",
-      "sampleDialogue": "అరేయ్ కొడుకా పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా కోడలు వేడిగా ఇడ్లీ చేసింది తిని వెళ్లు.",
+      "sampleDialogue": "అరేయ్ కొడుకా, పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా! కోడలు వేడిగా ఇడ్లీ చేసింది, తిని వెళ్లు.",
+      "sampleTinglish": "Arey kodukaa, poddunne khaali kaduputho bayatiki vellaku raa! Kodalu vedigaa idli chesindi, thini vellu.",
       "ageSculpt": {
         "pitchRatio": 0.924,
         "formant": "preserved",
@@ -1577,7 +1615,8 @@
       "accent": "#F59E0B",
       "dialect": "krishna_neutral",
       "persona": "Composed mature 50 yr matriarch",
-      "sampleDialogue": "అరేయ్ కొడుకా పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా కోడలు వేడిగా ఇడ్లీ చేసింది తిని వెళ్లు.",
+      "sampleDialogue": "అరేయ్ కొడుకా, పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా! కోడలు వేడిగా ఇడ్లీ చేసింది, తిని వెళ్లు.",
+      "sampleTinglish": "Arey kodukaa, poddunne khaali kaduputho bayatiki vellaku raa! Kodalu vedigaa idli chesindi, thini vellu.",
       "ageSculpt": {
         "pitchRatio": 0.892,
         "formant": "preserved",
@@ -1624,7 +1663,8 @@
       "accent": "#EAB308",
       "dialect": "coastal_andhra",
       "persona": "Main steady dignified 55 yr village father",
-      "sampleDialogue": "చూడు నాన్నా ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది జాగ్రత్తగా మాట్లాడు.",
+      "sampleDialogue": "చూడు నాన్నా, ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది. జాగ్రత్తగా మాట్లాడు.",
+      "sampleTinglish": "Choodu naannaa, oorilo andaritho manchigaa untene mana kutumbaaniki gauravam nilabaduthundi. Jaagratthagaa maatlaadu.",
       "ageSculpt": {
         "pitchRatio": 0.91,
         "formant": "preserved",
@@ -1671,7 +1711,8 @@
       "accent": "#EAB308",
       "dialect": "godavari",
       "persona": "Soft-spoken mentoring father",
-      "sampleDialogue": "చూడు నాన్నా ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది జాగ్రత్తగా మాట్లాడు.",
+      "sampleDialogue": "చూడు నాన్నా, ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది. జాగ్రత్తగా మాట్లాడు.",
+      "sampleTinglish": "Choodu naannaa, oorilo andaritho manchigaa untene mana kutumbaaniki gauravam nilabaduthundi. Jaagratthagaa maatlaadu.",
       "ageSculpt": {
         "pitchRatio": 0.937,
         "formant": "preserved",
@@ -1718,7 +1759,8 @@
       "accent": "#EAB308",
       "dialect": "guntur_crisp",
       "persona": "Strict principled head of family",
-      "sampleDialogue": "చూడు నాన్నా ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది జాగ్రత్తగా మాట్లాడు.",
+      "sampleDialogue": "చూడు నాన్నా, ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది. జాగ్రత్తగా మాట్లాడు.",
+      "sampleTinglish": "Choodu naannaa, oorilo andaritho manchigaa untene mana kutumbaaniki gauravam nilabaduthundi. Jaagratthagaa maatlaadu.",
       "ageSculpt": {
         "pitchRatio": 0.883,
         "formant": "preserved",
@@ -1765,7 +1807,8 @@
       "accent": "#EAB308",
       "dialect": "godavari",
       "persona": "Earthy hardworking village father",
-      "sampleDialogue": "చూడు నాన్నా ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది జాగ్రత్తగా మాట్లాడు.",
+      "sampleDialogue": "చూడు నాన్నా, ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది. జాగ్రత్తగా మాట్లాడు.",
+      "sampleTinglish": "Choodu naannaa, oorilo andaritho manchigaa untene mana kutumbaaniki gauravam nilabaduthundi. Jaagratthagaa maatlaadu.",
       "ageSculpt": {
         "pitchRatio": 0.924,
         "formant": "preserved",
@@ -1812,7 +1855,8 @@
       "accent": "#EAB308",
       "dialect": "krishna_neutral",
       "persona": "Measured philosophical 55 yr dad",
-      "sampleDialogue": "చూడు నాన్నా ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది జాగ్రత్తగా మాట్లాడు.",
+      "sampleDialogue": "చూడు నాన్నా, ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది. జాగ్రత్తగా మాట్లాడు.",
+      "sampleTinglish": "Choodu naannaa, oorilo andaritho manchigaa untene mana kutumbaaniki gauravam nilabaduthundi. Jaagratthagaa maatlaadu.",
       "ageSculpt": {
         "pitchRatio": 0.892,
         "formant": "preserved",
@@ -1859,7 +1903,8 @@
       "accent": "#D97706",
       "dialect": "godavari",
       "persona": "Main cheerful chatty 60 yr tea master",
-      "sampleDialogue": "రాండి బాబూ వేడివేడి అల్లం టీ పోస్తాను ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి చెప్పండి ఏంటి సంగతి!",
+      "sampleDialogue": "రాండి బాబూ, వేడివేడి అల్లం టీ పోస్తాను! ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి... చెప్పండి, ఏంటి సంగతి?",
+      "sampleTinglish": "Raandi baaboo, vedi-vedi allam tea posthaanu! Oori visheshaalanni ikkade thelipothaayi... cheppandi, enti sangathi?",
       "ageSculpt": {
         "pitchRatio": 0.87,
         "formant": "preserved",
@@ -1906,7 +1951,8 @@
       "accent": "#D97706",
       "dialect": "guntur_crisp",
       "persona": "Witty teasing village commentator",
-      "sampleDialogue": "రాండి బాబూ వేడివేడి అల్లం టీ పోస్తాను ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి చెప్పండి ఏంటి సంగతి!",
+      "sampleDialogue": "రాండి బాబూ, వేడివేడి అల్లం టీ పోస్తాను! ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి... చెప్పండి, ఏంటి సంగతి?",
+      "sampleTinglish": "Raandi baaboo, vedi-vedi allam tea posthaanu! Oori visheshaalanni ikkade thelipothaayi... cheppandi, enti sangathi?",
       "ageSculpt": {
         "pitchRatio": 0.896,
         "formant": "preserved",
@@ -1953,7 +1999,8 @@
       "accent": "#D97706",
       "dialect": "coastal_andhra",
       "persona": "Deep gravelly 60 yr old-timer",
-      "sampleDialogue": "రాండి బాబూ వేడివేడి అల్లం టీ పోస్తాను ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి చెప్పండి ఏంటి సంగతి!",
+      "sampleDialogue": "రాండి బాబూ, వేడివేడి అల్లం టీ పోస్తాను! ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి... చెప్పండి, ఏంటి సంగతి?",
+      "sampleTinglish": "Raandi baaboo, vedi-vedi allam tea posthaanu! Oori visheshaalanni ikkade thelipothaayi... cheppandi, enti sangathi?",
       "ageSculpt": {
         "pitchRatio": 0.844,
         "formant": "preserved",
@@ -2000,7 +2047,8 @@
       "accent": "#D97706",
       "dialect": "godavari",
       "persona": "Friendly neighborhood gossip hub",
-      "sampleDialogue": "రాండి బాబూ వేడివేడి అల్లం టీ పోస్తాను ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి చెప్పండి ఏంటి సంగతి!",
+      "sampleDialogue": "రాండి బాబూ, వేడివేడి అల్లం టీ పోస్తాను! ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి... చెప్పండి, ఏంటి సంగతి?",
+      "sampleTinglish": "Raandi baaboo, vedi-vedi allam tea posthaanu! Oori visheshaalanni ikkade thelipothaayi... cheppandi, enti sangathi?",
       "ageSculpt": {
         "pitchRatio": 0.883,
         "formant": "preserved",
@@ -2047,7 +2095,8 @@
       "accent": "#D97706",
       "dialect": "guntur_crisp",
       "persona": "Quick outspoken stall owner",
-      "sampleDialogue": "రాండి బాబూ వేడివేడి అల్లం టీ పోస్తాను ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి చెప్పండి ఏంటి సంగతి!",
+      "sampleDialogue": "రాండి బాబూ, వేడివేడి అల్లం టీ పోస్తాను! ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి... చెప్పండి, ఏంటి సంగతి?",
+      "sampleTinglish": "Raandi baaboo, vedi-vedi allam tea posthaanu! Oori visheshaalanni ikkade thelipothaayi... cheppandi, enti sangathi?",
       "ageSculpt": {
         "pitchRatio": 0.853,
         "formant": "preserved",
@@ -2094,7 +2143,8 @@
       "accent": "#10B981",
       "dialect": "guntur_crisp",
       "persona": "Main commanding 45 yr village leader",
-      "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి ఈరోజు సాయంత్రం పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి.",
+      "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి. ఈరోజు సాయంత్రం, పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి!",
+      "sampleTinglish": "Mana oori abhivruddhiki prathi okkaroo sahakarinchaali. Eeroju saayanthram, panchaayathi daggara andaroo thappakundaa kalavandi!",
       "ageSculpt": {
         "pitchRatio": 0.94,
         "formant": "preserved",
@@ -2141,7 +2191,8 @@
       "accent": "#10B981",
       "dialect": "coastal_andhra",
       "persona": "Polite persuasive panchayat head",
-      "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి ఈరోజు సాయంత్రం పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి.",
+      "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి. ఈరోజు సాయంత్రం, పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి!",
+      "sampleTinglish": "Mana oori abhivruddhiki prathi okkaroo sahakarinchaali. Eeroju saayanthram, panchaayathi daggara andaroo thappakundaa kalavandi!",
       "ageSculpt": {
         "pitchRatio": 0.968,
         "formant": "preserved",
@@ -2188,7 +2239,8 @@
       "accent": "#10B981",
       "dialect": "guntur_crisp",
       "persona": "Oratorical rally/meeting leader voice",
-      "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి ఈరోజు సాయంత్రం పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి.",
+      "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి. ఈరోజు సాయంత్రం, పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి!",
+      "sampleTinglish": "Mana oori abhivruddhiki prathi okkaroo sahakarinchaali. Eeroju saayanthram, panchaayathi daggara andaroo thappakundaa kalavandi!",
       "ageSculpt": {
         "pitchRatio": 0.912,
         "formant": "preserved",
@@ -2235,7 +2287,8 @@
       "accent": "#10B981",
       "dialect": "krishna_neutral",
       "persona": "No-nonsense authoritative decision maker",
-      "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి ఈరోజు సాయంత్రం పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి.",
+      "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి. ఈరోజు సాయంత్రం, పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి!",
+      "sampleTinglish": "Mana oori abhivruddhiki prathi okkaroo sahakarinchaali. Eeroju saayanthram, panchaayathi daggara andaroo thappakundaa kalavandi!",
       "ageSculpt": {
         "pitchRatio": 0.954,
         "formant": "preserved",
@@ -2282,7 +2335,8 @@
       "accent": "#10B981",
       "dialect": "godavari",
       "persona": "Respected conciliator Sarpanch",
-      "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి ఈరోజు సాయంత్రం పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి.",
+      "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి. ఈరోజు సాయంత్రం, పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి!",
+      "sampleTinglish": "Mana oori abhivruddhiki prathi okkaroo sahakarinchaali. Eeroju saayanthram, panchaayathi daggara andaroo thappakundaa kalavandi!",
       "ageSculpt": {
         "pitchRatio": 0.921,
         "formant": "preserved",
@@ -2329,7 +2383,8 @@
       "accent": "#14B8A6",
       "dialect": "krishna_neutral",
       "persona": "Main crisp warm 22–25 yr school teacher",
-      "sampleDialogue": "పిల్లలూ అందరూ శ్రద్ధగా వినండి ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది బుజ్జీ నువ్వు ముందు వరుసలో కూర్చో.",
+      "sampleDialogue": "పిల్లలూ, అందరూ శ్రద్ధగా వినండి! ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది. బుజ్జీ, నువ్వు ముందు వరుసలో కూర్చో.",
+      "sampleTinglish": "Pillaloo, andaroo shraddhagaa vinandi! Eeroju paatham chaalaa aasakthikarangaa untundi. Bujjee, nuvvu mundu varusalo koorcho.",
       "ageSculpt": {
         "pitchRatio": 1.02,
         "formant": "preserved",
@@ -2376,7 +2431,8 @@
       "accent": "#14B8A6",
       "dialect": "coastal_andhra",
       "persona": "Patient affectionate primary teacher",
-      "sampleDialogue": "పిల్లలూ అందరూ శ్రద్ధగా వినండి ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది బుజ్జీ నువ్వు ముందు వరుసలో కూర్చో.",
+      "sampleDialogue": "పిల్లలూ, అందరూ శ్రద్ధగా వినండి! ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది. బుజ్జీ, నువ్వు ముందు వరుసలో కూర్చో.",
+      "sampleTinglish": "Pillaloo, andaroo shraddhagaa vinandi! Eeroju paatham chaalaa aasakthikarangaa untundi. Bujjee, nuvvu mundu varusalo koorcho.",
       "ageSculpt": {
         "pitchRatio": 1.051,
         "formant": "preserved",
@@ -2423,7 +2479,8 @@
       "accent": "#14B8A6",
       "dialect": "guntur_crisp",
       "persona": "Clear projecting classroom voice",
-      "sampleDialogue": "పిల్లలూ అందరూ శ్రద్ధగా వినండి ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది బుజ్జీ నువ్వు ముందు వరుసలో కూర్చో.",
+      "sampleDialogue": "పిల్లలూ, అందరూ శ్రద్ధగా వినండి! ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది. బుజ్జీ, నువ్వు ముందు వరుసలో కూర్చో.",
+      "sampleTinglish": "Pillaloo, andaroo shraddhagaa vinandi! Eeroju paatham chaalaa aasakthikarangaa untundi. Bujjee, nuvvu mundu varusalo koorcho.",
       "ageSculpt": {
         "pitchRatio": 0.989,
         "formant": "preserved",
@@ -2470,7 +2527,8 @@
       "accent": "#14B8A6",
       "dialect": "godavari",
       "persona": "Encouraging playful mentor tone",
-      "sampleDialogue": "పిల్లలూ అందరూ శ్రద్ధగా వినండి ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది బుజ్జీ నువ్వు ముందు వరుసలో కూర్చో.",
+      "sampleDialogue": "పిల్లలూ, అందరూ శ్రద్ధగా వినండి! ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది. బుజ్జీ, నువ్వు ముందు వరుసలో కూర్చో.",
+      "sampleTinglish": "Pillaloo, andaroo shraddhagaa vinandi! Eeroju paatham chaalaa aasakthikarangaa untundi. Bujjee, nuvvu mundu varusalo koorcho.",
       "ageSculpt": {
         "pitchRatio": 1.035,
         "formant": "preserved",
@@ -2517,7 +2575,8 @@
       "accent": "#14B8A6",
       "dialect": "krishna_neutral",
       "persona": "Articulate narration & lesson reader",
-      "sampleDialogue": "పిల్లలూ అందరూ శ్రద్ధగా వినండి ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది బుజ్జీ నువ్వు ముందు వరుసలో కూర్చో.",
+      "sampleDialogue": "పిల్లలూ, అందరూ శ్రద్ధగా వినండి! ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది. బుజ్జీ, నువ్వు ముందు వరుసలో కూర్చో.",
+      "sampleTinglish": "Pillaloo, andaroo shraddhagaa vinandi! Eeroju paatham chaalaa aasakthikarangaa untundi. Bujjee, nuvvu mundu varusalo koorcho.",
       "ageSculpt": {
         "pitchRatio": 1,
         "formant": "preserved",
@@ -2564,7 +2623,8 @@
       "accent": "#38BDF8",
       "dialect": "guntur_crisp",
       "persona": "Main energetic influencer & entrepreneur",
-      "sampleDialogue": "హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది ఫాలో కొట్టండి!",
+      "sampleDialogue": "హాయ్ ఫ్రెండ్స్, నేను మీ చంటిని! మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది... వెంటనే ఫాలో కొట్టండి!",
+      "sampleTinglish": "Hi friends, nenu mee Chantini! Mana oori business idea eeroju reello viral ayipoyindi... ventane follow kottandi!",
       "ageSculpt": {
         "pitchRatio": 1.04,
         "formant": "preserved",
@@ -2611,7 +2671,8 @@
       "accent": "#38BDF8",
       "dialect": "coastal_andhra",
       "persona": "Fast upbeat social media host",
-      "sampleDialogue": "హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది ఫాలో కొట్టండి!",
+      "sampleDialogue": "హాయ్ ఫ్రెండ్స్, నేను మీ చంటిని! మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది... వెంటనే ఫాలో కొట్టండి!",
+      "sampleTinglish": "Hi friends, nenu mee Chantini! Mana oori business idea eeroju reello viral ayipoyindi... ventane follow kottandi!",
       "ageSculpt": {
         "pitchRatio": 1.071,
         "formant": "preserved",
@@ -2658,7 +2719,8 @@
       "accent": "#38BDF8",
       "dialect": "krishna_neutral",
       "persona": "Confident startup founder pitch voice",
-      "sampleDialogue": "హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది ఫాలో కొట్టండి!",
+      "sampleDialogue": "హాయ్ ఫ్రెండ్స్, నేను మీ చంటిని! మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది... వెంటనే ఫాలో కొట్టండి!",
+      "sampleTinglish": "Hi friends, nenu mee Chantini! Mana oori business idea eeroju reello viral ayipoyindi... ventane follow kottandi!",
       "ageSculpt": {
         "pitchRatio": 1.009,
         "formant": "preserved",
@@ -2705,7 +2767,8 @@
       "accent": "#38BDF8",
       "dialect": "godavari",
       "persona": "Playful witty creator tone",
-      "sampleDialogue": "హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది ఫాలో కొట్టండి!",
+      "sampleDialogue": "హాయ్ ఫ్రెండ్స్, నేను మీ చంటిని! మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది... వెంటనే ఫాలో కొట్టండి!",
+      "sampleTinglish": "Hi friends, nenu mee Chantini! Mana oori business idea eeroju reello viral ayipoyindi... ventane follow kottandi!",
       "ageSculpt": {
         "pitchRatio": 1.056,
         "formant": "preserved",
@@ -2752,7 +2815,8 @@
       "accent": "#38BDF8",
       "dialect": "coastal_andhra",
       "persona": "Relaxed friendly vlog talkback",
-      "sampleDialogue": "హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది ఫాలో కొట్టండి!",
+      "sampleDialogue": "హాయ్ ఫ్రెండ్స్, నేను మీ చంటిని! మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది... వెంటనే ఫాలో కొట్టండి!",
+      "sampleTinglish": "Hi friends, nenu mee Chantini! Mana oori business idea eeroju reello viral ayipoyindi... ventane follow kottandi!",
       "ageSculpt": {
         "pitchRatio": 1.019,
         "formant": "preserved",
@@ -2799,7 +2863,8 @@
       "accent": "#EC4899",
       "dialect": "godavari",
       "persona": "Main juicy gossiping 45 yr neighbor",
-      "sampleDialogue": "ఓయమ్మా నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా చెవిలో చెప్తాను ఎవరికీ చెప్పకండి అసలు ఆ విషయం విని షాకైపోయా!",
+      "sampleDialogue": "ఓయమ్మా, నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా? చెవిలో చెప్తాను, ఎవరికీ చెప్పకండి... అసలు ఆ విషయం విని షాకైపోయా!",
+      "sampleTinglish": "Oyammaa, ninna saayanthram em jarigindo thelusaa? Chevilo chepthaanu, evarikee cheppakandi... asalu aa vishayam vini shock ayipoyaa!",
       "ageSculpt": {
         "pitchRatio": 0.96,
         "formant": "preserved",
@@ -2846,7 +2911,8 @@
       "accent": "#EC4899",
       "dialect": "guntur_crisp",
       "persona": "Expressive eyebrow-raising gasps & punch",
-      "sampleDialogue": "ఓయమ్మా నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా చెవిలో చెప్తాను ఎవరికీ చెప్పకండి అసలు ఆ విషయం విని షాకైపోయా!",
+      "sampleDialogue": "ఓయమ్మా, నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా? చెవిలో చెప్తాను, ఎవరికీ చెప్పకండి... అసలు ఆ విషయం విని షాకైపోయా!",
+      "sampleTinglish": "Oyammaa, ninna saayanthram em jarigindo thelusaa? Chevilo chepthaanu, evarikee cheppakandi... asalu aa vishayam vini shock ayipoyaa!",
       "ageSculpt": {
         "pitchRatio": 0.989,
         "formant": "preserved",
@@ -2893,7 +2959,8 @@
       "accent": "#EC4899",
       "dialect": "godavari",
       "persona": "Hushed conspiratorial compound-wall chat",
-      "sampleDialogue": "ఓయమ్మా నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా చెవిలో చెప్తాను ఎవరికీ చెప్పకండి అసలు ఆ విషయం విని షాకైపోయా!",
+      "sampleDialogue": "ఓయమ్మా, నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా? చెవిలో చెప్తాను, ఎవరికీ చెప్పకండి... అసలు ఆ విషయం విని షాకైపోయా!",
+      "sampleTinglish": "Oyammaa, ninna saayanthram em jarigindo thelusaa? Chevilo chepthaanu, evarikee cheppakandi... asalu aa vishayam vini shock ayipoyaa!",
       "ageSculpt": {
         "pitchRatio": 0.931,
         "formant": "preserved",
@@ -2940,7 +3007,8 @@
       "accent": "#EC4899",
       "dialect": "guntur_crisp",
       "persona": "Quick-tongued candid commentator",
-      "sampleDialogue": "ఓయమ్మా నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా చెవిలో చెప్తాను ఎవరికీ చెప్పకండి అసలు ఆ విషయం విని షాకైపోయా!",
+      "sampleDialogue": "ఓయమ్మా, నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా? చెవిలో చెప్తాను, ఎవరికీ చెప్పకండి... అసలు ఆ విషయం విని షాకైపోయా!",
+      "sampleTinglish": "Oyammaa, ninna saayanthram em jarigindo thelusaa? Chevilo chepthaanu, evarikee cheppakandi... asalu aa vishayam vini shock ayipoyaa!",
       "ageSculpt": {
         "pitchRatio": 0.974,
         "formant": "preserved",
@@ -2987,7 +3055,8 @@
       "accent": "#EC4899",
       "dialect": "coastal_andhra",
       "persona": "Polite curious visitor asking questions",
-      "sampleDialogue": "ఓయమ్మా నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా చెవిలో చెప్తాను ఎవరికీ చెప్పకండి అసలు ఆ విషయం విని షాకైపోయా!",
+      "sampleDialogue": "ఓయమ్మా, నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా? చెవిలో చెప్తాను, ఎవరికీ చెప్పకండి... అసలు ఆ విషయం విని షాకైపోయా!",
+      "sampleTinglish": "Oyammaa, ninna saayanthram em jarigindo thelusaa? Chevilo chepthaanu, evarikee cheppakandi... asalu aa vishayam vini shock ayipoyaa!",
       "ageSculpt": {
         "pitchRatio": 0.941,
         "formant": "preserved",
@@ -3034,7 +3103,8 @@
       "accent": "#C084FC",
       "dialect": "coastal_andhra",
       "persona": "Main bright 16 yr schoolgirl student",
-      "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
+      "sampleDialogue": "అక్కా, రేపు టెన్త్ క్లాస్ మాథ్స్ టెస్ట్ ఉందంట! నాకు చాలా భయంగా ఉంది... కొంచెం సహాయం చేస్తావా?",
+      "sampleTinglish": "Akkaa, repu tenth class maths test undanta! Naaku chaalaa bhayangaa undi... konchem sahaayam chesthaavaa?",
       "ageSculpt": {
         "pitchRatio": 1.12,
         "vocalTractScale": 1.09,
@@ -3083,7 +3153,8 @@
       "accent": "#C084FC",
       "dialect": "godavari",
       "persona": "Soft thoughtful 16 yr student",
-      "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
+      "sampleDialogue": "అక్కా, రేపు టెన్త్ క్లాస్ మాథ్స్ టెస్ట్ ఉందంట! నాకు చాలా భయంగా ఉంది... కొంచెం సహాయం చేస్తావా?",
+      "sampleTinglish": "Akkaa, repu tenth class maths test undanta! Naaku chaalaa bhayangaa undi... konchem sahaayam chesthaavaa?",
       "ageSculpt": {
         "pitchRatio": 1.154,
         "vocalTractScale": 1.09,
@@ -3132,7 +3203,8 @@
       "accent": "#C084FC",
       "dialect": "guntur_crisp",
       "persona": "Confident class topper teen girl",
-      "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
+      "sampleDialogue": "అక్కా, రేపు టెన్త్ క్లాస్ మాథ్స్ టెస్ట్ ఉందంట! నాకు చాలా భయంగా ఉంది... కొంచెం సహాయం చేస్తావా?",
+      "sampleTinglish": "Akkaa, repu tenth class maths test undanta! Naaku chaalaa bhayangaa undi... konchem sahaayam chesthaavaa?",
       "ageSculpt": {
         "pitchRatio": 1.086,
         "vocalTractScale": 1.09,
@@ -3181,7 +3253,8 @@
       "accent": "#C084FC",
       "dialect": "krishna_neutral",
       "persona": "Lively friendly classmate voice",
-      "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
+      "sampleDialogue": "అక్కా, రేపు టెన్త్ క్లాస్ మాథ్స్ టెస్ట్ ఉందంట! నాకు చాలా భయంగా ఉంది... కొంచెం సహాయం చేస్తావా?",
+      "sampleTinglish": "Akkaa, repu tenth class maths test undanta! Naaku chaalaa bhayangaa undi... konchem sahaayam chesthaavaa?",
       "ageSculpt": {
         "pitchRatio": 1.137,
         "vocalTractScale": 1.09,
@@ -3230,7 +3303,8 @@
       "accent": "#C084FC",
       "dialect": "coastal_andhra",
       "persona": "Caring older-sister teen voice",
-      "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
+      "sampleDialogue": "అక్కా, రేపు టెన్త్ క్లాస్ మాథ్స్ టెస్ట్ ఉందంట! నాకు చాలా భయంగా ఉంది... కొంచెం సహాయం చేస్తావా?",
+      "sampleTinglish": "Akkaa, repu tenth class maths test undanta! Naaku chaalaa bhayangaa undi... konchem sahaayam chesthaavaa?",
       "ageSculpt": {
         "pitchRatio": 1.098,
         "vocalTractScale": 1.09,
@@ -3279,7 +3353,8 @@
       "accent": "#64748B",
       "dialect": "guntur_crisp",
       "persona": "Main gruff alert 50 yr school watchman",
-      "sampleDialogue": "ఏయ్ పిల్లలూ గేటు దగ్గర ఆగండి గంట కొట్టాకే లోపలికి వెళ్లాలి దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "sampleDialogue": "ఏయ్ పిల్లలూ, గేటు దగ్గర ఆగండి! గంట కొట్టాకే లోపలికి వెళ్లాలి. దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "sampleTinglish": "Ey pillaloo, gate daggara aagandi! Ganta kottaake lopaliki vellaali. Divya teacher vachaakane register theesthaanu.",
       "ageSculpt": {
         "pitchRatio": 0.9,
         "formant": "preserved",
@@ -3326,7 +3401,8 @@
       "accent": "#64748B",
       "dialect": "godavari",
       "persona": "Friendly caring uncle at school gate",
-      "sampleDialogue": "ఏయ్ పిల్లలూ గేటు దగ్గర ఆగండి గంట కొట్టాకే లోపలికి వెళ్లాలి దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "sampleDialogue": "ఏయ్ పిల్లలూ, గేటు దగ్గర ఆగండి! గంట కొట్టాకే లోపలికి వెళ్లాలి. దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "sampleTinglish": "Ey pillaloo, gate daggara aagandi! Ganta kottaake lopaliki vellaali. Divya teacher vachaakane register theesthaanu.",
       "ageSculpt": {
         "pitchRatio": 0.927,
         "formant": "preserved",
@@ -3373,7 +3449,8 @@
       "accent": "#64748B",
       "dialect": "guntur_crisp",
       "persona": "No-entry booming gatekeeper voice",
-      "sampleDialogue": "ఏయ్ పిల్లలూ గేటు దగ్గర ఆగండి గంట కొట్టాకే లోపలికి వెళ్లాలి దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "sampleDialogue": "ఏయ్ పిల్లలూ, గేటు దగ్గర ఆగండి! గంట కొట్టాకే లోపలికి వెళ్లాలి. దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "sampleTinglish": "Ey pillaloo, gate daggara aagandi! Ganta kottaake lopaliki vellaali. Divya teacher vachaakane register theesthaanu.",
       "ageSculpt": {
         "pitchRatio": 0.873,
         "formant": "preserved",
@@ -3420,7 +3497,8 @@
       "accent": "#64748B",
       "dialect": "coastal_andhra",
       "persona": "Low slow late-shift watchman tone",
-      "sampleDialogue": "ఏయ్ పిల్లలూ గేటు దగ్గర ఆగండి గంట కొట్టాకే లోపలికి వెళ్లాలి దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "sampleDialogue": "ఏయ్ పిల్లలూ, గేటు దగ్గర ఆగండి! గంట కొట్టాకే లోపలికి వెళ్లాలి. దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "sampleTinglish": "Ey pillaloo, gate daggara aagandi! Ganta kottaake lopaliki vellaali. Divya teacher vachaakane register theesthaanu.",
       "ageSculpt": {
         "pitchRatio": 0.913,
         "formant": "preserved",
@@ -3467,7 +3545,8 @@
       "accent": "#64748B",
       "dialect": "coastal_andhra",
       "persona": "Bold weathered local guard",
-      "sampleDialogue": "ఏయ్ పిల్లలూ గేటు దగ్గర ఆగండి గంట కొట్టాకే లోపలికి వెళ్లాలి దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "sampleDialogue": "ఏయ్ పిల్లలూ, గేటు దగ్గర ఆగండి! గంట కొట్టాకే లోపలికి వెళ్లాలి. దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "sampleTinglish": "Ey pillaloo, gate daggara aagandi! Ganta kottaake lopaliki vellaali. Divya teacher vachaakane register theesthaanu.",
       "ageSculpt": {
         "pitchRatio": 0.882,
         "formant": "preserved",
@@ -3514,7 +3593,8 @@
       "accent": "#FB7185",
       "dialect": "godavari",
       "persona": "Main warm hardworking 40 yr school aaya",
-      "sampleDialogue": "రా నాన్నా బుజ్జీ నీళ్ల సీసా మర్చిపోయావా ఇదిగో తీసుకో గది అంతా ఇప్పుడే తుడిచాను జాగ్రత్తగా నడవమ్మా.",
+      "sampleDialogue": "రా నాన్నా బుజ్జీ, నీళ్ల సీసా మర్చిపోయావా? ఇదిగో తీసుకో. గది అంతా ఇప్పుడే తుడిచాను, జాగ్రత్తగా నడవమ్మా.",
+      "sampleTinglish": "Raa naannaa bujjee, neella seesaa marchipoyaavaa? Idigo theesuko. Gadi anthaa ippude thudichaanu, jaagratthagaa nadavammaa.",
       "ageSculpt": {
         "pitchRatio": 0.96,
         "formant": "preserved",
@@ -3561,7 +3641,8 @@
       "accent": "#FB7185",
       "dialect": "coastal_andhra",
       "persona": "Gentle comforting helper to kids",
-      "sampleDialogue": "రా నాన్నా బుజ్జీ నీళ్ల సీసా మర్చిపోయావా ఇదిగో తీసుకో గది అంతా ఇప్పుడే తుడిచాను జాగ్రత్తగా నడవమ్మా.",
+      "sampleDialogue": "రా నాన్నా బుజ్జీ, నీళ్ల సీసా మర్చిపోయావా? ఇదిగో తీసుకో. గది అంతా ఇప్పుడే తుడిచాను, జాగ్రత్తగా నడవమ్మా.",
+      "sampleTinglish": "Raa naannaa bujjee, neella seesaa marchipoyaavaa? Idigo theesuko. Gadi anthaa ippude thudichaanu, jaagratthagaa nadavammaa.",
       "ageSculpt": {
         "pitchRatio": 0.989,
         "formant": "preserved",
@@ -3608,7 +3689,8 @@
       "accent": "#FB7185",
       "dialect": "guntur_crisp",
       "persona": "Energetic multitasking caretaker",
-      "sampleDialogue": "రా నాన్నా బుజ్జీ నీళ్ల సీసా మర్చిపోయావా ఇదిగో తీసుకో గది అంతా ఇప్పుడే తుడిచాను జాగ్రత్తగా నడవమ్మా.",
+      "sampleDialogue": "రా నాన్నా బుజ్జీ, నీళ్ల సీసా మర్చిపోయావా? ఇదిగో తీసుకో. గది అంతా ఇప్పుడే తుడిచాను, జాగ్రత్తగా నడవమ్మా.",
+      "sampleTinglish": "Raa naannaa bujjee, neella seesaa marchipoyaavaa? Idigo theesuko. Gadi anthaa ippude thudichaanu, jaagratthagaa nadavammaa.",
       "ageSculpt": {
         "pitchRatio": 0.931,
         "formant": "preserved",
@@ -3655,7 +3737,8 @@
       "accent": "#FB7185",
       "dialect": "godavari",
       "persona": "Warm gossipy corridor helper",
-      "sampleDialogue": "రా నాన్నా బుజ్జీ నీళ్ల సీసా మర్చిపోయావా ఇదిగో తీసుకో గది అంతా ఇప్పుడే తుడిచాను జాగ్రత్తగా నడవమ్మా.",
+      "sampleDialogue": "రా నాన్నా బుజ్జీ, నీళ్ల సీసా మర్చిపోయావా? ఇదిగో తీసుకో. గది అంతా ఇప్పుడే తుడిచాను, జాగ్రత్తగా నడవమ్మా.",
+      "sampleTinglish": "Raa naannaa bujjee, neella seesaa marchipoyaavaa? Idigo theesuko. Gadi anthaa ippude thudichaanu, jaagratthagaa nadavammaa.",
       "ageSculpt": {
         "pitchRatio": 0.974,
         "formant": "preserved",
@@ -3702,7 +3785,8 @@
       "accent": "#FB7185",
       "dialect": "guntur_crisp",
       "persona": "Caring-stern voice keeping kids safe",
-      "sampleDialogue": "రా నాన్నా బుజ్జీ నీళ్ల సీసా మర్చిపోయావా ఇదిగో తీసుకో గది అంతా ఇప్పుడే తుడిచాను జాగ్రత్తగా నడవమ్మా.",
+      "sampleDialogue": "రా నాన్నా బుజ్జీ, నీళ్ల సీసా మర్చిపోయావా? ఇదిగో తీసుకో. గది అంతా ఇప్పుడే తుడిచాను, జాగ్రత్తగా నడవమ్మా.",
+      "sampleTinglish": "Raa naannaa bujjee, neella seesaa marchipoyaavaa? Idigo theesuko. Gadi anthaa ippude thudichaanu, jaagratthagaa nadavammaa.",
       "ageSculpt": {
         "pitchRatio": 0.941,
         "formant": "preserved",
@@ -3749,7 +3833,8 @@
       "accent": "#38BDF8",
       "dialect": "coastal_andhra",
       "persona": "Bright mischievous 8-year-old boy",
-      "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
+      "sampleDialogue": "అమ్మా, నేను హోమ్‌వర్క్ అయిపోయాను! స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా?",
+      "sampleTinglish": "Ammaa, nenu homework ayipoyaanu! Snehithulatho cheruvu gattu daggara cricket aadukovadaaniki vellanaa?",
       "ageSculpt": {
         "pitchRatio": 1.35,
         "vocalTractScale": 1.34,
@@ -3798,7 +3883,8 @@
       "accent": "#38BDF8",
       "dialect": "guntur_crisp",
       "persona": "Playful energetic schoolboy",
-      "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
+      "sampleDialogue": "అమ్మా, నేను హోమ్‌వర్క్ అయిపోయాను! స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా?",
+      "sampleTinglish": "Ammaa, nenu homework ayipoyaanu! Snehithulatho cheruvu gattu daggara cricket aadukovadaaniki vellanaa?",
       "ageSculpt": {
         "pitchRatio": 1.391,
         "vocalTractScale": 1.34,
@@ -3847,7 +3933,8 @@
       "accent": "#38BDF8",
       "dialect": "godavari",
       "persona": "Innocent sweet-voiced kid",
-      "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
+      "sampleDialogue": "అమ్మా, నేను హోమ్‌వర్క్ అయిపోయాను! స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా?",
+      "sampleTinglish": "Ammaa, nenu homework ayipoyaanu! Snehithulatho cheruvu gattu daggara cricket aadukovadaaniki vellanaa?",
       "ageSculpt": {
         "pitchRatio": 1.31,
         "vocalTractScale": 1.34,
@@ -3896,7 +3983,8 @@
       "accent": "#38BDF8",
       "dialect": "krishna_neutral",
       "persona": "Curious storyteller boy",
-      "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
+      "sampleDialogue": "అమ్మా, నేను హోమ్‌వర్క్ అయిపోయాను! స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా?",
+      "sampleTinglish": "Ammaa, nenu homework ayipoyaanu! Snehithulatho cheruvu gattu daggara cricket aadukovadaaniki vellanaa?",
       "ageSculpt": {
         "pitchRatio": 1.37,
         "vocalTractScale": 1.34,
@@ -3945,7 +4033,8 @@
       "accent": "#38BDF8",
       "dialect": "coastal_andhra",
       "persona": "Lively sporty 10-year-old",
-      "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
+      "sampleDialogue": "అమ్మా, నేను హోమ్‌వర్క్ అయిపోయాను! స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా?",
+      "sampleTinglish": "Ammaa, nenu homework ayipoyaanu! Snehithulatho cheruvu gattu daggara cricket aadukovadaaniki vellanaa?",
       "ageSculpt": {
         "pitchRatio": 1.323,
         "vocalTractScale": 1.34,
@@ -3994,7 +4083,8 @@
       "accent": "#2DD4BF",
       "dialect": "guntur_crisp",
       "persona": "Confident breezy teen",
-      "sampleDialogue": "అరేయ్ బస్సు మిస్ అవుతుందేమో త్వరగా రా మచ్చా ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "sampleDialogue": "అరేయ్, బస్సు మిస్ అవుతుందేమో! త్వరగా రా మచ్చా, ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "sampleTinglish": "Arey, bus miss avuthundemo! Thvaragaa raa machchaa, eeroju oori kabaddi match finals choodaali.",
       "ageSculpt": {
         "pitchRatio": 1.14,
         "formant": "preserved",
@@ -4041,7 +4131,8 @@
       "accent": "#2DD4BF",
       "dialect": "coastal_andhra",
       "persona": "Friendly neighborhood boy",
-      "sampleDialogue": "అరేయ్ బస్సు మిస్ అవుతుందేమో త్వరగా రా మచ్చా ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "sampleDialogue": "అరేయ్, బస్సు మిస్ అవుతుందేమో! త్వరగా రా మచ్చా, ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "sampleTinglish": "Arey, bus miss avuthundemo! Thvaragaa raa machchaa, eeroju oori kabaddi match finals choodaali.",
       "ageSculpt": {
         "pitchRatio": 1.174,
         "formant": "preserved",
@@ -4088,7 +4179,8 @@
       "accent": "#2DD4BF",
       "dialect": "godavari",
       "persona": "Lighthearted teasing teen",
-      "sampleDialogue": "అరేయ్ బస్సు మిస్ అవుతుందేమో త్వరగా రా మచ్చా ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "sampleDialogue": "అరేయ్, బస్సు మిస్ అవుతుందేమో! త్వరగా రా మచ్చా, ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "sampleTinglish": "Arey, bus miss avuthundemo! Thvaragaa raa machchaa, eeroju oori kabaddi match finals choodaali.",
       "ageSculpt": {
         "pitchRatio": 1.106,
         "formant": "preserved",
@@ -4135,7 +4227,8 @@
       "accent": "#2DD4BF",
       "dialect": "krishna_neutral",
       "persona": "Thoughtful quiet teen",
-      "sampleDialogue": "అరేయ్ బస్సు మిస్ అవుతుందేమో త్వరగా రా మచ్చా ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "sampleDialogue": "అరేయ్, బస్సు మిస్ అవుతుందేమో! త్వరగా రా మచ్చా, ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "sampleTinglish": "Arey, bus miss avuthundemo! Thvaragaa raa machchaa, eeroju oori kabaddi match finals choodaali.",
       "ageSculpt": {
         "pitchRatio": 1.157,
         "formant": "preserved",
@@ -4182,7 +4275,8 @@
       "accent": "#2DD4BF",
       "dialect": "guntur_crisp",
       "persona": "High-energy sports teen",
-      "sampleDialogue": "అరేయ్ బస్సు మిస్ అవుతుందేమో త్వరగా రా మచ్చా ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "sampleDialogue": "అరేయ్, బస్సు మిస్ అవుతుందేమో! త్వరగా రా మచ్చా, ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "sampleTinglish": "Arey, bus miss avuthundemo! Thvaragaa raa machchaa, eeroju oori kabaddi match finals choodaali.",
       "ageSculpt": {
         "pitchRatio": 1.117,
         "formant": "preserved",
@@ -4229,7 +4323,8 @@
       "accent": "#60A5FA",
       "dialect": "krishna_neutral",
       "persona": "Smart campus leader",
-      "sampleDialogue": "సర్ ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను ఒక్కసారి చూసి మీ సలహా చెప్పగలరా?",
+      "sampleDialogue": "సర్, ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను. ఒక్కసారి చూసి, మీ సలహా చెప్పగలరా?",
+      "sampleTinglish": "Sir, ee project report raathranthaa koorchuni poorthi chesaanu. Okkasaari choosi, mee salaha cheppagalaraa?",
       "ageSculpt": {
         "pitchRatio": 1.03,
         "formant": "preserved",
@@ -4276,7 +4371,8 @@
       "accent": "#60A5FA",
       "dialect": "guntur_crisp",
       "persona": "Energetic college buddy",
-      "sampleDialogue": "సర్ ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను ఒక్కసారి చూసి మీ సలహా చెప్పగలరా?",
+      "sampleDialogue": "సర్, ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను. ఒక్కసారి చూసి, మీ సలహా చెప్పగలరా?",
+      "sampleTinglish": "Sir, ee project report raathranthaa koorchuni poorthi chesaanu. Okkasaari choosi, mee salaha cheppagalaraa?",
       "ageSculpt": {
         "pitchRatio": 1.061,
         "formant": "preserved",
@@ -4323,7 +4419,8 @@
       "accent": "#60A5FA",
       "dialect": "coastal_andhra",
       "persona": "Earnest sincere student",
-      "sampleDialogue": "సర్ ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను ఒక్కసారి చూసి మీ సలహా చెప్పగలరా?",
+      "sampleDialogue": "సర్, ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను. ఒక్కసారి చూసి, మీ సలహా చెప్పగలరా?",
+      "sampleTinglish": "Sir, ee project report raathranthaa koorchuni poorthi chesaanu. Okkasaari choosi, mee salaha cheppagalaraa?",
       "ageSculpt": {
         "pitchRatio": 0.999,
         "formant": "preserved",
@@ -4370,7 +4467,8 @@
       "accent": "#60A5FA",
       "dialect": "godavari",
       "persona": "Humorous easygoing guy",
-      "sampleDialogue": "సర్ ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను ఒక్కసారి చూసి మీ సలహా చెప్పగలరా?",
+      "sampleDialogue": "సర్, ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను. ఒక్కసారి చూసి, మీ సలహా చెప్పగలరా?",
+      "sampleTinglish": "Sir, ee project report raathranthaa koorchuni poorthi chesaanu. Okkasaari choosi, mee salaha cheppagalaraa?",
       "ageSculpt": {
         "pitchRatio": 1.045,
         "formant": "preserved",
@@ -4417,7 +4515,8 @@
       "accent": "#60A5FA",
       "dialect": "krishna_neutral",
       "persona": "Deep-voiced engineering senior",
-      "sampleDialogue": "సర్ ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను ఒక్కసారి చూసి మీ సలహా చెప్పగలరా?",
+      "sampleDialogue": "సర్, ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను. ఒక్కసారి చూసి, మీ సలహా చెప్పగలరా?",
+      "sampleTinglish": "Sir, ee project report raathranthaa koorchuni poorthi chesaanu. Okkasaari choosi, mee salaha cheppagalaraa?",
       "ageSculpt": {
         "pitchRatio": 1.009,
         "formant": "preserved",
@@ -4464,7 +4563,8 @@
       "accent": "#A78BFA",
       "dialect": "coastal_andhra",
       "persona": "Cheerful bicycle postman",
-      "sampleDialogue": "అయ్యా ఉత్తరం వచ్చింది సంతకం పెట్టండి అలాగే రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "sampleDialogue": "అయ్యా, ఉత్తరం వచ్చింది, ఇక్కడ సంతకం పెట్టండి! అలాగే, రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "sampleTinglish": "Ayyaa, uttharam vachindi, ikkada santhakam pettandi! Alaage, repu market daggara thaajaa kooragaayalu vasthaayata.",
       "ageSculpt": {
         "pitchRatio": 0.97,
         "formant": "preserved",
@@ -4511,7 +4611,8 @@
       "accent": "#A78BFA",
       "dialect": "krishna_neutral",
       "persona": "Calm reassuring village doctor",
-      "sampleDialogue": "అయ్యా ఉత్తరం వచ్చింది సంతకం పెట్టండి అలాగే రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "sampleDialogue": "అయ్యా, ఉత్తరం వచ్చింది, ఇక్కడ సంతకం పెట్టండి! అలాగే, రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "sampleTinglish": "Ayyaa, uttharam vachindi, ikkada santhakam pettandi! Alaage, repu market daggara thaajaa kooragaayalu vasthaayata.",
       "ageSculpt": {
         "pitchRatio": 0.999,
         "formant": "preserved",
@@ -4558,7 +4659,8 @@
       "accent": "#A78BFA",
       "dialect": "godavari",
       "persona": "Melodic traditional temple priest",
-      "sampleDialogue": "అయ్యా ఉత్తరం వచ్చింది సంతకం పెట్టండి అలాగే రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "sampleDialogue": "అయ్యా, ఉత్తరం వచ్చింది, ఇక్కడ సంతకం పెట్టండి! అలాగే, రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "sampleTinglish": "Ayyaa, uttharam vachindi, ikkada santhakam pettandi! Alaage, repu market daggara thaajaa kooragaayalu vasthaayata.",
       "ageSculpt": {
         "pitchRatio": 0.941,
         "formant": "preserved",
@@ -4605,7 +4707,8 @@
       "accent": "#A78BFA",
       "dialect": "guntur_crisp",
       "persona": "Energetic witty auto driver",
-      "sampleDialogue": "అయ్యా ఉత్తరం వచ్చింది సంతకం పెట్టండి అలాగే రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "sampleDialogue": "అయ్యా, ఉత్తరం వచ్చింది, ఇక్కడ సంతకం పెట్టండి! అలాగే, రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "sampleTinglish": "Ayyaa, uttharam vachindi, ikkada santhakam pettandi! Alaage, repu market daggara thaajaa kooragaayalu vasthaayata.",
       "ageSculpt": {
         "pitchRatio": 0.985,
         "formant": "preserved",
@@ -4652,7 +4755,8 @@
       "accent": "#A78BFA",
       "dialect": "godavari",
       "persona": "Friendly local shopkeeper",
-      "sampleDialogue": "అయ్యా ఉత్తరం వచ్చింది సంతకం పెట్టండి అలాగే రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "sampleDialogue": "అయ్యా, ఉత్తరం వచ్చింది, ఇక్కడ సంతకం పెట్టండి! అలాగే, రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "sampleTinglish": "Ayyaa, uttharam vachindi, ikkada santhakam pettandi! Alaage, repu market daggara thaajaa kooragaayalu vasthaayata.",
       "ageSculpt": {
         "pitchRatio": 0.951,
         "formant": "preserved",
@@ -4699,7 +4803,8 @@
       "accent": "#94A3B8",
       "dialect": "godavari",
       "persona": "Loving story-telling Thatha",
-      "sampleDialogue": "అబ్బాయి మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా ఊరంతా ఒకే కుటుంబంలా ప్రేమగా బతికేవాళ్లం రా.",
+      "sampleDialogue": "అబ్బాయ్, మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా... ఊరంతా ఒకే కుటుంబంలా, ప్రేమగా బతికేవాళ్లం రా.",
+      "sampleTinglish": "Abbaayi, maa kaalamlo inni sadupaayaalu lekapoyinaa... ooranthaa oke kutumbamlaa, premagaa bathikevaallam raa.",
       "ageSculpt": {
         "pitchRatio": 0.82,
         "formant": "preserved",
@@ -4746,7 +4851,8 @@
       "accent": "#94A3B8",
       "dialect": "coastal_andhra",
       "persona": "Wise gentle village elder",
-      "sampleDialogue": "అబ్బాయి మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా ఊరంతా ఒకే కుటుంబంలా ప్రేమగా బతికేవాళ్లం రా.",
+      "sampleDialogue": "అబ్బాయ్, మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా... ఊరంతా ఒకే కుటుంబంలా, ప్రేమగా బతికేవాళ్లం రా.",
+      "sampleTinglish": "Abbaayi, maa kaalamlo inni sadupaayaalu lekapoyinaa... ooranthaa oke kutumbamlaa, premagaa bathikevaallam raa.",
       "ageSculpt": {
         "pitchRatio": 0.845,
         "formant": "preserved",
@@ -4793,7 +4899,8 @@
       "accent": "#94A3B8",
       "dialect": "krishna_neutral",
       "persona": "Dignified retired professor",
-      "sampleDialogue": "అబ్బాయి మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా ఊరంతా ఒకే కుటుంబంలా ప్రేమగా బతికేవాళ్లం రా.",
+      "sampleDialogue": "అబ్బాయ్, మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా... ఊరంతా ఒకే కుటుంబంలా, ప్రేమగా బతికేవాళ్లం రా.",
+      "sampleTinglish": "Abbaayi, maa kaalamlo inni sadupaayaalu lekapoyinaa... ooranthaa oke kutumbamlaa, premagaa bathikevaallam raa.",
       "ageSculpt": {
         "pitchRatio": 0.795,
         "formant": "preserved",
@@ -4840,7 +4947,8 @@
       "accent": "#94A3B8",
       "dialect": "guntur_crisp",
       "persona": "Spirited gruff grandfather",
-      "sampleDialogue": "అబ్బాయి మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా ఊరంతా ఒకే కుటుంబంలా ప్రేమగా బతికేవాళ్లం రా.",
+      "sampleDialogue": "అబ్బాయ్, మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా... ఊరంతా ఒకే కుటుంబంలా, ప్రేమగా బతికేవాళ్లం రా.",
+      "sampleTinglish": "Abbaayi, maa kaalamlo inni sadupaayaalu lekapoyinaa... ooranthaa oke kutumbamlaa, premagaa bathikevaallam raa.",
       "ageSculpt": {
         "pitchRatio": 0.832,
         "formant": "preserved",
@@ -4887,7 +4995,8 @@
       "accent": "#94A3B8",
       "dialect": "godavari",
       "persona": "Soft frail 80+ elder",
-      "sampleDialogue": "అబ్బాయి మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా ఊరంతా ఒకే కుటుంబంలా ప్రేమగా బతికేవాళ్లం రా.",
+      "sampleDialogue": "అబ్బాయ్, మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా... ఊరంతా ఒకే కుటుంబంలా, ప్రేమగా బతికేవాళ్లం రా.",
+      "sampleTinglish": "Abbaayi, maa kaalamlo inni sadupaayaalu lekapoyinaa... ooranthaa oke kutumbamlaa, premagaa bathikevaallam raa.",
       "ageSculpt": {
         "pitchRatio": 0.804,
         "formant": "preserved",
@@ -4934,7 +5043,8 @@
       "accent": "#E2E8F0",
       "dialect": "godavari",
       "persona": "Affectionate blessing Bamma",
-      "sampleDialogue": "ఓయమ్మా బుజ్జీ కడుపు నిండా తిన్నావా లేదా ఒంట్లో శక్తి ఉండాలంటే వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "sampleDialogue": "ఓయమ్మా బుజ్జీ, కడుపు నిండా తిన్నావా లేదా? ఒంట్లో శక్తి ఉండాలంటే, వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "sampleTinglish": "Oyammaa bujjee, kadupu nindaa thinnaavaa ledaa? Ontlo shakthi undaalaante, velaki intha annam thinaali thallee.",
       "ageSculpt": {
         "pitchRatio": 0.85,
         "formant": "preserved",
@@ -4981,7 +5091,8 @@
       "accent": "#E2E8F0",
       "dialect": "coastal_andhra",
       "persona": "Warm folk-tale Ammamma",
-      "sampleDialogue": "ఓయమ్మా బుజ్జీ కడుపు నిండా తిన్నావా లేదా ఒంట్లో శక్తి ఉండాలంటే వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "sampleDialogue": "ఓయమ్మా బుజ్జీ, కడుపు నిండా తిన్నావా లేదా? ఒంట్లో శక్తి ఉండాలంటే, వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "sampleTinglish": "Oyammaa bujjee, kadupu nindaa thinnaavaa ledaa? Ontlo shakthi undaalaante, velaki intha annam thinaali thallee.",
       "ageSculpt": {
         "pitchRatio": 0.875,
         "formant": "preserved",
@@ -5028,7 +5139,8 @@
       "accent": "#E2E8F0",
       "dialect": "guntur_crisp",
       "persona": "Feisty sharp-witted grandma",
-      "sampleDialogue": "ఓయమ్మా బుజ్జీ కడుపు నిండా తిన్నావా లేదా ఒంట్లో శక్తి ఉండాలంటే వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "sampleDialogue": "ఓయమ్మా బుజ్జీ, కడుపు నిండా తిన్నావా లేదా? ఒంట్లో శక్తి ఉండాలంటే, వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "sampleTinglish": "Oyammaa bujjee, kadupu nindaa thinnaavaa ledaa? Ontlo shakthi undaalaante, velaki intha annam thinaali thallee.",
       "ageSculpt": {
         "pitchRatio": 0.825,
         "formant": "preserved",
@@ -5075,7 +5187,8 @@
       "accent": "#E2E8F0",
       "dialect": "godavari",
       "persona": "Devotional calm elder",
-      "sampleDialogue": "ఓయమ్మా బుజ్జీ కడుపు నిండా తిన్నావా లేదా ఒంట్లో శక్తి ఉండాలంటే వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "sampleDialogue": "ఓయమ్మా బుజ్జీ, కడుపు నిండా తిన్నావా లేదా? ఒంట్లో శక్తి ఉండాలంటే, వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "sampleTinglish": "Oyammaa bujjee, kadupu nindaa thinnaavaa ledaa? Ontlo shakthi undaalaante, velaki intha annam thinaali thallee.",
       "ageSculpt": {
         "pitchRatio": 0.863,
         "formant": "preserved",
@@ -5122,7 +5235,8 @@
       "accent": "#E2E8F0",
       "dialect": "krishna_neutral",
       "persona": "Dignified family matriarch",
-      "sampleDialogue": "ఓయమ్మా బుజ్జీ కడుపు నిండా తిన్నావా లేదా ఒంట్లో శక్తి ఉండాలంటే వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "sampleDialogue": "ఓయమ్మా బుజ్జీ, కడుపు నిండా తిన్నావా లేదా? ఒంట్లో శక్తి ఉండాలంటే, వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "sampleTinglish": "Oyammaa bujjee, kadupu nindaa thinnaavaa ledaa? Ontlo shakthi undaalaante, velaki intha annam thinaali thallee.",
       "ageSculpt": {
         "pitchRatio": 0.833,
         "formant": "preserved",
