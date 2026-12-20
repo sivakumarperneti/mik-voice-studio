@@ -2,7 +2,7 @@
 set -euo pipefail
 
 APP_ID="mik-voice-studio"
-VERSION="1.0.0"
+VERSION="1.1.0"
 ARCH="all"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -46,7 +46,7 @@ cat > "$BUILD_DIR/usr/share/applications/${APP_ID}.desktop" <<'EOF'
 [Desktop Entry]
 Name=MIK voice studio
 GenericName=Andhra Telugu TTS Studio
-Comment=80 Andhra-style Telugu character voices with 10 modulations and studio REST API
+Comment=95 Andhra-style Telugu village & studio voices with 10 modulations and REST API
 Exec=/usr/bin/mik-voice-studio
 Icon=mik-voice-studio
 Terminal=false
@@ -67,7 +67,7 @@ Depends: python3 (>= 3.8), python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1 | gir1
 Recommends: espeak-ng
 Maintainer: Shiva Perneti <sivakumarperneti@gmail.com>
 Description: MIK voice studio — Andhra Telugu Character TTS & Integration Console
- Personal studio text-to-speech application featuring 80 distinct Andhra-style
+ Personal studio text-to-speech application featuring 95 distinct Andhra-style
  Telugu character voices across 16 age/gender categories (child 8-10 yrs through
  70+ grandfather/grandmother, students, married couples, and separate middle-aged
  personas), each with 10 expressive voice modulations and a local REST API server.

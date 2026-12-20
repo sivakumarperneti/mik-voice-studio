@@ -1,6 +1,6 @@
 # MIK voice studio — Studio Integration Guide
 
-MIK voice studio exposes **80 Andhra-style Telugu character voices** across **16 age & gender categories** (5 voices per category), each supporting **10 expressive voice modulations** (**800 total presets**).
+MIK voice studio exposes **95 Andhra-style Telugu character voices** across **19 categories** (13 Main Village Cast roles + 6 supporting groups, 5 voices per category), each supporting **10 expressive voice modulations** (**950 total presets**).
 
 ## 1. Quick Start — Local REST API (Linux App or Server)
 
@@ -27,7 +27,7 @@ python3 linux/server.py
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | `GET` | `/api/health` | Status, active engine, `ffmpeg`, voice/modulation counts |
-| `GET` | `/api/voices` | List all 80 voices (optional `?category=`, `?gender=`, `?ageGroup=`) |
+| `GET` | `/api/voices` | List all 95 voices (optional `?category=`, `?gender=`, `?ageGroup=`) |
 | `GET` | `/api/modulations` | List all 10 expressive modulations and DSP curves |
 | `GET` | `/api/manifest` | Complete canonical studio manifest (`voices.json`) |
 | `POST` | `/api/synthesize` | Synthesize single Andhra Telugu line → returns `audio/wav` |
@@ -48,24 +48,25 @@ python3 linux/server.py
 }
 ```
 
-## 3. Character Category Taxonomy (16 × 5 = 80 Voices)
+## 3. Character Category Taxonomy (19 × 5 = 95 Voices)
 
-- `child_boy` (8–10 yrs, 5 voices)
-- `child_girl` (8–10 yrs, 5 voices)
-- `teen_boy` (13–17 yrs, 5 voices)
-- `teen_girl` (13–17 yrs, 5 voices)
-- `student_male` (18–23 yrs, 5 voices)
-- `student_female` (18–23 yrs, 5 voices)
-- `married_man` (28–42 yrs, 5 voices)
-- `married_woman` (26–40 yrs, 5 voices)
-- `middle_man_family` (43–58 yrs, 5 voices)
-- `middle_man_authority` (43–58 yrs, 5 voices)
-- `middle_man_rustic` (43–58 yrs, 5 voices)
-- `middle_woman_warm` (42–56 yrs, 5 voices)
-- `middle_woman_pro` (42–56 yrs, 5 voices)
-- `middle_woman_expressive` (42–56 yrs, 5 voices)
-- `grandfather` (70+ yrs, 5 voices)
-- `grandmother` (70+ yrs, 5 voices)
+### Main Village Cast (13 Roles × 5 Voices = 65)
+- `bujji` — Bujji (8–10 yrs, female kid)
+- `kodalu` — Kodalu (25 yrs, female)
+- `koduku` — Koduku (30 yrs, male)
+- `amma` — Amma (50 yrs, female)
+- `nanna` — Nanna (55 yrs, male)
+- `tea_stall_babai` — Tea Stall Babai (60 yrs, male)
+- `sarpanch` — Sarpanch (45 yrs, male)
+- `divya_teacher` — Divya, young school teacher (22–25 yrs, female)
+- `chanti` — Chanti, social media influencer & entrepreneur (22–27 yrs, male)
+- `pakkinti_aunty` — Pakkinti Aunty, gossiping neighbor (45 yrs, female)
+- `student_female_16` — Female Student (16 yrs, female)
+- `school_watchman` — School Watchman (50 yrs, male)
+- `school_aaya` — School Aaya (40 yrs, female)
+
+### Additional & Extra Supporting Voices (6 Groups × 5 Voices = 30)
+- `child_boy` (8–10 yrs), `teen_boy` (13–17 yrs), `student_male` (18–23 yrs), `village_extras` (Postman, Dr. Rao, Pujari Sastry, Auto Srinu, Kirana Appa Rao), `grandfather` (70+ yrs), `grandmother` (70+ yrs)
 
 ## 4. The 10 Modulations per Voice
 

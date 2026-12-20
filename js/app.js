@@ -96,10 +96,14 @@
     const f = state.filter;
     let visibleVoices = 0;
     const html = [];
+    let renderedMainHeader = false;
+    let renderedSupportHeader = false;
 
     V.MIK_CATEGORIES.forEach((cat) => {
       const voices = V.MIK_VOICES.filter((v) => {
         if (v.categoryId !== cat.id) return false;
+        if (f === 'main' && cat.groupTier !== 'main') return false;
+        if (f === 'supporting' && cat.groupTier !== 'supporting') return false;
         if (f === 'male' && v.gender !== 'male') return false;
         if (f === 'female' && v.gender !== 'female') return false;
         if (['child', 'youth', 'student', 'adult', 'middle', 'elder'].includes(f) && v.ageGroup !== f) return false;
@@ -110,13 +114,21 @@
         return true;
       });
       if (!voices.length) return;
+      if (cat.groupTier === 'main' && !renderedMainHeader) {
+        html.push('<div class="tier-divider"><span>Main Village Cast</span><span>13 roles</span></div>');
+        renderedMainHeader = true;
+      }
+      if (cat.groupTier === 'supporting' && !renderedSupportHeader) {
+        html.push('<div class="tier-divider supporting"><span>Additional &amp; Extra Voices</span><span>6 groups</span></div>');
+        renderedSupportHeader = true;
+      }
       visibleVoices += voices.length;
       const collapsed = state.collapsedCats.has(cat.id) && !q;
       html.push(`
         <div class="cat-group ${collapsed ? 'collapsed' : ''}" data-cat="${cat.id}">
           <button class="cat-header" type="button" data-toggle-cat="${cat.id}">
             <div class="cat-title-wrap">
-              <div class="cat-name"><span class="cat-dot" style="background:${cat.accent}"></span>${cat.label}</div>
+              <div class="cat-name"><span class="cat-dot" style="background:${cat.accent}"></span>${cat.label}${cat.groupTier === 'main' ? ' <span class="main-badge">MAIN</span>' : ''}</div>
               <div class="cat-sub">${cat.teluguLabel} · ${cat.ageRange}</div>
             </div>
             <span class="cat-meta">${voices.length}</span>
@@ -434,13 +446,17 @@
     return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  // Scene Script
+  // Scene Script — Default Main Village Cast Demo
   function loadDemoScene() {
     state.scene = [
-      { voiceId: 'child_boy_01_chintu', modulationId: 'excited', text: 'తాతయ్యా ఈరోజు స్కూల్లో నాకు ఫస్ట్ ప్రైజ్ వచ్చింది చూడండి!' },
-      { voiceId: 'grandfather_01_ramaiah', modulationId: 'smiling', text: 'అబ్బా భలే చేశావ్ రా నాన్నా నిజంగా నాకు చాలా సంతోషంగా ఉంది!' },
-      { voiceId: 'married_woman_01_padma', modulationId: 'natural', text: 'అందరూ చేతులు కడుక్కోండి వేడివేడిగా భోజనం సిద్ధంగా ఉంది.' },
-      { voiceId: 'middle_man_authority_01_krishna_murthy', modulationId: 'commanding', text: 'సరే పదండి సాయంత్రం లోపల ఊరికి బయల్దేరాలి అందరూ తయారవ్వండి.' }
+      { voiceId: 'bujji_01_bujji', modulationId: 'excited', text: 'అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారండీ నాన్నకు కూడా చూపించాలి!' },
+      { voiceId: 'amma_01_amma', modulationId: 'smiling', text: 'భలే చేశావు తల్లీ ముందు చేతులు కడుక్కో కోడలు వేడిగా టిఫిన్ సిద్ధం చేసింది.' },
+      { voiceId: 'kodalu_01_kodalu', modulationId: 'natural', text: 'మామయ్యా ఇదిగోండి వేడివేడి ఇడ్లీ మీకు అల్లం చట్నీ వడ్డించనా?' },
+      { voiceId: 'nanna_01_nanna', modulationId: 'commanding', text: 'సరే కొడుకా తిన్నాక సర్పంచ్ గారిని కలిసి రావాలి టీ స్టాల్ బాబాయ్ దగ్గర అందరూ ఉంటారు.' },
+      { voiceId: 'tea_stall_babai_01_tea_babai', modulationId: 'smiling', text: 'రాండి బాబూ వేడి అల్లం టీ పోస్తాను ఊరి సంగతులన్నీ ఇక్కడే తేలిపోతాయి!' },
+      { voiceId: 'pakkinti_aunty_01_pakkinti_aunty', modulationId: 'whispering', text: 'ఓయమ్మా నిన్న సాయంత్రం చంటి వీడియో వైరల్ అయిందట నిజమేనా చెప్పు!' },
+      { voiceId: 'chanti_01_chanti', modulationId: 'excited', text: 'హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి స్టార్టప్ కథ ఇవాళ రీల్‌లో ట్రెండింగ్ అయిపోయింది!' },
+      { voiceId: 'sarpanch_01_sarpanch', modulationId: 'commanding', text: 'అందరూ శ్రద్ధగా వినండి మన ఊరి స్కూల్ కోసం కొత్త భవనం కట్టించబోతున్నాం!' }
     ];
     renderSceneLines();
   }
@@ -587,7 +603,7 @@
     // Export manifest
     const doExportManifest = () => {
       I.downloadJson(V.exportManifest(), 'mik-voice-manifest.json');
-      showToast('Exported 80-voice manifest JSON');
+      showToast('Exported 95-voice manifest JSON');
     };
     $('exportManifestBtn').addEventListener('click', doExportManifest);
     $('downloadManifestBtn2').addEventListener('click', doExportManifest);

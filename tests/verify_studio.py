@@ -24,7 +24,14 @@ def test_manifest() -> None:
     voices = manifest["voices"]
     mods = manifest["modulations"]
 
-    assert len(cats) >= 16, f"Expected >=16 categories, got {len(cats)}"
+    required_main = {
+        "bujji", "kodalu", "koduku", "amma", "nanna", "tea_stall_babai",
+        "sarpanch", "divya_teacher", "chanti", "pakkinti_aunty",
+        "student_female_16", "school_watchman", "school_aaya",
+    }
+    actual_main = {c["id"] for c in cats if c.get("groupTier") == "main"}
+    assert required_main == actual_main, f"Main village cast mismatch: {actual_main}"
+    assert len(cats) == 19, f"Expected 19 categories, got {len(cats)}"
     assert len(mods) == 10, f"Expected 10 modulations, got {len(mods)}"
     assert len(voices) == len(cats) * 5, f"Expected {len(cats)*5} voices, got {len(voices)}"
 
@@ -62,10 +69,11 @@ def test_rest_api() -> None:
     try:
         base = f"http://127.0.0.1:{port}"
         health = json.loads(urllib.request.urlopen(f"{base}/api/health", timeout=5).read())
-        assert health["status"] == "ok" and health["counts"]["voices"] == 80
+        assert health["status"] == "ok" and health["counts"]["voices"] == 95
+        assert health["counts"]["mainVillageCategories"] == 13
 
-        voices_gm = json.loads(urllib.request.urlopen(f"{base}/api/voices?category=grandmother", timeout=5).read())
-        assert voices_gm["count"] == 5
+        voices_bujji = json.loads(urllib.request.urlopen(f"{base}/api/voices?category=bujji", timeout=5).read())
+        assert voices_bujji["count"] == 5
 
         mods = json.loads(urllib.request.urlopen(f"{base}/api/modulations", timeout=5).read())
         assert mods["count"] == 10
@@ -83,7 +91,7 @@ def test_rest_api() -> None:
 
 
 def test_deb() -> None:
-    deb = ROOT / "dist" / "mik-voice-studio_1.0.0_all.deb"
+    deb = ROOT / "dist" / "mik-voice-studio_1.1.0_all.deb"
     assert deb.exists() and deb.stat().st_size > 10000, f"Missing or tiny .deb: {deb}"
     info = subprocess.run(["dpkg-deb", "--info", str(deb)], capture_output=True, text=True)
     assert info.returncode == 0 and "Package: mik-voice-studio" in info.stdout

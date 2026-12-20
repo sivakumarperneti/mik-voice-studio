@@ -18,7 +18,7 @@
         <img src="assets/icon.svg" alt="MIK voice studio" class="brand-logo" />
         <div class="brand-text">
           <div class="brand-title">MIK <span>voice studio</span></div>
-          <div class="brand-sub">Andhra Telugu Character TTS · 80 Voices · 10 Modulations</div>
+          <div class="brand-sub">Andhra Telugu Village TTS · 95 Voices · 10 Modulations</div>
         </div>
       </div>
 
@@ -37,7 +37,7 @@
         <button id="themeToggle" class="icon-btn" title="Toggle Light / Dark Studio Theme" aria-label="Toggle theme">
           <span id="themeIcon">☀</span>
         </button>
-        <button id="exportManifestBtn" class="btn btn-ghost btn-sm" title="Download full 80-voice JSON manifest">
+        <button id="exportManifestBtn" class="btn btn-ghost btn-sm" title="Download full 95-voice JSON manifest">
           Export JSON
         </button>
       </div>
@@ -46,12 +46,12 @@
     <!-- VIEW 1: VOICE CONSOLE -->
     <main id="view-console" class="view active">
       <div class="console-grid">
-        <!-- Left Rail: Character Bank (16 Categories × 5 Voices = 80) -->
+        <!-- Left Rail: Character Bank (13 Main Village + 6 Supporting = 95 Voices) -->
         <aside class="panel rail-left">
           <div class="panel-head">
             <div>
               <h2>Character Bank</h2>
-              <span class="muted-xs" id="voiceCountLabel">80 voices · 16 groups</span>
+              <span class="muted-xs" id="voiceCountLabel">95 voices · 19 groups</span>
             </div>
             <button id="toggleAllGroupsBtn" class="link-btn" title="Expand or collapse all groups">Collapse</button>
           </div>
@@ -60,12 +60,13 @@
           </div>
           <div class="filter-chips" id="ageFilterChips">
             <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="main">Main Village</button>
+            <button class="chip" data-filter="supporting">Extras</button>
             <button class="chip" data-filter="child">Child</button>
-            <button class="chip" data-filter="youth">Teen</button>
+            <button class="chip" data-filter="youth">Youth</button>
             <button class="chip" data-filter="student">Student</button>
-            <button class="chip" data-filter="adult">Married</button>
             <button class="chip" data-filter="middle">Middle</button>
-            <button class="chip" data-filter="elder">70+ Elder</button>
+            <button class="chip" data-filter="elder">70+</button>
             <button class="chip" data-filter="male">♂ M</button>
             <button class="chip" data-filter="female">♀ F</button>
           </div>
@@ -277,7 +278,7 @@
 
           <div class="endpoint-list">
             <div class="endpoint"><span class="method get">GET</span><code>/api/health</code><span>Engine status, ffmpeg &amp; installed TTS backends</span></div>
-            <div class="endpoint"><span class="method get">GET</span><code>/api/voices</code><span>All 80 voices (filter: ?category=&amp;gender=&amp;ageGroup=)</span></div>
+            <div class="endpoint"><span class="method get">GET</span><code>/api/voices</code><span>All 95 voices (filter: ?category=&amp;gender=&amp;ageGroup=)</span></div>
             <div class="endpoint"><span class="method get">GET</span><code>/api/modulations</code><span>All 10 modulation definitions &amp; DSP parameters</span></div>
             <div class="endpoint"><span class="method post">POST</span><code>/api/synthesize</code><span>Generate Andhra Telugu WAV with modulation &amp; zero-pause flow</span></div>
             <div class="endpoint"><span class="method post">POST</span><code>/api/batch</code><span>Synthesize &amp; stitch multi-character scene into one seamless WAV</span></div>
@@ -375,9 +376,9 @@
           <div class="divider"></div>
           <h3>Linux Desktop App &amp; Local Server</h3>
           <p class="muted-sm">
-            Install the generated <code>mik-voice-studio_1.0.0_all.deb</code> package on Ubuntu/Debian/Mint to launch the native app with built-in REST API on <code>127.0.0.1:8787</code> and automatic <code>ffmpeg</code> DSP modulation &amp; zero-pause flow trimming.
+            Install the generated <code>mik-voice-studio_1.1.0_all.deb</code> package on Ubuntu/Debian/Mint to launch the native app with built-in REST API on <code>127.0.0.1:8787</code> and automatic <code>ffmpeg</code> DSP modulation &amp; zero-pause flow trimming.
           </p>
-          <pre class="code-box"><code>sudo dpkg -i mik-voice-studio_1.0.0_all.deb
+          <pre class="code-box"><code>sudo dpkg -i mik-voice-studio_1.1.0_all.deb
 # Optional for free neural Andhra Telugu voices on Linux:
 pip install edge-tts</code></pre>
         </div>

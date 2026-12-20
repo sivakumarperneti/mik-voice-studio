@@ -1,7 +1,7 @@
 /**
  * MIK Voice Studio — Canonical Voice Registry & 10-Modulation Matrix
- * 16 character categories × 5 distinct voices each = 80 Andhra-style Telugu voices.
- * Every voice supports all 10 expressive modulations (800 voice × modulation presets).
+ * 13 Main Village Cast categories + 6 Supporting categories = 19 categories × 5 voices = 95 Andhra-style Telugu voices.
+ * Every voice supports all 10 expressive modulations (950 voice × modulation presets).
  */
 
 (function (global) {
@@ -19,14 +19,14 @@
       id: 'godavari',
       label: 'Godavari Sweet',
       teluguLabel: 'గోదావరి యాస',
-      description: 'Warm, affectionate phrasing with soft rounded endings.',
-      promptCue: 'warm affectionate East/West Godavari Telugu accent with soft rhythmic phrasing and polite tone'
+      description: 'Warm, affectionate village phrasing with soft rounded endings.',
+      promptCue: 'warm affectionate East/West Godavari village Telugu accent with soft rhythmic phrasing and polite tone'
     },
     {
       id: 'guntur_crisp',
       label: 'Guntur Crisp',
       teluguLabel: 'గుంటూరు స్పష్టత',
-      description: 'Clear, punchy, expressive dialogue delivery ideal for drama.',
+      description: 'Clear, punchy, expressive dialogue delivery ideal for village drama.',
       promptCue: 'crisp energetic Guntur Andhra Telugu accent with sharp consonant clarity and expressive dialogue punch'
     },
     {
@@ -141,8 +141,167 @@
     }
   ];
 
-  // 16 distinct character categories covering every requested age/gender & separate middle-aged groups
+  // 13 MAIN VILLAGE CAST characters (featured at top) + 6 supporting diverse groups = 19 categories × 5 voices = 95 voices
   const MIK_CATEGORIES = [
+    // --- MAIN VILLAGE CAST ---
+    {
+      id: 'bujji',
+      label: 'Bujji (Kid)',
+      teluguLabel: 'బుజ్జి · చిన్న పాప',
+      ageRange: '8–10 yrs',
+      ageGroup: 'child',
+      gender: 'female',
+      groupTier: 'main',
+      accent: '#F472B6',
+      baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'pavithra', google: 'te-IN-Standard-A' },
+      sample: 'అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!'
+    },
+    {
+      id: 'kodalu',
+      label: 'Kodalu',
+      teluguLabel: 'కోడలు',
+      ageRange: '25 yrs',
+      ageGroup: 'adult',
+      gender: 'female',
+      groupTier: 'main',
+      accent: '#FB923C',
+      baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'meera', google: 'te-IN-Wavenet-A' },
+      sample: 'అత్తయ్యా వేడివేడిగా కాఫీ పెట్టాను మీరు కూడా మామయ్యతో కలిసి తాగండి నేను టిఫిన్ సిద్ధం చేస్తాను.'
+    },
+    {
+      id: 'koduku',
+      label: 'Koduku',
+      teluguLabel: 'కొడుకు',
+      ageRange: '30 yrs',
+      ageGroup: 'adult',
+      gender: 'male',
+      groupTier: 'main',
+      accent: '#F5A623',
+      baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'amol', google: 'te-IN-Wavenet-B' },
+      sample: 'అమ్మా నాన్నా మీరు ఏం కంగారు పడకండి నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి సర్పంచ్ గారిని కలిసి ఇప్పుడే వస్తాను.'
+    },
+    {
+      id: 'amma',
+      label: 'Amma',
+      teluguLabel: 'అమ్మ',
+      ageRange: '50 yrs',
+      ageGroup: 'middle',
+      gender: 'female',
+      groupTier: 'main',
+      accent: '#F59E0B',
+      baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'arfa', google: 'te-IN-Wavenet-A' },
+      sample: 'అరేయ్ కొడుకా పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా కోడలు వేడిగా ఇడ్లీ చేసింది తిని వెళ్లు.'
+    },
+    {
+      id: 'nanna',
+      label: 'Nanna',
+      teluguLabel: 'నాన్న',
+      ageRange: '55 yrs',
+      ageGroup: 'middle',
+      gender: 'male',
+      groupTier: 'main',
+      accent: '#EAB308',
+      baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arjun', google: 'te-IN-Standard-B' },
+      sample: 'చూడు నాన్నా ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది జాగ్రత్తగా మాట్లాడు.'
+    },
+    {
+      id: 'tea_stall_babai',
+      label: 'Tea Stall Babai',
+      teluguLabel: 'టీ స్టాల్ బాబాయ్',
+      ageRange: '60 yrs',
+      ageGroup: 'middle',
+      gender: 'male',
+      groupTier: 'main',
+      accent: '#D97706',
+      baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'amol', google: 'te-IN-Standard-B' },
+      sample: 'రాండి బాబూ వేడివేడి అల్లం టీ పోస్తాను ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి చెప్పండి ఏంటి సంగతి!'
+    },
+    {
+      id: 'sarpanch',
+      label: 'Sarpanch',
+      teluguLabel: 'సర్పంచ్',
+      ageRange: '45 yrs',
+      ageGroup: 'middle',
+      gender: 'male',
+      groupTier: 'main',
+      accent: '#10B981',
+      baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arjun', google: 'te-IN-Wavenet-B' },
+      sample: 'మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి ఈరోజు సాయంత్రం పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి.'
+    },
+    {
+      id: 'divya_teacher',
+      label: 'Divya (Teacher)',
+      teluguLabel: 'దివ్య · స్కూల్ టీచర్',
+      ageRange: '22–25 yrs',
+      ageGroup: 'adult',
+      gender: 'female',
+      groupTier: 'main',
+      accent: '#14B8A6',
+      baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'maitreyi', google: 'te-IN-Wavenet-A' },
+      sample: 'పిల్లలూ అందరూ శ్రద్ధగా వినండి ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది బుజ్జీ నువ్వు ముందు వరుసలో కూర్చో.'
+    },
+    {
+      id: 'chanti',
+      label: 'Chanti (Influencer)',
+      teluguLabel: 'చంటి · ఇన్‌ఫ్లుయెన్సర్',
+      ageRange: '22–27 yrs',
+      ageGroup: 'youth',
+      gender: 'male',
+      groupTier: 'main',
+      accent: '#38BDF8',
+      baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arvind', google: 'te-IN-Wavenet-B' },
+      sample: 'హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది ఫాలో కొట్టండి!'
+    },
+    {
+      id: 'pakkinti_aunty',
+      label: 'Pakkinti Aunty',
+      teluguLabel: 'పక్కింటి ఆంటీ',
+      ageRange: '45 yrs',
+      ageGroup: 'middle',
+      gender: 'female',
+      groupTier: 'main',
+      accent: '#EC4899',
+      baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'meera', google: 'te-IN-Wavenet-A' },
+      sample: 'ఓయమ్మా నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా చెవిలో చెప్తాను ఎవరికీ చెప్పకండి అసలు ఆ విషయం విని షాకైపోయా!'
+    },
+    {
+      id: 'student_female_16',
+      label: 'Female Student (16)',
+      teluguLabel: 'విద్యార్థిని (16 ఏళ్లు)',
+      ageRange: '16 yrs',
+      ageGroup: 'student',
+      gender: 'female',
+      groupTier: 'main',
+      accent: '#C084FC',
+      baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'pavithra', google: 'te-IN-Wavenet-A' },
+      sample: 'అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?'
+    },
+    {
+      id: 'school_watchman',
+      label: 'School Watchman',
+      teluguLabel: 'స్కూల్ వాచ్‌మ్యాన్',
+      ageRange: '50 yrs',
+      ageGroup: 'middle',
+      gender: 'male',
+      groupTier: 'main',
+      accent: '#64748B',
+      baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arjun', google: 'te-IN-Standard-B' },
+      sample: 'ఏయ్ పిల్లలూ గేటు దగ్గర ఆగండి గంట కొట్టాకే లోపలికి వెళ్లాలి దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.'
+    },
+    {
+      id: 'school_aaya',
+      label: 'School Aaya',
+      teluguLabel: 'స్కూల్ ఆయా',
+      ageRange: '40 yrs',
+      ageGroup: 'middle',
+      gender: 'female',
+      groupTier: 'main',
+      accent: '#FB7185',
+      baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'arfa', google: 'te-IN-Standard-A' },
+      sample: 'రా నాన్నా బుజ్జీ నీళ్ల సీసా మర్చిపోయావా ఇదిగో తీసుకో గది అంతా ఇప్పుడే తుడిచాను జాగ్రత్తగా నడవమ్మా.'
+    },
+
+    // --- SUPPORTING & ADDITIONAL DIVERSE VOICES ---
     {
       id: 'child_boy',
       label: 'Child Boy',
@@ -150,20 +309,10 @@
       ageRange: '8–10 yrs',
       ageGroup: 'child',
       gender: 'male',
+      groupTier: 'supporting',
       accent: '#38BDF8',
-      baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'meera', google: 'te-IN-Standard-B' },
-      sample: 'అమ్మా నేను హోమ్‌వర్క్ అంతా అయిపోయాను ఇప్పుడే స్నేహితులతో క్రికెట్ ఆడుకోవడానికి వెళ్లనా!'
-    },
-    {
-      id: 'child_girl',
-      label: 'Child Girl',
-      teluguLabel: 'చిన్న అమ్మాయి',
-      ageRange: '8–10 yrs',
-      ageGroup: 'child',
-      gender: 'female',
-      accent: '#F472B6',
-      baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'pavithra', google: 'te-IN-Standard-A' },
-      sample: 'నాన్నా నాకు ఈరోజు స్కూల్లో బహుమతి వచ్చిందండీ తొందరగా ఇంటికి వచ్చి నా డ్రాయింగ్ చూడండి!'
+      baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arvind', google: 'te-IN-Standard-B' },
+      sample: 'అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!'
     },
     {
       id: 'teen_boy',
@@ -172,20 +321,10 @@
       ageRange: '13–17 yrs',
       ageGroup: 'youth',
       gender: 'male',
+      groupTier: 'supporting',
       accent: '#2DD4BF',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arvind', google: 'te-IN-Standard-B' },
-      sample: 'అరేయ్ బస్సు మిస్ అవుతుందేమో త్వరగా రా మచ్చా ఈరోజు మ్యాచ్ ఫైనల్స్ చూడాలి.'
-    },
-    {
-      id: 'teen_girl',
-      label: 'Young Girl (Teen)',
-      teluguLabel: 'యువతి / అమ్మాయి',
-      ageRange: '13–17 yrs',
-      ageGroup: 'youth',
-      gender: 'female',
-      accent: '#FB7185',
-      baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'maitreyi', google: 'te-IN-Standard-A' },
-      sample: 'అక్కా ఈ కొత్త డ్రెస్ నాకు బాగుందా చెప్పు నిజంగానే ఫంక్షన్‌కి వేసుకెళ్లాలా?'
+      sample: 'అరేయ్ బస్సు మిస్ అవుతుందేమో త్వరగా రా మచ్చా ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.'
     },
     {
       id: 'student_male',
@@ -194,108 +333,22 @@
       ageRange: '18–23 yrs',
       ageGroup: 'student',
       gender: 'male',
+      groupTier: 'supporting',
       accent: '#60A5FA',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arvind', google: 'te-IN-Wavenet-B' },
       sample: 'సర్ ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను ఒక్కసారి చూసి మీ సలహా చెప్పగలరా?'
     },
     {
-      id: 'student_female',
-      label: 'Female Student',
-      teluguLabel: 'విద్యార్థిని',
-      ageRange: '18–23 yrs',
-      ageGroup: 'student',
-      gender: 'female',
-      accent: '#C084FC',
-      baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'meera', google: 'te-IN-Wavenet-A' },
-      sample: 'హాయ్ అందరికీ రేపటి సెమినార్ నోట్స్ అన్నీ రెడీగా ఉన్నాయి కాపీ కావాలంటే ఇప్పుడే తీసుకోండి.'
-    },
-    {
-      id: 'married_man',
-      label: 'Married Man',
-      teluguLabel: 'గృహస్థుడు',
-      ageRange: '28–42 yrs',
+      id: 'village_extras',
+      label: 'Village Extras',
+      teluguLabel: 'ఇతర గ్రామ పాత్రలు',
+      ageRange: '30–55 yrs',
       ageGroup: 'adult',
       gender: 'male',
-      accent: '#F5A623',
-      baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'amol', google: 'te-IN-Wavenet-B' },
-      sample: 'ఏమండీ ఆఫీస్ నుంచి వస్తూనే కూరగాయలు తెస్తాను ఇంకేమైనా కావాల్సి ఉంటే ఇప్పుడే మెసేజ్ పెట్టండి.'
-    },
-    {
-      id: 'married_woman',
-      label: 'Married Woman',
-      teluguLabel: 'గృహిణి',
-      ageRange: '26–40 yrs',
-      ageGroup: 'adult',
-      gender: 'female',
-      accent: '#FB923C',
-      baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'pavithra', google: 'te-IN-Wavenet-A' },
-      sample: 'మీరు ఎప్పుడొస్తారో చెప్పకుండానే కూర్చోబెట్టారు భోజనం చల్లారిపోతుంది త్వరగా వచ్చేయండీ.'
-    },
-    {
-      id: 'middle_man_family',
-      label: 'Middle-Aged Man · Family',
-      teluguLabel: 'మధ్యవయస్కుడు · కుటుంబం',
-      ageRange: '43–58 yrs',
-      ageGroup: 'middle',
-      gender: 'male',
-      accent: '#EAB308',
+      groupTier: 'supporting',
+      accent: '#A78BFA',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'amol', google: 'te-IN-Standard-B' },
-      sample: 'చూడు నాన్నా డబ్బు సంపాదించడం ఒక్కటే కాదు అందరితో మంచిగా బతకడం కూడా అంతే ముఖ్యం.'
-    },
-    {
-      id: 'middle_man_authority',
-      label: 'Middle-Aged Man · Urban',
-      teluguLabel: 'మధ్యవయస్కుడు · అధికారి',
-      ageRange: '43–58 yrs',
-      ageGroup: 'middle',
-      gender: 'male',
-      accent: '#10B981',
-      baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arjun', google: 'te-IN-Wavenet-B' },
-      sample: 'ఇక్కడ ఏ పనీ అజాగ్రత్తగా జరగడానికి వీల్లేదు సాయంత్రం లోపల ప్రతి వివరం నా టేబుల్ మీద ఉండాలి.'
-    },
-    {
-      id: 'middle_man_rustic',
-      label: 'Middle-Aged Man · Rural Andhra',
-      teluguLabel: 'మధ్యవయస్కుడు · గ్రామీణం',
-      ageRange: '43–58 yrs',
-      ageGroup: 'middle',
-      gender: 'male',
-      accent: '#D97706',
-      baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'amol', google: 'te-IN-Standard-B' },
-      sample: 'ఏంటయ్యా పొద్దున్నే పొలం దగ్గరికి రాకుండా ఇక్కడే నిల్చున్నావ్ వాన పడేటట్టు ఉంది పద!'
-    },
-    {
-      id: 'middle_woman_warm',
-      label: 'Middle-Aged Woman · Warm',
-      teluguLabel: 'మధ్యవయస్కురాలు · ఆప్యాయత',
-      ageRange: '42–56 yrs',
-      ageGroup: 'middle',
-      gender: 'female',
-      accent: '#F59E0B',
-      baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'arfa', google: 'te-IN-Wavenet-A' },
-      sample: 'రా అమ్మాయి లోపలికి రా వేడివేడిగా కాఫీ పెట్టాను కాసేపు కూర్చుని మనసులో మాట చెప్పు.'
-    },
-    {
-      id: 'middle_woman_pro',
-      label: 'Middle-Aged Woman · Sharp',
-      teluguLabel: 'మధ్యవయస్కురాలు · వృత్తి నిపుణ',
-      ageRange: '42–56 yrs',
-      ageGroup: 'middle',
-      gender: 'female',
-      accent: '#14B8A6',
-      baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'maitreyi', google: 'te-IN-Standard-A' },
-      sample: 'నిజం చెప్పాలంటే ఈ నిర్ణయం వల్ల అందరికీ మేలు జరుగుతుంది అనవసరమైన ఆలస్యం చేయకండి.'
-    },
-    {
-      id: 'middle_woman_expressive',
-      label: 'Middle-Aged Woman · Expressive',
-      teluguLabel: 'మధ్యవయస్కురాలు · చురుకు',
-      ageRange: '42–56 yrs',
-      ageGroup: 'middle',
-      gender: 'female',
-      accent: '#EC4899',
-      baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'meera', google: 'te-IN-Wavenet-A' },
-      sample: 'ఓహో అలాగా నాకు ముందే తెలుసు ఆ సంగతి పక్కింటి సుబ్బలక్ష్మి గారు నిన్నే చెప్పారు!'
+      sample: 'అయ్యా ఉత్తరం వచ్చింది సంతకం పెట్టండి అలాగే రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.'
     },
     {
       id: 'grandfather',
@@ -304,9 +357,10 @@
       ageRange: '70+ yrs',
       ageGroup: 'elder',
       gender: 'male',
+      groupTier: 'supporting',
       accent: '#94A3B8',
       baseVoices: { edge: 'te-IN-MohanNeural', azure: 'te-IN-MohanNeural', sarvam: 'arjun', google: 'te-IN-Standard-B' },
-      sample: 'అబ్బాయి మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా అందరం ఒకే ఇంట్లో ప్రేమగా బతికేవాళ్లం రా.'
+      sample: 'అబ్బాయి మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా ఊరంతా ఒకే కుటుంబంలా ప్రేమగా బతికేవాళ్లం రా.'
     },
     {
       id: 'grandmother',
@@ -315,27 +369,114 @@
       ageRange: '70+ yrs',
       ageGroup: 'elder',
       gender: 'female',
+      groupTier: 'supporting',
       accent: '#E2E8F0',
       baseVoices: { edge: 'te-IN-ShrutiNeural', azure: 'te-IN-ShrutiNeural', sarvam: 'arfa', google: 'te-IN-Standard-A' },
-      sample: 'ఓయమ్మా కడుపు నిండా తిన్నావా లేదా ఒంట్లో శక్తి ఉండాలంటే వేళకి ఇంత అన్నం తినాలి తల్లీ.'
+      sample: 'ఓయమ్మా బుజ్జీ కడుపు నిండా తిన్నావా లేదా ఒంట్లో శక్తి ఉండాలంటే వేళకి ఇంత అన్నం తినాలి తల్లీ.'
     }
   ];
 
-  // Raw voice roster — 5 distinct voices per category (16 × 5 = 80 voices)
+  // 5 distinct voices per category (19 × 5 = 95 voices)
   const VOICE_SEEDS = {
+    bujji: [
+      ['bujji', 'Bujji', 'బుజ్జి', 'coastal_andhra', 'Main signature playful 8–10 yr village girl', { pitch: 6.1, rate: 1.09, lowGain: -5.5, midGain: 2.5, highGain: 4.8, breath: 0.06, warmth: 0 }],
+      ['bujji_sweet', 'Bujji · Sweet', 'బుజ్జి · ముద్దుగా', 'godavari', 'Soft innocent affectionate Bujji tone', { pitch: 6.6, rate: 1.03, lowGain: -6.0, midGain: 1.8, highGain: 4.2, breath: 0.1, warmth: 0.5 }],
+      ['bujji_naughty', 'Bujji · Playful', 'బుజ్జి · అల్లరి', 'guntur_crisp', 'Cheeky giggling mischievous Bujji', { pitch: 5.5, rate: 1.16, lowGain: -5.0, midGain: 3.4, highGain: 4.9, breath: 0.03, warmth: -0.8 }],
+      ['bujji_curious', 'Bujji · Curious', 'బుజ్జి · అమాయకం', 'krishna_neutral', 'Question-asking bright schoolgirl tone', { pitch: 5.1, rate: 1.05, lowGain: -4.6, midGain: 2.2, highGain: 3.8, breath: 0.07, warmth: 0.3 }],
+      ['bujji_excited', 'Bujji · Bubbly', 'బుజ్జి · ఉల్లాసం', 'godavari', 'High-energy storytelling 10 yr girl', { pitch: 4.7, rate: 1.14, lowGain: -4.2, midGain: 2.8, highGain: 4.5, breath: 0.05, warmth: 0 }]
+    ],
+    kodalu: [
+      ['kodalu', 'Kodalu', 'కోడలు', 'coastal_andhra', 'Main warm respectful 25 yr daughter-in-law', { pitch: 0.6, rate: 1.01, lowGain: -0.2, midGain: 1.8, highGain: 2.0, breath: 0.05, warmth: 1.2 }],
+      ['kodalu_gentle', 'Kodalu · Soft', 'కోడలు · మృదువు', 'godavari', 'Shy affectionate newly-married tone', { pitch: 1.0, rate: 0.96, lowGain: -0.6, midGain: 1.4, highGain: 2.4, breath: 0.08, warmth: 1.6 }],
+      ['kodalu_smart', 'Kodalu · Smart', 'కోడలు · చురుకు', 'krishna_neutral', 'Clear confident modern village kodalu', { pitch: 0.2, rate: 1.05, lowGain: 0.2, midGain: 2.4, highGain: 2.2, breath: 0.03, warmth: 0.8 }],
+      ['kodalu_lively', 'Kodalu · Lively', 'కోడలు · సరదా', 'guntur_crisp', 'Expressive spirited young wife', { pitch: 0.8, rate: 1.08, lowGain: -0.4, midGain: 2.8, highGain: 2.5, breath: 0.03, warmth: 0.6 }],
+      ['kodalu_caring', 'Kodalu · Caring', 'కోడలు · ఆప్యాయత', 'coastal_andhra', 'Calm empathetic family pillar tone', { pitch: -0.2, rate: 0.98, lowGain: 0.8, midGain: 1.6, highGain: 1.4, breath: 0.06, warmth: 1.8 }]
+    ],
+    koduku: [
+      ['koduku', 'Koduku', 'కొడుకు', 'coastal_andhra', 'Main grounded caring 30 yr son', { pitch: -0.3, rate: 1.02, lowGain: 1.2, midGain: 1.8, highGain: 1.0, breath: 0.02, warmth: 1.4 }],
+      ['koduku_warm', 'Koduku · Devoted', 'కొడుకు · ప్రేమగా', 'godavari', 'Affectionate respectful family son', { pitch: 0.1, rate: 0.97, lowGain: 1.0, midGain: 1.4, highGain: 0.8, breath: 0.04, warmth: 1.8 }],
+      ['koduku_bold', 'Koduku · Firm', 'కొడుకు · ధైర్యం', 'guntur_crisp', 'Confident responsible young man', { pitch: -1.0, rate: 1.06, lowGain: 2.0, midGain: 2.6, highGain: 1.4, breath: 0.02, warmth: 1.0 }],
+      ['koduku_modern', 'Koduku · Urban', 'కొడుకు · ఆధునికం', 'krishna_neutral', 'Smooth working-professional son', { pitch: -0.7, rate: 1.04, lowGain: 1.5, midGain: 2.0, highGain: 1.2, breath: 0.01, warmth: 1.2 }],
+      ['koduku_calm', 'Koduku · Calm', 'కొడుకు · శాంతం', 'coastal_andhra', 'Patient reassuring brother/son', { pitch: -1.2, rate: 0.95, lowGain: 2.4, midGain: 1.5, highGain: 0.6, breath: 0.02, warmth: 2.0 }]
+    ],
+    amma: [
+      ['amma', 'Amma', 'అమ్మ', 'godavari', 'Main loving protective 50 yr village mother', { pitch: -1.3, rate: 0.93, lowGain: 2.4, midGain: 1.6, highGain: 0.5, breath: 0.06, warmth: 2.8 }],
+      ['amma_warm', 'Amma · Tender', 'అమ్మ · ఆప్యాయత', 'coastal_andhra', 'Comforting gentle nurturing mom', { pitch: -1.0, rate: 0.91, lowGain: 2.0, midGain: 1.2, highGain: 0.8, breath: 0.07, warmth: 2.6 }],
+      ['amma_strict', 'Amma · Strict', 'అమ్మ · కటువు', 'guntur_crisp', 'Firm household discipline Amma', { pitch: -1.7, rate: 0.99, lowGain: 2.8, midGain: 2.8, highGain: 1.2, breath: 0.02, warmth: 1.6 }],
+      ['amma_worried', 'Amma · Worried', 'అమ్మ · ఆందోళన', 'godavari', 'Emotional caring motherly concern', { pitch: -0.8, rate: 0.96, lowGain: 1.6, midGain: 1.8, highGain: 0.6, tremolo: 0.04, breath: 0.09, warmth: 2.4 }],
+      ['amma_dignified', 'Amma · Wise', 'అమ్మ · గౌరవం', 'krishna_neutral', 'Composed mature 50 yr matriarch', { pitch: -1.9, rate: 0.9, lowGain: 3.0, midGain: 1.6, highGain: 0.2, breath: 0.04, warmth: 3.0 }]
+    ],
+    nanna: [
+      ['nanna', 'Nanna', 'నాన్న', 'coastal_andhra', 'Main steady dignified 55 yr village father', { pitch: -2.2, rate: 0.91, lowGain: 3.6, midGain: 1.8, highGain: 0.2, breath: 0.02, warmth: 2.8 }],
+      ['nanna_soft', 'Nanna · Kind', 'నాన్న · ప్రేమ', 'godavari', 'Soft-spoken mentoring father', { pitch: -1.7, rate: 0.89, lowGain: 3.0, midGain: 1.4, highGain: 0.0, breath: 0.04, warmth: 3.0 }],
+      ['nanna_stern', 'Nanna · Stern', 'నాన్న · గంభీరం', 'guntur_crisp', 'Strict principled head of family', { pitch: -2.8, rate: 0.95, lowGain: 4.4, midGain: 2.8, highGain: 0.6, breath: 0.01, warmth: 2.2 }],
+      ['nanna_rustic', 'Nanna · Rustic', 'నాన్న · రైతు', 'godavari', 'Earthy hardworking village father', { pitch: -2.0, rate: 0.92, lowGain: 3.8, midGain: 2.2, highGain: -0.2, rasp: 0.14, breath: 0.05, warmth: 2.6 }],
+      ['nanna_calm', 'Nanna · Wise', 'నాన్న · అనుభవం', 'krishna_neutral', 'Measured philosophical 55 yr dad', { pitch: -2.5, rate: 0.88, lowGain: 4.0, midGain: 1.6, highGain: -0.3, breath: 0.03, warmth: 3.1 }]
+    ],
+    tea_stall_babai: [
+      ['tea_babai', 'Tea Stall Babai', 'టీ స్టాల్ బాబాయ్', 'godavari', 'Main cheerful chatty 60 yr tea master', { pitch: -2.6, rate: 0.94, lowGain: 3.8, midGain: 3.0, highGain: 0.4, rasp: 0.22, breath: 0.06, warmth: 2.4 }],
+      ['tea_babai_humour', 'Babai · Humorous', 'బాబాయ్ · హాస్యం', 'guntur_crisp', 'Witty teasing village commentator', { pitch: -2.1, rate: 1.0, lowGain: 3.2, midGain: 3.4, highGain: 0.8, rasp: 0.18, breath: 0.04, warmth: 2.0 }],
+      ['tea_babai_raspy', 'Babai · Seasoned', 'బాబాయ్ · గరుకు', 'coastal_andhra', 'Deep gravelly 60 yr old-timer', { pitch: -3.3, rate: 0.88, lowGain: 4.6, midGain: 2.6, highGain: -0.6, rasp: 0.34, tremolo: 0.05, breath: 0.1, warmth: 2.8 }],
+      ['tea_babai_warm', 'Babai · Welcoming', 'బాబాయ్ · ఆప్యాయత', 'godavari', 'Friendly neighborhood gossip hub', { pitch: -2.4, rate: 0.91, lowGain: 3.6, midGain: 2.2, highGain: 0.2, rasp: 0.16, breath: 0.07, warmth: 2.8 }],
+      ['tea_babai_sharp', 'Babai · Alert', 'బాబాయ్ · చురుకు', 'guntur_crisp', 'Quick outspoken stall owner', { pitch: -1.9, rate: 1.02, lowGain: 3.0, midGain: 3.6, highGain: 1.0, rasp: 0.2, breath: 0.04, warmth: 1.8 }]
+    ],
+    sarpanch: [
+      ['sarpanch', 'Sarpanch', 'సర్పంచ్', 'guntur_crisp', 'Main commanding 45 yr village leader', { pitch: -2.7, rate: 0.95, lowGain: 4.6, midGain: 3.0, highGain: 0.8, breath: 0.01, warmth: 2.2 }],
+      ['sarpanch_diplomat', 'Sarpanch · Smooth', 'సర్పంచ్ · మృదువు', 'coastal_andhra', 'Polite persuasive panchayat head', { pitch: -2.1, rate: 0.93, lowGain: 3.8, midGain: 2.2, highGain: 0.6, breath: 0.02, warmth: 2.6 }],
+      ['sarpanch_loud', 'Sarpanch · Public', 'సర్పంచ్ · సభ', 'guntur_crisp', 'Oratorical rally/meeting leader voice', { pitch: -2.4, rate: 1.02, lowGain: 4.2, midGain: 3.8, highGain: 1.5, rasp: 0.12, breath: 0.01, warmth: 1.6 }],
+      ['sarpanch_stern', 'Sarpanch · Tough', 'సర్పంచ్ · కఠినం', 'krishna_neutral', 'No-nonsense authoritative decision maker', { pitch: -3.2, rate: 0.9, lowGain: 5.0, midGain: 2.8, highGain: 0.2, rasp: 0.16, breath: 0, warmth: 2.4 }],
+      ['sarpanch_elderly', 'Sarpanch · Senior', 'సర్పంచ్ · పెద్ద', 'godavari', 'Respected conciliator Sarpanch', { pitch: -2.5, rate: 0.89, lowGain: 4.4, midGain: 2.0, highGain: 0.0, breath: 0.03, warmth: 3.0 }]
+    ],
+    divya_teacher: [
+      ['divya', 'Divya', 'దివ్య', 'krishna_neutral', 'Main crisp warm 22–25 yr school teacher', { pitch: 0.8, rate: 1.0, lowGain: 0.0, midGain: 2.2, highGain: 2.2, breath: 0.04, warmth: 1.2 }],
+      ['divya_gentle', 'Divya · Kind', 'దివ్య · ప్రేమ', 'coastal_andhra', 'Patient affectionate primary teacher', { pitch: 1.1, rate: 0.95, lowGain: -0.4, midGain: 1.8, highGain: 2.4, breath: 0.06, warmth: 1.6 }],
+      ['divya_strict', 'Divya · Classroom', 'దివ్య · క్రమశిక్షణ', 'guntur_crisp', 'Clear projecting classroom voice', { pitch: 0.3, rate: 1.04, lowGain: 0.5, midGain: 3.0, highGain: 2.4, breath: 0.02, warmth: 0.8 }],
+      ['divya_cheerful', 'Divya · Smiling', 'దివ్య · ఉత్సాహం', 'godavari', 'Encouraging playful mentor tone', { pitch: 1.4, rate: 1.03, lowGain: -0.6, midGain: 2.0, highGain: 2.8, breath: 0.05, warmth: 1.2 }],
+      ['divya_calm', 'Divya · Story', 'దివ్య · కథ', 'krishna_neutral', 'Articulate narration & lesson reader', { pitch: 0.5, rate: 0.94, lowGain: 0.2, midGain: 1.8, highGain: 1.8, breath: 0.05, warmth: 1.5 }]
+    ],
+    chanti: [
+      ['chanti', 'Chanti', 'చంటి', 'guntur_crisp', 'Main energetic influencer & entrepreneur', { pitch: 1.4, rate: 1.15, lowGain: -1.0, midGain: 3.0, highGain: 2.8, breath: 0.03, warmth: 0.2 }],
+      ['chanti_reel', 'Chanti · Viral Reel', 'చంటి · రీల్', 'coastal_andhra', 'Fast upbeat social media host', { pitch: 1.9, rate: 1.2, lowGain: -1.4, midGain: 3.4, highGain: 3.2, breath: 0.04, warmth: -0.2 }],
+      ['chanti_pitch', 'Chanti · Pitch', 'చంటి · బిజినెస్', 'krishna_neutral', 'Confident startup founder pitch voice', { pitch: 0.6, rate: 1.08, lowGain: 0.2, midGain: 2.4, highGain: 2.0, breath: 0.02, warmth: 0.8 }],
+      ['chanti_funny', 'Chanti · Comedy', 'చంటి · ఫన్', 'godavari', 'Playful witty creator tone', { pitch: 1.6, rate: 1.12, lowGain: -0.8, midGain: 2.8, highGain: 2.6, breath: 0.05, warmth: 0.4 }],
+      ['chanti_chill', 'Chanti · Casual', 'చంటి · సహజం', 'coastal_andhra', 'Relaxed friendly vlog talkback', { pitch: 0.9, rate: 1.05, lowGain: 0.0, midGain: 2.0, highGain: 1.8, breath: 0.04, warmth: 1.0 }]
+    ],
+    pakkinti_aunty: [
+      ['pakkinti_aunty', 'Pakkinti Aunty', 'పక్కింటి ఆంటీ', 'godavari', 'Main juicy gossiping 45 yr neighbor', { pitch: -0.3, rate: 1.11, lowGain: 0.8, midGain: 3.4, highGain: 2.5, breath: 0.04, warmth: 1.2 }],
+      ['aunty_dramatic', 'Aunty · Dramatic', 'ఆంటీ · ఓవర్', 'guntur_crisp', 'Expressive eyebrow-raising gasps & punch', { pitch: 0.2, rate: 1.14, lowGain: 0.4, midGain: 3.8, highGain: 2.8, breath: 0.03, warmth: 0.8 }],
+      ['aunty_whisper', 'Aunty · Secret', 'ఆంటీ · రహస్యం', 'godavari', 'Hushed conspiratorial compound-wall chat', { pitch: -0.8, rate: 1.04, lowGain: 0.0, midGain: 2.6, highGain: 2.2, breath: 0.16, warmth: 1.4 }],
+      ['aunty_sharp', 'Aunty · Sarcastic', 'ఆంటీ · చురక', 'guntur_crisp', 'Quick-tongued candid commentator', { pitch: -0.9, rate: 1.09, lowGain: 1.6, midGain: 3.6, highGain: 2.0, rasp: 0.1, breath: 0.03, warmth: 1.2 }],
+      ['aunty_sweet', 'Aunty · Fake-Sweet', 'ఆంటీ · తియ్యగా', 'coastal_andhra', 'Polite curious visitor asking questions', { pitch: 0.0, rate: 1.05, lowGain: 1.0, midGain: 2.4, highGain: 1.8, breath: 0.06, warmth: 1.6 }]
+    ],
+    student_female_16: [
+      ['student16', 'Kavya (16)', 'కావ్య (16)', 'coastal_andhra', 'Main bright 16 yr schoolgirl student', { pitch: 2.4, rate: 1.07, lowGain: -2.2, midGain: 2.2, highGain: 3.0, breath: 0.05, warmth: 0.6 }],
+      ['student16_shy', 'Sravani (16)', 'శ్రావణి (16)', 'godavari', 'Soft thoughtful 16 yr student', { pitch: 2.8, rate: 1.0, lowGain: -2.8, midGain: 1.6, highGain: 3.4, breath: 0.09, warmth: 1.0 }],
+      ['student16_bold', 'Nikitha (16)', 'నిఖిత (16)', 'guntur_crisp', 'Confident class topper teen girl', { pitch: 1.8, rate: 1.13, lowGain: -1.8, midGain: 3.0, highGain: 2.6, breath: 0.03, warmth: -0.2 }],
+      ['student16_bubbly', 'Harshitha (16)', 'హర్షిత (16)', 'krishna_neutral', 'Lively friendly classmate voice', { pitch: 2.1, rate: 1.1, lowGain: -2.0, midGain: 2.5, highGain: 2.8, breath: 0.04, warmth: 0.2 }],
+      ['student16_sister', 'Meghana (16)', 'మేఘన (16)', 'coastal_andhra', 'Caring older-sister teen voice', { pitch: 1.5, rate: 1.01, lowGain: -1.4, midGain: 1.8, highGain: 2.2, breath: 0.06, warmth: 1.0 }]
+    ],
+    school_watchman: [
+      ['watchman', 'Watchman', 'వాచ్‌మ్యాన్', 'guntur_crisp', 'Main gruff alert 50 yr school watchman', { pitch: -2.9, rate: 0.92, lowGain: 4.4, midGain: 3.2, highGain: 0.4, rasp: 0.28, breath: 0.06, warmth: 2.0 }],
+      ['watchman_kind', 'Watchman · Kind', 'వాచ్‌మ్యాన్ · మంచి', 'godavari', 'Friendly caring uncle at school gate', { pitch: -2.2, rate: 0.9, lowGain: 3.8, midGain: 2.2, highGain: 0.2, rasp: 0.16, breath: 0.07, warmth: 2.6 }],
+      ['watchman_strict', 'Watchman · Strict', 'వాచ్‌మ్యాన్ · కఠినం', 'guntur_crisp', 'No-entry booming gatekeeper voice', { pitch: -3.4, rate: 0.95, lowGain: 5.0, midGain: 3.6, highGain: 0.6, rasp: 0.34, breath: 0.04, warmth: 1.8 }],
+      ['watchman_tired', 'Watchman · Night', 'వాచ్‌మ్యాన్ · అలసట', 'coastal_andhra', 'Low slow late-shift watchman tone', { pitch: -3.1, rate: 0.84, lowGain: 4.2, midGain: 1.6, highGain: -1.0, rasp: 0.26, tremolo: 0.05, breath: 0.12, warmth: 2.8 }],
+      ['watchman_rustic', 'Watchman · Rustic', 'వాచ్‌మ్యాన్ · గ్రామీణం', 'coastal_andhra', 'Bold weathered local guard', { pitch: -2.6, rate: 0.93, lowGain: 4.0, midGain: 2.8, highGain: 0.0, rasp: 0.24, breath: 0.05, warmth: 2.2 }]
+    ],
+    school_aaya: [
+      ['aaya', 'School Aaya', 'స్కూల్ ఆయా', 'godavari', 'Main warm hardworking 40 yr school aaya', { pitch: -0.7, rate: 0.98, lowGain: 1.8, midGain: 2.0, highGain: 0.8, breath: 0.06, warmth: 2.2 }],
+      ['aaya_motherly', 'Aaya · Motherly', 'ఆయా · ఆప్యాయత', 'coastal_andhra', 'Gentle comforting helper to kids', { pitch: -0.4, rate: 0.94, lowGain: 1.4, midGain: 1.6, highGain: 1.0, breath: 0.08, warmth: 2.6 }],
+      ['aaya_brisk', 'Aaya · Active', 'ఆయా · చురుకు', 'guntur_crisp', 'Energetic multitasking caretaker', { pitch: -0.5, rate: 1.06, lowGain: 1.4, midGain: 2.8, highGain: 1.4, breath: 0.04, warmth: 1.6 }],
+      ['aaya_chatty', 'Aaya · Friendly', 'ఆయా · సరదా', 'godavari', 'Warm gossipy corridor helper', { pitch: -0.2, rate: 1.04, lowGain: 1.0, midGain: 2.5, highGain: 1.6, breath: 0.05, warmth: 1.8 }],
+      ['aaya_firm', 'Aaya · Scolding', 'ఆయా · హెచ్చరిక', 'guntur_crisp', 'Caring-stern voice keeping kids safe', { pitch: -1.2, rate: 1.01, lowGain: 2.2, midGain: 3.0, highGain: 1.2, rasp: 0.1, breath: 0.04, warmth: 1.6 }]
+    ],
+
+    // --- SUPPORTING & EXTRA DIVERSE VOICES ---
     child_boy: [
-      ['chintu', 'Chintu', 'చింటు', 'coastal_andhra', 'Bright mischievous 8-year-old', { pitch: 6.8, rate: 1.12, lowGain: -6, midGain: 2, highGain: 4.5, breath: 0.04, warmth: -2 }],
+      ['chintu', 'Chintu', 'చింటు', 'coastal_andhra', 'Bright mischievous 8-year-old boy', { pitch: 6.8, rate: 1.12, lowGain: -6, midGain: 2, highGain: 4.5, breath: 0.04, warmth: -2 }],
       ['bittu', 'Bittu', 'బిట్టు', 'guntur_crisp', 'Playful energetic schoolboy', { pitch: 6.1, rate: 1.18, lowGain: -5, midGain: 3, highGain: 3.5, breath: 0.02, warmth: -1 }],
       ['nani', 'Nani', 'నాని', 'godavari', 'Innocent sweet-voiced kid', { pitch: 7.4, rate: 1.04, lowGain: -6.5, midGain: 1.5, highGain: 4, breath: 0.08, warmth: 0 }],
       ['kittu', 'Kittu', 'కిట్టు', 'krishna_neutral', 'Curious storyteller boy', { pitch: 5.5, rate: 1.08, lowGain: -4.5, midGain: 2.5, highGain: 2.8, breath: 0.04, warmth: -0.5 }],
       ['bunty', 'Bunty', 'బంటి', 'coastal_andhra', 'Lively sporty 10-year-old', { pitch: 5.0, rate: 1.15, lowGain: -4, midGain: 3.5, highGain: 3.2, breath: 0.05, warmth: -1 }]
-    ],
-    child_girl: [
-      ['chinni', 'Chinni', 'చిన్ని', 'godavari', 'Cheerful bubbly 8-year-old', { pitch: 5.8, rate: 1.1, lowGain: -5.5, midGain: 2.5, highGain: 5, breath: 0.06, warmth: 0 }],
-      ['buji', 'Bujji', 'బుజ్జి', 'coastal_andhra', 'Sweet affectionate younger girl', { pitch: 6.4, rate: 1.04, lowGain: -6, midGain: 1.5, highGain: 4.2, breath: 0.1, warmth: 0.5 }],
-      ['pinky', 'Pinky', 'పింకీ', 'guntur_crisp', 'Chatty bright schoolgirl', { pitch: 5.2, rate: 1.17, lowGain: -5, midGain: 3.5, highGain: 4.8, breath: 0.03, warmth: -1 }],
-      ['lalli', 'Lalli', 'లల్లి', 'krishna_neutral', 'Gentle polite 9-year-old', { pitch: 4.8, rate: 1.02, lowGain: -4.5, midGain: 2, highGain: 3.8, breath: 0.07, warmth: 0.5 }],
-      ['ammu', 'Ammu', 'అమ్ము', 'godavari', 'Playful curious 10-year-old', { pitch: 4.4, rate: 1.13, lowGain: -4, midGain: 2.8, highGain: 4, breath: 0.05, warmth: 0 }]
     ],
     teen_boy: [
       ['teja', 'Teja', 'తేజ', 'guntur_crisp', 'Confident breezy teen', { pitch: 2.6, rate: 1.12, lowGain: -2.5, midGain: 2.5, highGain: 2.5, breath: 0.04, warmth: -0.5 }],
@@ -344,13 +485,6 @@
       ['tarun', 'Tarun', 'తరుణ్', 'krishna_neutral', 'Thoughtful quiet teen', { pitch: 1.5, rate: 0.99, lowGain: -1, midGain: 1, highGain: 1.2, breath: 0.06, warmth: 1 }],
       ['abhi', 'Abhi', 'అభి', 'guntur_crisp', 'High-energy sports teen', { pitch: 2.2, rate: 1.16, lowGain: -1.8, midGain: 3.2, highGain: 2.8, breath: 0.04, warmth: -0.5 }]
     ],
-    teen_girl: [
-      ['kavya', 'Kavya', 'కావ్య', 'coastal_andhra', 'Expressive cheerful teen', { pitch: 2.6, rate: 1.08, lowGain: -2.5, midGain: 2.2, highGain: 3.2, breath: 0.06, warmth: 0.5 }],
-      ['sravani', 'Sravani', 'శ్రావణి', 'godavari', 'Soft melodic young girl', { pitch: 3.0, rate: 1.02, lowGain: -3, midGain: 1.5, highGain: 3.8, breath: 0.1, warmth: 1 }],
-      ['nikitha', 'Nikitha', 'నిఖిత', 'guntur_crisp', 'Witty confident teen', { pitch: 1.9, rate: 1.14, lowGain: -2, midGain: 3, highGain: 2.8, breath: 0.03, warmth: -0.5 }],
-      ['harshitha', 'Harshitha', 'హర్షిత', 'krishna_neutral', 'Clear articulate teen', { pitch: 2.2, rate: 1.06, lowGain: -2.2, midGain: 2.4, highGain: 2.6, breath: 0.04, warmth: 0 }],
-      ['meghana', 'Meghana', 'మేఘన', 'coastal_andhra', 'Warm sisterly teen', { pitch: 1.5, rate: 1.0, lowGain: -1.5, midGain: 1.8, highGain: 2.2, breath: 0.07, warmth: 1 }]
-    ],
     student_male: [
       ['karthik', 'Karthik', 'కార్తీక్', 'krishna_neutral', 'Smart campus leader', { pitch: 0.9, rate: 1.08, lowGain: -0.5, midGain: 2, highGain: 1.8, breath: 0.02, warmth: 0.5 }],
       ['pavan', 'Pavan', 'పవన్', 'guntur_crisp', 'Energetic college buddy', { pitch: 1.4, rate: 1.14, lowGain: -1, midGain: 2.8, highGain: 2.2, breath: 0.03, warmth: 0 }],
@@ -358,68 +492,12 @@
       ['manoj', 'Manoj', 'మనోజ్', 'godavari', 'Humorous easygoing guy', { pitch: 1.1, rate: 1.06, lowGain: 0, midGain: 2, highGain: 1.5, breath: 0.05, warmth: 0.8 }],
       ['rohith', 'Rohith', 'రోహిత్', 'krishna_neutral', 'Deep-voiced engineering senior', { pitch: -0.5, rate: 1.0, lowGain: 1.8, midGain: 1.5, highGain: 0.8, breath: 0.02, warmth: 1.5 }]
     ],
-    student_female: [
-      ['ananya', 'Ananya', 'అనన్య', 'krishna_neutral', 'Crisp modern campus voice', { pitch: 1.2, rate: 1.08, lowGain: -1, midGain: 2.2, highGain: 2.5, breath: 0.04, warmth: 0.5 }],
-      ['divya', 'Divya', 'దివ్య', 'coastal_andhra', 'Warm approachable friend', { pitch: 0.8, rate: 1.03, lowGain: -0.5, midGain: 1.8, highGain: 2, breath: 0.06, warmth: 1 }],
-      ['spandana', 'Spandana', 'స్పందన', 'godavari', 'Poetic expressive student', { pitch: 1.6, rate: 1.0, lowGain: -1.5, midGain: 1.5, highGain: 2.8, breath: 0.08, warmth: 0.8 }],
-      ['pooja', 'Pooja', 'పూజ', 'guntur_crisp', 'Quick sharp debater', { pitch: 0.6, rate: 1.14, lowGain: -0.8, midGain: 3, highGain: 2.4, breath: 0.02, warmth: -0.2 }],
-      ['keerthi', 'Keerthi', 'కీర్తి', 'coastal_andhra', 'Balanced calm scholar', { pitch: 0.2, rate: 1.01, lowGain: 0, midGain: 1.4, highGain: 1.6, breath: 0.05, warmth: 1 }]
-    ],
-    married_man: [
-      ['ramesh', 'Ramesh', 'రమేష్', 'coastal_andhra', 'Caring everyday husband', { pitch: -0.4, rate: 1.0, lowGain: 1.2, midGain: 1.6, highGain: 0.8, breath: 0.02, warmth: 1.5 }],
-      ['suresh', 'Suresh', 'సురేష్', 'krishna_neutral', 'Balanced working professional', { pitch: -0.9, rate: 1.03, lowGain: 1.8, midGain: 1.8, highGain: 1.0, breath: 0.01, warmth: 1.2 }],
-      ['mahesh', 'Mahesh', 'మహేష్', 'guntur_crisp', 'Passionate decisive family man', { pitch: -1.3, rate: 1.06, lowGain: 2.2, midGain: 2.6, highGain: 1.2, breath: 0.02, warmth: 1.0 }],
-      ['prasad', 'Prasad', 'ప్రసాద్', 'godavari', 'Warm affectionate storyteller', { pitch: -0.2, rate: 0.96, lowGain: 1.5, midGain: 1.2, highGain: 0.5, breath: 0.04, warmth: 2.0 }],
-      ['srinivas', 'Srinivas', 'శ్రీనివాస్', 'coastal_andhra', 'Calm steady anchor', { pitch: -1.6, rate: 0.98, lowGain: 2.8, midGain: 1.5, highGain: 0.4, breath: 0.01, warmth: 2.2 }]
-    ],
-    married_woman: [
-      ['padma', 'Padma', 'పద్మ', 'coastal_andhra', 'Warm loving homemaker', { pitch: 0.1, rate: 0.99, lowGain: 0.5, midGain: 1.6, highGain: 1.4, breath: 0.05, warmth: 1.6 }],
-      ['swathi', 'Swathi', 'స్వాతి', 'krishna_neutral', 'Balanced working wife', { pitch: -0.2, rate: 1.04, lowGain: 0.8, midGain: 2, highGain: 1.8, breath: 0.03, warmth: 1.0 }],
-      ['bhavani', 'Bhavani', 'భవాని', 'guntur_crisp', 'Lively spirited spouse', { pitch: 0.4, rate: 1.07, lowGain: 0, midGain: 2.6, highGain: 2, breath: 0.03, warmth: 0.6 }],
-      ['madhavi', 'Madhavi', 'మాధవి', 'godavari', 'Gentle polite mother', { pitch: -0.5, rate: 0.95, lowGain: 1.2, midGain: 1.2, highGain: 1.2, breath: 0.08, warmth: 2.0 }],
-      ['jyothi', 'Jyothi', 'జ్యోతి', 'coastal_andhra', 'Clear empathetic speaker', { pitch: -0.7, rate: 1.01, lowGain: 1.4, midGain: 1.8, highGain: 1.0, breath: 0.04, warmth: 1.4 }]
-    ],
-    middle_man_family: [
-      ['venkat', 'Venkat', 'వెంకట్', 'coastal_andhra', 'Kind mentoring father', { pitch: -1.8, rate: 0.94, lowGain: 3.0, midGain: 1.5, highGain: 0.2, breath: 0.03, warmth: 2.5 }],
-      ['murali', 'Murali', 'మురళి', 'godavari', 'Gentle soft-spoken uncle', { pitch: -1.4, rate: 0.92, lowGain: 2.6, midGain: 1.2, highGain: 0, breath: 0.05, warmth: 2.8 }],
-      ['satyanarayana', 'Satyanarayana', 'సత్యనారాయణ', 'coastal_andhra', 'Wise respected elder brother', { pitch: -2.2, rate: 0.91, lowGain: 3.6, midGain: 1.6, highGain: -0.4, breath: 0.02, warmth: 3.0 }],
-      ['raghav', 'Raghav', 'రాఘవ్', 'krishna_neutral', 'Steady caring parent', { pitch: -1.9, rate: 0.97, lowGain: 3.2, midGain: 2, highGain: 0.5, breath: 0.02, warmth: 2.2 }],
-      ['narayana', 'Narayana', 'నారాయణ', 'godavari', 'Affectionate humorous dad', { pitch: -1.2, rate: 0.98, lowGain: 2.4, midGain: 1.8, highGain: 0.6, breath: 0.04, warmth: 2.4 }]
-    ],
-    middle_man_authority: [
-      ['krishna_murthy', 'Krishna Murthy', 'కృష్ణమూర్తి', 'krishna_neutral', 'Commanding senior officer', { pitch: -2.8, rate: 0.93, lowGain: 4.5, midGain: 2.5, highGain: 0.5, breath: 0, warmth: 2.2 }],
-      ['prakash', 'Prakash Rao', 'ప్రకాష్ రావు', 'guntur_crisp', 'Sharp corporate director', { pitch: -2.4, rate: 0.99, lowGain: 3.8, midGain: 3.2, highGain: 1.2, breath: 0, warmth: 1.6 }],
-      ['jagadish', 'Jagadish', 'జగదీష్', 'coastal_andhra', 'Composed judge / principal', { pitch: -3.1, rate: 0.89, lowGain: 4.8, midGain: 2, highGain: -0.2, breath: 0.01, warmth: 2.6 }],
-      ['subbarao', 'Subba Rao', 'సుబ్బారావు', 'guntur_crisp', 'Stern outspoken leader', { pitch: -2.2, rate: 1.02, lowGain: 3.5, midGain: 3.5, highGain: 1.4, breath: 0.02, warmth: 1.4 }],
-      ['ramakrishna', 'Ramakrishna', 'రామకృష్ణ', 'krishna_neutral', 'Measured dignified mentor', { pitch: -2.6, rate: 0.91, lowGain: 4.2, midGain: 2.2, highGain: 0.2, breath: 0.01, warmth: 2.8 }]
-    ],
-    middle_man_rustic: [
-      ['apparao', 'Appa Rao', 'అప్పారావు', 'godavari', 'Hearty rural farmer', { pitch: -1.7, rate: 0.96, lowGain: 3.4, midGain: 2.8, highGain: 0.4, rasp: 0.16, breath: 0.04, warmth: 2.2 }],
-      ['seetaram', 'Seetaram', 'సీతారాం', 'guntur_crisp', 'Bold village headman', { pitch: -2.5, rate: 0.94, lowGain: 4.2, midGain: 3.4, highGain: 0.8, rasp: 0.22, breath: 0.03, warmth: 1.8 }],
-      ['veerabhadra', 'Veerabhadra', 'వీరభద్ర', 'coastal_andhra', 'Gritty seasoned villager', { pitch: -2.9, rate: 0.9, lowGain: 4.6, midGain: 2.6, highGain: -0.4, rasp: 0.28, breath: 0.05, warmth: 2.0 }],
-      ['chinna_rao', 'Chinna Rao', 'చిన్నారావు', 'godavari', 'Cheeky rustic neighbor', { pitch: -1.1, rate: 1.02, lowGain: 2.2, midGain: 2.4, highGain: 0.8, rasp: 0.12, breath: 0.05, warmth: 2.0 }],
-      ['koteswara', 'Koteswara Rao', 'కోటేశ్వరరావు', 'guntur_crisp', 'Earthy candid craftsman', { pitch: -2.0, rate: 0.95, lowGain: 3.6, midGain: 3.0, highGain: 0.4, rasp: 0.18, breath: 0.04, warmth: 2.2 }]
-    ],
-    middle_woman_warm: [
-      ['annapurna', 'Annapurna', 'అన్నపూర్ణ', 'godavari', 'Nurturing motherly warmth', { pitch: -1.2, rate: 0.93, lowGain: 2.4, midGain: 1.4, highGain: 0.4, breath: 0.06, warmth: 2.8 }],
-      ['sujatha', 'Sujatha', 'సుజాత', 'coastal_andhra', 'Kind comforting aunt', { pitch: -0.9, rate: 0.95, lowGain: 1.8, midGain: 1.6, highGain: 0.8, breath: 0.05, warmth: 2.4 }],
-      ['kalyani', 'Kalyani', 'కల్యాణి', 'krishna_neutral', 'Soft patient listener', { pitch: -1.5, rate: 0.91, lowGain: 2.6, midGain: 1.2, highGain: 0.2, breath: 0.07, warmth: 2.6 }],
-      ['saraswathi', 'Saraswathi', 'సరస్వతి', 'godavari', 'Traditional graceful tone', { pitch: -1.0, rate: 0.92, lowGain: 2.0, midGain: 1.5, highGain: 0.6, breath: 0.05, warmth: 2.5 }],
-      ['aruna', 'Aruna', 'అరుణ', 'coastal_andhra', 'Calm reassuring voice', { pitch: -1.7, rate: 0.94, lowGain: 2.8, midGain: 1.6, highGain: 0.0, breath: 0.04, warmth: 2.8 }]
-    ],
-    middle_woman_pro: [
-      ['vasudha', 'Vasudha', 'వసుధ', 'krishna_neutral', 'Authoritative school principal', { pitch: -1.6, rate: 0.98, lowGain: 2.8, midGain: 2.6, highGain: 1.4, breath: 0.01, warmth: 1.5 }],
-      ['revathi', 'Revathi', 'రేవతి', 'guntur_crisp', 'Sharp analytical executive', { pitch: -1.1, rate: 1.04, lowGain: 1.8, midGain: 3.2, highGain: 2.0, breath: 0.01, warmth: 1.0 }],
-      ['nirmala', 'Nirmala', 'నిర్మల', 'krishna_neutral', 'Poised newsroom presenter', { pitch: -1.4, rate: 1.01, lowGain: 2.4, midGain: 2.4, highGain: 1.6, breath: 0.02, warmth: 1.8 }],
-      ['shailaja', 'Shailaja', 'శైలజ', 'coastal_andhra', 'Direct no-nonsense doctor', { pitch: -1.9, rate: 0.99, lowGain: 3.0, midGain: 2.8, highGain: 1.2, breath: 0.01, warmth: 1.6 }],
-      ['hemalatha', 'Hemalatha', 'హేమలత', 'guntur_crisp', 'Assertive lawyer / advisor', { pitch: -1.3, rate: 1.02, lowGain: 2.2, midGain: 3.0, highGain: 1.8, breath: 0.01, warmth: 1.2 }]
-    ],
-    middle_woman_expressive: [
-      ['subbalakshmi', 'Subbalakshmi', 'సుబ్బలక్ష్మి', 'godavari', 'Dramatic lively storyteller', { pitch: -0.4, rate: 1.06, lowGain: 1.0, midGain: 2.8, highGain: 2.2, breath: 0.04, warmth: 1.4 }],
-      ['parvathi', 'Parvathi', 'పార్వతి', 'guntur_crisp', 'Quick-tongued candid neighbor', { pitch: -0.6, rate: 1.1, lowGain: 1.2, midGain: 3.4, highGain: 2.4, breath: 0.03, warmth: 1.0 }],
-      ['varalakshmi', 'Varalakshmi', 'వరలక్ష్మి', 'coastal_andhra', 'Animated festival host', { pitch: -0.1, rate: 1.04, lowGain: 0.8, midGain: 2.4, highGain: 2.0, breath: 0.05, warmth: 1.6 }],
-      ['kanthamma', 'Kanthamma', 'కాంతమ్మ', 'guntur_crisp', 'Spunky outspoken elder aunt', { pitch: -1.1, rate: 1.03, lowGain: 2.0, midGain: 3.2, highGain: 1.5, rasp: 0.12, breath: 0.04, warmth: 1.5 }],
-      ['pushpa', 'Pushpa', 'పుష్ప', 'godavari', 'Warm chatty shopkeeper', { pitch: -0.8, rate: 1.05, lowGain: 1.5, midGain: 2.5, highGain: 1.6, breath: 0.05, warmth: 1.8 }]
+    village_extras: [
+      ['postman', 'Postman Raju', 'పోస్ట్‌మ్యాన్ రాజు', 'coastal_andhra', 'Cheerful bicycle postman', { pitch: -0.6, rate: 1.04, lowGain: 1.4, midGain: 2.2, highGain: 1.0, breath: 0.04, warmth: 1.4 }],
+      ['doctor_rao', 'Dr. Rao', 'డాక్టర్ రావు', 'krishna_neutral', 'Calm reassuring village doctor', { pitch: -1.8, rate: 0.94, lowGain: 3.0, midGain: 1.8, highGain: 0.6, breath: 0.01, warmth: 2.2 }],
+      ['priest_sastry', 'Pujari Sastry', 'పూజారి శాస్త్రి', 'godavari', 'Melodic traditional temple priest', { pitch: -1.5, rate: 0.87, lowGain: 3.2, midGain: 1.4, highGain: 0.0, breath: 0.05, warmth: 3.0 }],
+      ['auto_srinu', 'Auto Srinu', 'ఆటో శ్రీను', 'guntur_crisp', 'Energetic witty auto driver', { pitch: -0.9, rate: 1.11, lowGain: 2.0, midGain: 3.2, highGain: 1.4, rasp: 0.14, breath: 0.03, warmth: 1.2 }],
+      ['kirana_apparao', 'Kirana Appa Rao', 'కిరాణా అప్పారావు', 'godavari', 'Friendly local shopkeeper', { pitch: -1.4, rate: 0.98, lowGain: 2.6, midGain: 2.4, highGain: 0.6, rasp: 0.12, breath: 0.04, warmth: 2.0 }]
     ],
     grandfather: [
       ['ramaiah', 'Ramaiah', 'రామయ్య', 'godavari', 'Loving story-telling Thatha', { pitch: -3.8, rate: 0.82, lowGain: 5.0, midGain: 1.0, highGain: -2.5, rasp: 0.28, tremolo: 0.08, breath: 0.14, warmth: 3.2 }],
@@ -453,6 +531,8 @@
         ageGroup: cat.ageGroup,
         ageRange: cat.ageRange,
         gender: cat.gender,
+        groupTier: cat.groupTier || 'supporting',
+        isMainCast: cat.groupTier === 'main',
         accent: cat.accent,
         dialect,
         persona,
@@ -482,9 +562,6 @@
     return MIK_CATEGORIES.find((c) => c.id === id) || MIK_CATEGORIES[0];
   }
 
-  /**
-   * Computes final blended DSP parameters from a voice baseline + chosen modulation + intensity (0..1) + manual overrides.
-   */
   function computeEffectiveDsp(voice, modulation, intensity = 0.85, overrides = {}) {
     const base = voice.acoustic || {};
     const mod = (modulation && modulation.dsp) || {};
@@ -526,13 +603,16 @@
   }
 
   function exportManifest() {
+    const mainCategories = MIK_CATEGORIES.filter((c) => c.groupTier === 'main').length;
     return {
       app: 'MIK voice studio',
-      version: '1.0.0',
+      version: '1.1.0',
       language: 'te-IN',
-      style: 'Andhra Telugu',
+      style: 'Andhra Telugu Village Studio',
       counts: {
         categories: MIK_CATEGORIES.length,
+        mainVillageCategories: mainCategories,
+        supportingCategories: MIK_CATEGORIES.length - mainCategories,
         voices: MIK_VOICES.length,
         modulationsPerVoice: MIK_MODULATIONS.length,
         totalPresets: MIK_VOICES.length * MIK_MODULATIONS.length
