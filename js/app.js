@@ -176,6 +176,8 @@
       `<option value="${d.id}" ${d.id === state.dialectId ? 'selected' : ''}>${d.label} (${d.teluguLabel})</option>`
     ).join('');
 
+    renderCharacterDropdown();
+
     const bar = $('phraseBar');
     bar.innerHTML = `<button id="loadSampleBtn" type="button" class="chip chip-accent">Load Character Line</button>` +
       P.QUICK_PHRASES.map((p, idx) =>
@@ -191,6 +193,19 @@
     }
   }
 
+  function renderCharacterDropdown() {
+    const dd = $('characterDropdown');
+    if (!dd) return;
+    const mainVoices = V.MIK_VOICES.filter((v) => v.isMainCast);
+    const extraVoices = V.MIK_VOICES.filter((v) => !v.isMainCast);
+    const optHtml = (v) =>
+      `<option value="${v.id}" ${v.id === state.voiceId ? 'selected' : ''}>${v.name} — ${v.teluguName} (${v.categoryLabel}, ${v.ageRange})</option>`;
+    dd.innerHTML =
+      `<optgroup label="★ Main Village Cast (13 Roles · 65 Voices)">${mainVoices.map(optHtml).join('')}</optgroup>` +
+      `<optgroup label="Extra &amp; Supporting Voices (6 Groups · 30 Voices)">${extraVoices.map(optHtml).join('')}</optgroup>`;
+    dd.value = state.voiceId;
+  }
+
   function renderActiveVoiceBanner() {
     const v = currentVoice();
     const av = $('activeAvatar');
@@ -203,6 +218,8 @@
     $('activeVoiceCategory').textContent = `${v.categoryLabel} (${v.categoryTelugu})`;
     $('activeVoicePersona').textContent = v.persona;
     $('activeVoiceId').textContent = v.id;
+    const dd = $('characterDropdown');
+    if (dd && dd.value !== v.id) dd.value = v.id;
     const h = v.providerHints || {};
     const badges = $('activeModelBadges');
     if (badges) {
@@ -734,6 +751,18 @@
       navigator.clipboard?.writeText(state.voiceId);
       showToast(`Copied: ${state.voiceId}`);
     });
+
+    // Character dropdown selector
+    const charDd = $('characterDropdown');
+    if (charDd) {
+      charDd.addEventListener('change', (e) => {
+        state.voiceId = e.target.value;
+        renderVoiceTree();
+        renderActiveVoiceBanner();
+        updateFlowAndCode();
+        showToast(`Selected: ${currentVoice().name} (${currentVoice().ageRange})`);
+      });
+    }
 
     // Modulations
     $('modulationGrid').addEventListener('click', (e) => {

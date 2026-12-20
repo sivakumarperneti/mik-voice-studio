@@ -599,9 +599,9 @@
   // Age-authentic studio vocal-tract calibration (applied cleanly via ffmpeg rubberband!)
   // Ensures 8–10 yr Bujji sounds genuinely like a child (NOT a teenager!), 50–60 yr mature, 70+ elder.
   const AGE_SCULPT_MAP = {
-    bujji: { pitchRatio: 1.32, formant: 'shifted', tempo: 1.04, lowDb: -4.0, midDb: 1.4, highDb: 2.5, targetF0: '295–350 Hz (child girl)' },
-    child_boy: { pitchRatio: 1.36, formant: 'shifted', tempo: 1.05, lowDb: -4.5, midDb: 1.4, highDb: 2.5, targetF0: '260–320 Hz (child boy)' },
-    student_female_16: { pitchRatio: 1.12, formant: 'preserved', tempo: 1.02, lowDb: -1.5, midDb: 0.8, highDb: 1.5, targetF0: '235–270 Hz (teen girl)' },
+    bujji: { pitchRatio: 1.36, vocalTractScale: 1.35, highpassHz: 260, formant: 'child', tempo: 1.08, lowDb: -6.0, midDb: 2.0, highDb: 3.5, targetF0: '310–375 Hz (8–10 yr kid)' },
+    child_boy: { pitchRatio: 1.35, vocalTractScale: 1.34, highpassHz: 240, formant: 'child', tempo: 1.08, lowDb: -5.5, midDb: 2.0, highDb: 3.2, targetF0: '295–355 Hz (8–10 yr boy)' },
+    student_female_16: { pitchRatio: 1.12, vocalTractScale: 1.09, highpassHz: 170, formant: 'preserved', tempo: 1.02, lowDb: -1.8, midDb: 0.8, highDb: 1.6, targetF0: '240–275 Hz (16 yr teen)' },
     teen_boy: { pitchRatio: 1.14, formant: 'preserved', tempo: 1.03, lowDb: -1.5, midDb: 0.8, highDb: 1.2, targetF0: '150–190 Hz (teen boy)' },
     kodalu: { pitchRatio: 1.00, formant: 'preserved', tempo: 1.00, lowDb: 0.0, midDb: 0.5, highDb: 0.5, targetF0: '205–240 Hz (25 yr woman)' },
     divya_teacher: { pitchRatio: 1.02, formant: 'preserved', tempo: 0.99, lowDb: 0.0, midDb: 0.8, highDb: 0.8, targetF0: '210–245 Hz (22–25 yr teacher)' },
@@ -731,7 +731,7 @@
     const mainCategories = MIK_CATEGORIES.filter((c) => c.groupTier === 'main').length;
     return {
       app: 'MIK voice studio',
-      version: '1.4.0',
+      version: '1.5.0',
       language: 'te-IN',
       style: 'Andhra Telugu Village Studio',
       counts: {

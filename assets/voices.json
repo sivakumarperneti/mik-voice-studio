@@ -1,6 +1,6 @@
 {
   "app": "MIK voice studio",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "language": "te-IN",
   "style": "Andhra Telugu Village Studio",
   "counts": {
@@ -676,13 +676,15 @@
       "persona": "Main signature playful 8–10 yr village girl",
       "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
       "ageSculpt": {
-        "pitchRatio": 1.32,
-        "formant": "shifted",
-        "tempo": 1.04,
-        "lowDb": -4,
-        "midDb": 1.4,
-        "highDb": 2.5,
-        "targetF0": "295–350 Hz (child girl)"
+        "pitchRatio": 1.36,
+        "vocalTractScale": 1.35,
+        "highpassHz": 260,
+        "formant": "child",
+        "tempo": 1.08,
+        "lowDb": -6,
+        "midDb": 2,
+        "highDb": 3.5,
+        "targetF0": "310–375 Hz (8–10 yr kid)"
       },
       "acoustic": {
         "pitch": 6.1,
@@ -723,13 +725,15 @@
       "persona": "Soft innocent affectionate Bujji tone",
       "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
       "ageSculpt": {
-        "pitchRatio": 1.36,
-        "formant": "shifted",
-        "tempo": 1.04,
-        "lowDb": -4,
-        "midDb": 1.4,
-        "highDb": 2.5,
-        "targetF0": "295–350 Hz (child girl)"
+        "pitchRatio": 1.401,
+        "vocalTractScale": 1.35,
+        "highpassHz": 260,
+        "formant": "child",
+        "tempo": 1.08,
+        "lowDb": -6,
+        "midDb": 2,
+        "highDb": 3.5,
+        "targetF0": "310–375 Hz (8–10 yr kid)"
       },
       "acoustic": {
         "pitch": 6.6,
@@ -770,13 +774,15 @@
       "persona": "Cheeky giggling mischievous Bujji",
       "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
       "ageSculpt": {
-        "pitchRatio": 1.28,
-        "formant": "shifted",
-        "tempo": 1.04,
-        "lowDb": -4,
-        "midDb": 1.4,
-        "highDb": 2.5,
-        "targetF0": "295–350 Hz (child girl)"
+        "pitchRatio": 1.319,
+        "vocalTractScale": 1.35,
+        "highpassHz": 260,
+        "formant": "child",
+        "tempo": 1.08,
+        "lowDb": -6,
+        "midDb": 2,
+        "highDb": 3.5,
+        "targetF0": "310–375 Hz (8–10 yr kid)"
       },
       "acoustic": {
         "pitch": 5.5,
@@ -817,13 +823,15 @@
       "persona": "Question-asking bright schoolgirl tone",
       "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
       "ageSculpt": {
-        "pitchRatio": 1.34,
-        "formant": "shifted",
-        "tempo": 1.04,
-        "lowDb": -4,
-        "midDb": 1.4,
-        "highDb": 2.5,
-        "targetF0": "295–350 Hz (child girl)"
+        "pitchRatio": 1.38,
+        "vocalTractScale": 1.35,
+        "highpassHz": 260,
+        "formant": "child",
+        "tempo": 1.08,
+        "lowDb": -6,
+        "midDb": 2,
+        "highDb": 3.5,
+        "targetF0": "310–375 Hz (8–10 yr kid)"
       },
       "acoustic": {
         "pitch": 5.1,
@@ -864,13 +872,15 @@
       "persona": "High-energy storytelling 10 yr girl",
       "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
       "ageSculpt": {
-        "pitchRatio": 1.294,
-        "formant": "shifted",
-        "tempo": 1.04,
-        "lowDb": -4,
-        "midDb": 1.4,
-        "highDb": 2.5,
-        "targetF0": "295–350 Hz (child girl)"
+        "pitchRatio": 1.333,
+        "vocalTractScale": 1.35,
+        "highpassHz": 260,
+        "formant": "child",
+        "tempo": 1.08,
+        "lowDb": -6,
+        "midDb": 2,
+        "highDb": 3.5,
+        "targetF0": "310–375 Hz (8–10 yr kid)"
       },
       "acoustic": {
         "pitch": 4.7,
@@ -3027,12 +3037,14 @@
       "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
       "ageSculpt": {
         "pitchRatio": 1.12,
+        "vocalTractScale": 1.09,
+        "highpassHz": 170,
         "formant": "preserved",
         "tempo": 1.02,
-        "lowDb": -1.5,
+        "lowDb": -1.8,
         "midDb": 0.8,
-        "highDb": 1.5,
-        "targetF0": "235–270 Hz (teen girl)"
+        "highDb": 1.6,
+        "targetF0": "240–275 Hz (16 yr teen)"
       },
       "acoustic": {
         "pitch": 2.4,
@@ -3074,12 +3086,14 @@
       "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
       "ageSculpt": {
         "pitchRatio": 1.154,
+        "vocalTractScale": 1.09,
+        "highpassHz": 170,
         "formant": "preserved",
         "tempo": 1.02,
-        "lowDb": -1.5,
+        "lowDb": -1.8,
         "midDb": 0.8,
-        "highDb": 1.5,
-        "targetF0": "235–270 Hz (teen girl)"
+        "highDb": 1.6,
+        "targetF0": "240–275 Hz (16 yr teen)"
       },
       "acoustic": {
         "pitch": 2.8,
@@ -3121,12 +3135,14 @@
       "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
       "ageSculpt": {
         "pitchRatio": 1.086,
+        "vocalTractScale": 1.09,
+        "highpassHz": 170,
         "formant": "preserved",
         "tempo": 1.02,
-        "lowDb": -1.5,
+        "lowDb": -1.8,
         "midDb": 0.8,
-        "highDb": 1.5,
-        "targetF0": "235–270 Hz (teen girl)"
+        "highDb": 1.6,
+        "targetF0": "240–275 Hz (16 yr teen)"
       },
       "acoustic": {
         "pitch": 1.8,
@@ -3168,12 +3184,14 @@
       "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
       "ageSculpt": {
         "pitchRatio": 1.137,
+        "vocalTractScale": 1.09,
+        "highpassHz": 170,
         "formant": "preserved",
         "tempo": 1.02,
-        "lowDb": -1.5,
+        "lowDb": -1.8,
         "midDb": 0.8,
-        "highDb": 1.5,
-        "targetF0": "235–270 Hz (teen girl)"
+        "highDb": 1.6,
+        "targetF0": "240–275 Hz (16 yr teen)"
       },
       "acoustic": {
         "pitch": 2.1,
@@ -3215,12 +3233,14 @@
       "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
       "ageSculpt": {
         "pitchRatio": 1.098,
+        "vocalTractScale": 1.09,
+        "highpassHz": 170,
         "formant": "preserved",
         "tempo": 1.02,
-        "lowDb": -1.5,
+        "lowDb": -1.8,
         "midDb": 0.8,
-        "highDb": 1.5,
-        "targetF0": "235–270 Hz (teen girl)"
+        "highDb": 1.6,
+        "targetF0": "240–275 Hz (16 yr teen)"
       },
       "acoustic": {
         "pitch": 1.5,
@@ -3731,13 +3751,15 @@
       "persona": "Bright mischievous 8-year-old boy",
       "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
       "ageSculpt": {
-        "pitchRatio": 1.36,
-        "formant": "shifted",
-        "tempo": 1.05,
-        "lowDb": -4.5,
-        "midDb": 1.4,
-        "highDb": 2.5,
-        "targetF0": "260–320 Hz (child boy)"
+        "pitchRatio": 1.35,
+        "vocalTractScale": 1.34,
+        "highpassHz": 240,
+        "formant": "child",
+        "tempo": 1.08,
+        "lowDb": -5.5,
+        "midDb": 2,
+        "highDb": 3.2,
+        "targetF0": "295–355 Hz (8–10 yr boy)"
       },
       "acoustic": {
         "pitch": 6.8,
@@ -3778,13 +3800,15 @@
       "persona": "Playful energetic schoolboy",
       "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
       "ageSculpt": {
-        "pitchRatio": 1.401,
-        "formant": "shifted",
-        "tempo": 1.05,
-        "lowDb": -4.5,
-        "midDb": 1.4,
-        "highDb": 2.5,
-        "targetF0": "260–320 Hz (child boy)"
+        "pitchRatio": 1.391,
+        "vocalTractScale": 1.34,
+        "highpassHz": 240,
+        "formant": "child",
+        "tempo": 1.08,
+        "lowDb": -5.5,
+        "midDb": 2,
+        "highDb": 3.2,
+        "targetF0": "295–355 Hz (8–10 yr boy)"
       },
       "acoustic": {
         "pitch": 6.1,
@@ -3825,13 +3849,15 @@
       "persona": "Innocent sweet-voiced kid",
       "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
       "ageSculpt": {
-        "pitchRatio": 1.319,
-        "formant": "shifted",
-        "tempo": 1.05,
-        "lowDb": -4.5,
-        "midDb": 1.4,
-        "highDb": 2.5,
-        "targetF0": "260–320 Hz (child boy)"
+        "pitchRatio": 1.31,
+        "vocalTractScale": 1.34,
+        "highpassHz": 240,
+        "formant": "child",
+        "tempo": 1.08,
+        "lowDb": -5.5,
+        "midDb": 2,
+        "highDb": 3.2,
+        "targetF0": "295–355 Hz (8–10 yr boy)"
       },
       "acoustic": {
         "pitch": 7.4,
@@ -3872,13 +3898,15 @@
       "persona": "Curious storyteller boy",
       "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
       "ageSculpt": {
-        "pitchRatio": 1.38,
-        "formant": "shifted",
-        "tempo": 1.05,
-        "lowDb": -4.5,
-        "midDb": 1.4,
-        "highDb": 2.5,
-        "targetF0": "260–320 Hz (child boy)"
+        "pitchRatio": 1.37,
+        "vocalTractScale": 1.34,
+        "highpassHz": 240,
+        "formant": "child",
+        "tempo": 1.08,
+        "lowDb": -5.5,
+        "midDb": 2,
+        "highDb": 3.2,
+        "targetF0": "295–355 Hz (8–10 yr boy)"
       },
       "acoustic": {
         "pitch": 5.5,
@@ -3919,13 +3947,15 @@
       "persona": "Lively sporty 10-year-old",
       "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
       "ageSculpt": {
-        "pitchRatio": 1.333,
-        "formant": "shifted",
-        "tempo": 1.05,
-        "lowDb": -4.5,
-        "midDb": 1.4,
-        "highDb": 2.5,
-        "targetF0": "260–320 Hz (child boy)"
+        "pitchRatio": 1.323,
+        "vocalTractScale": 1.34,
+        "highpassHz": 240,
+        "formant": "child",
+        "tempo": 1.08,
+        "lowDb": -5.5,
+        "midDb": 2,
+        "highDb": 3.2,
+        "targetF0": "295–355 Hz (8–10 yr boy)"
       },
       "acoustic": {
         "pitch": 5,

@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
 
 APP_NAME = "MIK voice studio"
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT_DIR / "assets" / "voices.json"
@@ -521,14 +521,29 @@ def apply_ffmpeg_dsp(
     # Uses ffmpeg rubberband so 8–10 yr Bujji genuinely sounds like a child, 50–60 yr mature, 70+ elder.
     if human_mode:
         af_parts: List[str] = ["aresample=24000"]
-        if abs(pitch_ratio - 1.0) > 0.015 or abs(tempo - 1.0) > 0.015:
+        vt_scale = float(sculpt.get("vocalTractScale", 1.0))
+        hp_hz = int(sculpt.get("highpassHz", 0) or 0)
+        if formant_mode == "child" and not gender_shift_from_female:
+            # TRUE 8-10 yr child vocal tract scaling:
+            # Shifts BOTH F0 AND every vocal-tract formant (F1/F2/F3/F4) proportionally via asetrate
+            # + removes adult chest boom (highpass 235 Hz) + restores lively child speaking tempo!
+            scale = max(1.18, min(1.36, vt_scale if vt_scale > 1.05 else pitch_ratio))
+            comp_tempo = max(0.72, min(1.15, tempo / scale))
+            af_parts.append(f"asetrate={int(sr * scale)},aresample={sr},atempo={comp_tempo:.3f}")
+            if hp_hz > 80:
+                af_parts.append(f"highpass=f={hp_hz}")
+            af_parts.append("equalizer=f=3200:width_type=o:width=1.4:g=3.0")
+            af_parts.append("equalizer=f=5200:width_type=o:width=1.5:g=2.2")
+        elif abs(pitch_ratio - 1.0) > 0.015 or abs(tempo - 1.0) > 0.015:
             rb_formant = "shifted" if formant_mode == "shifted" else "preserved"
             af_parts.append(f"rubberband=pitch={pitch_ratio:.3f}:tempo={tempo:.3f}:formant={rb_formant}:pitchq=quality:window=short")
-        if abs(low_db) > 0.3:
+            if hp_hz > 80:
+                af_parts.append(f"highpass=f={hp_hz}")
+        if abs(low_db) > 0.3 and formant_mode != "child":
             af_parts.append(f"equalizer=f=180:width_type=o:width=1.3:g={low_db:.1f}")
         if abs(mid_db) > 0.3:
             af_parts.append(f"equalizer=f=1800:width_type=o:width=1.4:g={mid_db:.1f}")
-        if abs(high_db) > 0.3:
+        if abs(high_db) > 0.3 and formant_mode != "child":
             af_parts.append(f"equalizer=f=4200:width_type=o:width=1.4:g={high_db:.1f}")
         af_parts.append("loudnorm=I=-16:TP=-1.5:LRA=11")
         cmd = [ffmpeg, "-y", "-i", str(in_path), "-ar", str(sr), "-ac", "1", "-af", ",".join(af_parts), str(out_path)]
