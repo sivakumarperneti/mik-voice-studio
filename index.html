@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1.6.0" />
+  <link rel="stylesheet" href="styles.css?v=2.0.0" />
 </head>
 <body>
   <div id="app" class="studio-shell">
@@ -99,7 +99,35 @@
             <div class="char-dropdown-bar">
               <label for="characterDropdown">Character:</label>
               <select id="characterDropdown" class="char-select" aria-label="Select any of the 95 studio characters"></select>
+              <button id="toggleAuditionBtn" type="button" class="btn btn-ghost btn-sm" title="Try all 108+ real-world free &amp; studio Telugu voice models and lock your favorite">🎧 Try &amp; Lock Voices</button>
             </div>
+          </div>
+
+          <!-- Real-World Free & Studio Voice Model Audition & Lock Drawer -->
+          <div id="auditionPanel" class="panel audition-panel hidden">
+            <div class="panel-head">
+              <div>
+                <h2>Real-World Voice Audition &amp; Lock <span class="badge-count" id="auditionCountBadge">108+</span></h2>
+                <span class="muted-xs" id="auditionLockedLabel">Try any free or studio voice model on this character, then click Lock to save it permanently.</span>
+              </div>
+              <div class="row-gap" style="margin:0;">
+                <button id="unlockVoiceBtn" type="button" class="btn btn-ghost btn-xs hidden">Unlock</button>
+                <button id="exportLocksBtn" type="button" class="btn btn-ghost btn-xs">Export Locked Cast</button>
+                <button id="closeAuditionBtn" type="button" class="link-btn">Close</button>
+              </div>
+            </div>
+            <div class="audition-controls">
+              <input id="auditionSearch" class="input" type="search" placeholder="Search voice model (Shruti, Mohan, Leda, suhani, Standard-A)..." />
+              <div class="filter-chips" id="auditionFilters" style="margin:0;">
+                <button type="button" class="chip active" data-af="all">All</button>
+                <button type="button" class="chip" data-af="free">Free (No Key)</button>
+                <button type="button" class="chip" data-af="free-tier">Free Tier</button>
+                <button type="button" class="chip" data-af="studio">Studio API</button>
+                <button type="button" class="chip" data-af="female">♀ Female</button>
+                <button type="button" class="chip" data-af="male">♂ Male</button>
+              </div>
+            </div>
+            <div id="auditionList" class="audition-list"></div>
           </div>
 
           <!-- 10-Modulation Expression Matrix -->
@@ -409,9 +437,9 @@
           <div class="divider"></div>
           <h3>Linux Desktop App &amp; Local Server</h3>
           <p class="muted-sm">
-            Install the generated <code>mik-voice-studio_1.6.0_all.deb</code> package on Ubuntu/Debian/Mint to launch the native app with built-in REST API on <code>127.0.0.1:8787</code>, <strong>Sarvam Bulbul v3</strong>, <strong>Gemini 2.5 TTS (30 voices)</strong>, and <strong>Google Cloud Chirp 3 HD</strong>.
+            Install the generated <code>mik-voice-studio_2.0.0_all.deb</code> package on Ubuntu/Debian/Mint to launch the native app with built-in REST API on <code>127.0.0.1:8787</code>, <strong>Sarvam Bulbul v3</strong>, <strong>Gemini 2.5 TTS (30 voices)</strong>, and <strong>Google Cloud Chirp 3 HD</strong>.
           </p>
-          <pre class="code-box"><code>sudo dpkg -i mik-voice-studio_1.6.0_all.deb
+          <pre class="code-box"><code>sudo dpkg -i mik-voice-studio_2.0.0_all.deb
 # Optional for free neural Andhra Telugu voices on Linux:
 pip install edge-tts</code></pre>
         </div>
@@ -422,11 +450,12 @@ pip install edge-tts</code></pre>
     <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="js/voices.js?v=1.6.0"></script>
-  <script src="js/telugu-lexicon.js?v=1.6.0"></script>
-  <script src="js/telugu-prosody.js?v=1.6.0"></script>
-  <script src="js/audio-engine.js?v=1.6.0"></script>
-  <script src="js/integration.js?v=1.6.0"></script>
-  <script src="js/app.js?v=1.6.0"></script>
+  <script src="js/voices.js?v=2.0.0"></script>
+  <script src="js/free-models.js?v=2.0.0"></script>
+  <script src="js/telugu-lexicon.js?v=2.0.0"></script>
+  <script src="js/telugu-prosody.js?v=2.0.0"></script>
+  <script src="js/audio-engine.js?v=2.0.0"></script>
+  <script src="js/integration.js?v=2.0.0"></script>
+  <script src="js/app.js?v=2.0.0"></script>
 </body>
 </html>

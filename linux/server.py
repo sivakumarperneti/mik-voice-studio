@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
 
 APP_NAME = "MIK voice studio"
-VERSION = "1.6.0"
+VERSION = "2.0.0"
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT_DIR / "assets" / "voices.json"
@@ -73,11 +73,20 @@ def detect_capabilities() -> Dict[str, Any]:
     else:
         default_engine = "google-telugu-tts"
 
+    has_mms = False
+    try:
+        import transformers  # noqa: F401
+        import torch  # noqa: F401
+        has_mms = True
+    except Exception:
+        has_mms = False
+
     return {
         "ffmpeg": has_ffmpeg,
         "googleTeluguTts": True,
         "edgeTts": has_edge_py or has_edge_cli,
         "espeakNg": has_espeak,
+        "mmsTts": has_mms,
         "defaultEngine": default_engine,
     }
 
@@ -329,8 +338,26 @@ def _synth_google_translate_tts(text: str, out_path: Path) -> bool:
         return out_path.exists() and out_path.stat().st_size > 200
 
 
-def _synth_edge(text: str, voice: Dict[str, Any], dsp: Dict[str, float], out_path: Path) -> bool:
-    edge_voice = voice.get("providerHints", {}).get("edge", "te-IN-MohanNeural")
+def _synth_mms_tts(text: str, out_path: Path) -> bool:
+    """Optional offline Meta MMS-TTS Telugu (facebook/mms-tts-tel) when transformers+torch are installed."""
+    try:
+        import torch
+        import scipy.io.wavfile as wavfile
+        from transformers import VitsModel, AutoTokenizer
+
+        model = VitsModel.from_pretrained("facebook/mms-tts-tel")
+        tok = AutoTokenizer.from_pretrained("facebook/mms-tts-tel")
+        inputs = tok(text, return_tensors="pt")
+        with torch.no_grad():
+            output = model(**inputs).waveform
+        wavfile.write(str(out_path), rate=model.config.sampling_rate, data=output.squeeze().numpy())
+        return out_path.exists() and out_path.stat().st_size > 200
+    except Exception:
+        return False
+
+
+def _synth_edge(text: str, voice: Dict[str, Any], dsp: Dict[str, float], out_path: Path, edge_voice_override: Optional[str] = None) -> bool:
+    edge_voice = edge_voice_override or voice.get("providerHints", {}).get("edge", "te-IN-MohanNeural")
     rate_pct = f"{'+' if dsp['rate'] >= 1 else ''}{int(round((dsp['rate'] - 1) * 100))}%"
     pitch_hz = f"{'+' if dsp['pitchSemitones'] >= 0 else ''}{int(round(dsp['pitchSemitones'] * 6))}Hz"
 
@@ -477,13 +504,14 @@ def _synth_google_cloud(text: str, voice: Dict[str, Any], dsp: Dict[str, float],
     raise RuntimeError("Google Cloud TTS failed for both Chirp 3 HD and Standard voices.")
 
 
-def _synth_espeak(text: str, voice: Dict[str, Any], dsp: Dict[str, float], out_path: Path) -> bool:
+def _synth_espeak(text: str, voice: Dict[str, Any], dsp: Dict[str, float], out_path: Path, espeak_voice_override: Optional[str] = None) -> bool:
     bin_path = shutil.which("espeak-ng")
     if not bin_path:
         return False
+    vcode = espeak_voice_override or ("te+f3" if voice["gender"] == "female" else "te+m3")
     wpm = int(max(95, min(280, 155 * dsp["rate"])))
     pitch = int(max(10, min(95, (58 if voice["gender"] == "female" else 42) + dsp["pitchSemitones"] * 4)))
-    res = subprocess.run([bin_path, "-v", "te", "-s", str(wpm), "-p", str(pitch), "-w", str(out_path), text], capture_output=True, timeout=30)
+    res = subprocess.run([bin_path, "-v", vcode, "-s", str(wpm), "-p", str(pitch), "-w", str(out_path), text], capture_output=True, timeout=30)
     return res.returncode == 0 and out_path.exists() and out_path.stat().st_size > 200
 
 
@@ -608,6 +636,35 @@ def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, A
         overrides = {**overrides, "pauseMs": payload["pauseMs"]}
 
     voice = VOICES_BY_ID.get(voice_id, MANIFEST["voices"][0])
+    # Clone voice hints cleanly if a specific real-world model override was requested (Audition / Lock!)
+    override = payload.get("voiceOverride") or {}
+    if isinstance(override, dict) and override.get("provider") and override.get("modelId"):
+        ov_prov = str(override["provider"])
+        ov_id = str(override["modelId"])
+        requested = ov_prov
+        voice = json.loads(json.dumps(voice))
+        if ov_prov == "sarvam":
+            voice["providerHints"]["sarvam"] = ov_id
+        elif ov_prov == "gemini":
+            voice["providerHints"]["gemini"] = ov_id
+        elif ov_prov == "google":
+            voice["providerHints"]["google"] = ov_id
+        elif ov_prov == "edge-tts":
+            voice["providerHints"]["edge"] = ov_id
+        elif ov_prov == "google-web":
+            if ov_id == "male":
+                voice["gender"] = "male"
+            elif ov_id == "child":
+                voice["gender"] = "female"
+                voice["ageSculpt"] = {**voice.get("ageSculpt", {}), "pitchRatio": 1.36, "vocalTractScale": 1.35, "highpassHz": 260, "formant": "child", "tempo": 1.08}
+            else:
+                voice["gender"] = "female"
+                voice["ageSculpt"] = {**voice.get("ageSculpt", {}), "pitchRatio": 1.0, "formant": "preserved"}
+        elif ov_prov == "espeak-ng":
+            voice["providerHints"]["espeak"] = ov_id
+    else:
+        requested = str(payload.get("provider") or "auto")
+
     mod = MODS_BY_ID.get(mod_id, MANIFEST["modulations"][0])
     dialect = DIALECTS_BY_ID.get(dialect_id, MANIFEST["dialects"][0])
     dsp = compute_dsp(voice, mod, intensity, overrides)
@@ -617,7 +674,6 @@ def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, A
     sarvam_key = keys.get("sarvam") or os.environ.get("SARVAM_API_KEY", "")
     gemini_key = keys.get("gemini") or os.environ.get("GEMINI_API_KEY", "")
     google_key = keys.get("google") or os.environ.get("GOOGLE_TTS_API_KEY", "")
-    requested = str(payload.get("provider") or "auto")
 
     with tempfile.TemporaryDirectory(prefix="mik_tts_") as tmpdir:
         tmp = Path(tmpdir)
@@ -638,20 +694,30 @@ def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, A
             raw_audio = tmp / "raw.wav"
             engine_used = _synth_google_cloud(text, voice, dsp, google_key, raw_audio)
             skip_pitch = True
+        elif requested == "mms-tts":
+            raw_audio = tmp / "raw_mms.wav"
+            if _synth_mms_tts(text, raw_audio):
+                engine_used = "mms-tts:facebook/mms-tts-tel"
+            else:
+                raise RuntimeError("Meta MMS-TTS requires optional packages: pip install transformers torch scipy")
         elif requested in ("auto", "edge-tts"):
             raw_audio = tmp / "raw.mp3"
-            if _synth_edge(text, voice, dsp, raw_audio):
+            if _synth_edge(text, voice, dsp, raw_audio, voice.get("providerHints", {}).get("edge")):
                 engine_used = f"edge-tts:{voice['providerHints']['edge']}"
+            elif requested == "edge-tts":
+                raise RuntimeError("Edge Neural TTS is not installed on this Linux PC yet. Run: pip install edge-tts")
 
         if not engine_used and requested in ("auto", "google-web", "google-telugu"):
             raw_audio = tmp / "raw_gtts.mp3"
             if _synth_google_translate_tts(text, raw_audio):
                 engine_used = "google-translate-preview"
 
-        if not engine_used:
+        if not engine_used and requested in ("auto", "espeak-ng"):
             raw_audio = tmp / "raw.wav"
-            if _synth_espeak(text, voice, dsp, raw_audio):
-                engine_used = "espeak-ng:te"
+            if _synth_espeak(text, voice, dsp, raw_audio, voice.get("providerHints", {}).get("espeak")):
+                engine_used = f"espeak-ng:{voice.get('providerHints', {}).get('espeak', 'te')}"
+            elif requested == "espeak-ng":
+                raise RuntimeError("eSpeak-NG is not installed yet. Run: sudo apt install espeak-ng")
 
         if not engine_used:
             raise RuntimeError(
@@ -785,6 +851,15 @@ class MikHandler(SimpleHTTPRequestHandler):
 
         if parsed.path == "/api/manifest":
             self._send_json(200, MANIFEST)
+            return
+
+        if parsed.path == "/api/free-models":
+            caps = detect_capabilities()
+            self._send_json(200, {"capabilities": caps, "installHints": {
+                "edge-tts": "pip install edge-tts",
+                "espeak-ng": "sudo apt install espeak-ng",
+                "mms-tts": "pip install transformers torch scipy",
+            }})
             return
 
         return super().do_GET()

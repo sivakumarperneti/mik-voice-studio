@@ -101,6 +101,9 @@ def test_rest_api() -> None:
         mods = json.loads(urllib.request.urlopen(f"{base}/api/modulations", timeout=5).read())
         assert mods["count"] == 10
 
+        fm = json.loads(urllib.request.urlopen(f"{base}/api/free-models", timeout=5).read())
+        assert "capabilities" in fm and "edge-tts" in fm["installHints"]
+
         html = urllib.request.urlopen(f"{base}/", timeout=5).read().decode("utf-8")
         assert "MIK" in html and "voice studio" in html
 
@@ -166,7 +169,7 @@ def test_telugu_engine() -> None:
 
 
 def test_deb() -> None:
-    deb = ROOT / "dist" / "mik-voice-studio_1.6.0_all.deb"
+    deb = ROOT / "dist" / "mik-voice-studio_2.0.0_all.deb"
     assert deb.exists() and deb.stat().st_size > 10000, f"Missing or tiny .deb: {deb}"
     info = subprocess.run(["dpkg-deb", "--info", str(deb)], capture_output=True, text=True)
     assert info.returncode == 0 and "Package: mik-voice-studio" in info.stdout

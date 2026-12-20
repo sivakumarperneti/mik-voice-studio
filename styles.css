@@ -1124,6 +1124,70 @@ select optgroup {
   z-index: 99;
 }
 
+/* Audition & Casting Lock Drawer */
+.audition-panel {
+  border-color: color-mix(in srgb, var(--amber) 45%, var(--border));
+}
+.audition-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.audition-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  max-height: 310px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.audition-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+.audition-row.locked {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+.audition-meta { min-width: 0; flex: 1; }
+.audition-title {
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.audition-note {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tier-pill {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.tier-free { background: var(--teal-soft); color: var(--teal); }
+.tier-free-tier { background: rgba(96, 165, 250, 0.16); color: #60a5fa; }
+.tier-studio { background: var(--amber-soft); color: var(--amber); }
+.audition-btns { display: flex; gap: 5px; flex-shrink: 0; }
+@media (max-width: 960px) {
+  .audition-list { grid-template-columns: 1fr; }
+}
+
 /* Responsive */
 @media (max-width: 1280px) {
   .brand-sub { display: none; }

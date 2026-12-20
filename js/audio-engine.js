@@ -396,6 +396,7 @@
         pauseMs: params.dsp.pauseMs,
         overrides: params.overrides,
         provider: params.localBackendProvider || 'auto',
+        voiceOverride: params.voiceOverride || undefined,
         format: 'wav',
         apiKeys: {
           sarvam: cfg.sarvamKey || undefined,
@@ -984,7 +985,16 @@
    * Main synthesis entrypoint.
    */
   async function synthesize(request, callbacks = {}) {
-    const provider = resolveProvider(request.provider);
+    const ov = request.voiceOverride || null;
+    const provider = ov && ov.provider ? ov.provider : resolveProvider(request.provider);
+    const mergedVoice = ov && ov.modelId
+      ? Object.assign({}, request.voice, {
+          gender: (ov.provider === 'google-web' && ov.modelId === 'male') ? 'male' : (ov.provider === 'google-web' && (ov.modelId === 'female' || ov.modelId === 'child') ? 'female' : request.voice.gender),
+          providerHints: Object.assign({}, request.voice.providerHints, {
+            [ov.provider === 'edge-tts' ? 'edge' : ov.provider]: ov.modelId
+          })
+        })
+      : request.voice;
     const processedText = global.MIK_PROSODY.normalizeTeluguFlow(request.text, {
       flowMode: request.flowMode,
       pauseMs: request.dsp.pauseMs,
@@ -992,9 +1002,19 @@
       andhraPhonetics: request.andhraPhonetics !== false,
       modulationId: request.modulation ? request.modulation.id : 'natural'
     });
-    const params = Object.assign({}, request, { processedText });
+    const params = Object.assign({}, request, { voice: mergedVoice, processedText, voiceOverride: ov });
 
+    if (provider === 'edge-tts' || provider === 'espeak-ng' || provider === 'mms-tts') {
+      if (!localServerOnline) await probeLocalServer();
+      if (!localServerOnline) {
+        throw new Error(`${provider} runs on the Local MIK Linux Server (127.0.0.1:8787). Start mik-voice-studio or mik-voice-server to audition this free model.`);
+      }
+      return await synthLocal(Object.assign({}, params, { localBackendProvider: provider }));
+    }
     if (provider === 'google-web') {
+      if (localServerOnline && ov && ov.modelId) {
+        return await synthLocal(Object.assign({}, params, { localBackendProvider: 'google-web' }));
+      }
       return await speakWithGoogleWebTts(params, callbacks.onEnd);
     }
     if (provider === 'browser') {

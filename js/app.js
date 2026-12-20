@@ -6,6 +6,7 @@
   'use strict';
 
   const V = window.MIK_VOICE_DATA;
+  const FM = window.MIK_FREE_MODELS;
   const L = window.MIK_TELUGU_LEXICON;
   const P = window.MIK_PROSODY;
   const A = window.MIK_AUDIO;
@@ -40,6 +41,8 @@
     scene: [],
     sceneGapMs: 70,
     sceneBlob: null,
+    auditionFilter: 'all',
+    auditionSearch: '',
     isPlaying: false,
     animFrame: null
   };
@@ -224,13 +227,16 @@
     const badges = $('activeModelBadges');
     if (badges) {
       const f0 = v.ageSculpt ? v.ageSculpt.targetF0 : '';
+      const lock = FM ? FM.getLockForVoice(v.id) : null;
       badges.innerHTML = [
+        lock ? `<span class="model-chip" style="border-color:var(--amber);color:var(--amber);">LOCKED: <strong>${escapeHtml(lock.label)}</strong></span>` : '',
         `<span class="model-chip">Sarvam v3: <strong>${h.sarvam || '—'}</strong></span>`,
         `<span class="model-chip">Gemini 2.5: <strong>${h.gemini || '—'}</strong></span>`,
         `<span class="model-chip">Chirp 3 HD: <strong>${(h.google || '').replace('te-IN-Chirp3-HD-', '') || '—'}</strong></span>`,
         f0 ? `<span class="model-chip">Age F0: <strong>${f0}</strong></span>` : ''
       ].join('');
     }
+    renderAuditionPanel();
   }
 
   function updateFlowAndCode() {
@@ -404,12 +410,66 @@
     pill.classList.toggle('online', ['sarvam', 'gemini', 'google', 'elevenlabs', 'azure', 'local'].includes(resolved));
   }
 
-  async function handleSynthesize() {
+  function renderAuditionPanel() {
+    if (!FM || !$('auditionList')) return;
+    const all = FM.getAllModels();
+    const lock = FM.getLockForVoice(state.voiceId);
+    const q = state.auditionSearch.trim().toLowerCase();
+    const f = state.auditionFilter;
+
+    $('auditionCountBadge').textContent = `${all.length} voices`;
+    const lockLabel = $('auditionLockedLabel');
+    const unlockBtn = $('unlockVoiceBtn');
+    if (lock) {
+      lockLabel.innerHTML = `Locked for <strong>${escapeHtml(currentVoice().name)}</strong>: <code>${escapeHtml(lock.label)}</code> — click Try on any row to compare before switching.`;
+      unlockBtn.classList.remove('hidden');
+    } else {
+      lockLabel.textContent = `Try any free or studio Telugu voice model on ${currentVoice().name}, then click Lock to save it permanently.`;
+      unlockBtn.classList.add('hidden');
+    }
+
+    const filtered = all.filter((m) => {
+      if (f === 'free' && m.tier !== 'free') return false;
+      if (f === 'free-tier' && m.tier !== 'free-tier') return false;
+      if (f === 'studio' && m.tier !== 'studio') return false;
+      if (f === 'female' && m.gender !== 'female') return false;
+      if (f === 'male' && m.gender !== 'male') return false;
+      if (q) {
+        const hay = `${m.label} ${m.source} ${m.modelId} ${m.note} ${m.gender}`.toLowerCase();
+        return hay.includes(q);
+      }
+      return true;
+    });
+
+    $('auditionList').innerHTML = filtered.map((m) => {
+      const isLocked = lock && lock.id === m.id;
+      const tierText = m.tier === 'free' ? 'Free' : (m.tier === 'free-tier' ? 'Free Tier' : 'Studio');
+      return `
+        <div class="audition-row ${isLocked ? 'locked' : ''}">
+          <div class="audition-meta">
+            <div class="audition-title">
+              <span>${m.gender === 'female' ? '♀' : '♂'} ${escapeHtml(m.label)}</span>
+              <span class="tier-pill tier-${m.tier}">${tierText}</span>
+            </div>
+            <div class="audition-note" title="${escapeHtml(m.note)}">${escapeHtml(m.source)} · ${escapeHtml(m.note)}</div>
+          </div>
+          <div class="audition-btns">
+            <button type="button" class="btn btn-ghost btn-xs" data-try-model="${escapeHtml(m.id)}">▶ Try</button>
+            <button type="button" class="btn ${isLocked ? 'btn-primary' : 'btn-ghost'} btn-xs" data-lock-model="${escapeHtml(m.id)}">${isLocked ? 'Locked' : 'Lock'}</button>
+          </div>
+        </div>
+      `;
+    }).join('') || '<div class="empty-inline">No voice models match this filter.</div>';
+  }
+
+  async function handleSynthesize(voiceOverrideArg) {
     const rawText = $('scriptInput').value.trim() || currentVoice().sampleDialogue;
     const voice = currentVoice();
     const mod = currentMod();
     const dialect = currentDialect();
     const dsp = currentDsp();
+    const locked = FM ? FM.getLockForVoice(voice.id) : null;
+    const activeOverride = (voiceOverrideArg && voiceOverrideArg.provider) ? voiceOverrideArg : (locked || null);
 
     A.unlockAudio();
     stopPlayback();
@@ -428,6 +488,7 @@
         intensity: state.intensity,
         flowMode: state.flowMode,
         humanMode: state.humanMode,
+        voiceOverride: activeOverride,
         overrides: state.overrides
       }, {
         onEnd: () => {
@@ -761,6 +822,77 @@
         renderActiveVoiceBanner();
         updateFlowAndCode();
         showToast(`Selected: ${currentVoice().name} (${currentVoice().ageRange})`);
+      });
+    }
+
+    // Real-World Voice Audition & Lock Drawer controls
+    const toggleAud = $('toggleAuditionBtn');
+    const audPanel = $('auditionPanel');
+    if (toggleAud && audPanel) {
+      toggleAud.addEventListener('click', () => {
+        audPanel.classList.toggle('hidden');
+        if (!audPanel.classList.contains('hidden')) renderAuditionPanel();
+      });
+    }
+    const closeAud = $('closeAuditionBtn');
+    if (closeAud && audPanel) {
+      closeAud.addEventListener('click', () => audPanel.classList.add('hidden'));
+    }
+    const audSearch = $('auditionSearch');
+    if (audSearch) {
+      audSearch.addEventListener('input', (e) => {
+        state.auditionSearch = e.target.value;
+        renderAuditionPanel();
+      });
+    }
+    const audFilters = $('auditionFilters');
+    if (audFilters) {
+      audFilters.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-af]');
+        if (!chip) return;
+        state.auditionFilter = chip.dataset.af;
+        audFilters.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c === chip));
+        renderAuditionPanel();
+      });
+    }
+    const audList = $('auditionList');
+    if (audList) {
+      audList.addEventListener('click', async (e) => {
+        const tryBtn = e.target.closest('[data-try-model]');
+        if (tryBtn && FM) {
+          const m = FM.getAllModels().find((x) => x.id === tryBtn.dataset.tryModel);
+          if (m) {
+            showToast(`Auditioning ${m.label}...`);
+            await handleSynthesize(m);
+          }
+          return;
+        }
+        const lockBtn = e.target.closest('[data-lock-model]');
+        if (lockBtn && FM) {
+          const m = FM.getAllModels().find((x) => x.id === lockBtn.dataset.lockModel);
+          if (m) {
+            FM.setLockForVoice(state.voiceId, m);
+            renderActiveVoiceBanner();
+            showToast(`Locked ${m.label} for ${currentVoice().name}`);
+          }
+        }
+      });
+    }
+    const unlockBtn = $('unlockVoiceBtn');
+    if (unlockBtn) {
+      unlockBtn.addEventListener('click', () => {
+        if (!FM) return;
+        FM.setLockForVoice(state.voiceId, null);
+        renderActiveVoiceBanner();
+        showToast(`Unlocked voice for ${currentVoice().name}`);
+      });
+    }
+    const expLocks = $('exportLocksBtn');
+    if (expLocks) {
+      expLocks.addEventListener('click', () => {
+        if (!FM) return;
+        I.downloadJson({ app: 'MIK voice studio', version: '2.0.0', lockedCast: FM.loadLocks() }, 'mik-locked-cast.json');
+        showToast('Exported locked cast JSON');
       });
     }
 
