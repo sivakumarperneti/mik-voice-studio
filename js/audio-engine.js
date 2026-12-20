@@ -391,34 +391,55 @@
 
   /**
    * Direct Sarvam AI Bulbul v3 (37 verified human-sounding Telugu speakers!)
-   * Uses clean human mode by default — NO robotic pitch/tremolo/waveshaper distortion.
+   * Note: api.sarvam.ai does NOT send browser CORS headers for https:// web apps.
+   * So if the Local MIK Server (127.0.0.1:8787) is running, we route Sarvam through it automatically!
    */
   async function synthSarvam(params) {
     const cfg = loadConfig();
     if (!cfg.sarvamKey) throw new Error('Sarvam AI API key not configured.');
+
+    // Always prefer Local MIK Server proxy for Sarvam (bypasses browser CORS cleanly!)
+    if (!localServerOnline) {
+      await probeLocalServer(cfg.localUrl);
+    }
+    if (localServerOnline) {
+      return await synthLocal(Object.assign({}, params, { localBackendProvider: 'sarvam' }));
+    }
+
     const speaker = (params.voice.providerHints && params.voice.providerHints.sarvam) || (params.voice.gender === 'female' ? 'shruti' : 'shubh');
     const tempMap = {
       natural: 0.6, smiling: 0.72, excited: 0.85, angry: 0.8, yelling: 0.9,
       weeping: 0.78, sad: 0.55, whispering: 0.5, fearful: 0.8, commanding: 0.5
     };
-    const res = await fetch('https://api.sarvam.ai/text-to-speech', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'api-subscription-key': cfg.sarvamKey
-      },
-      body: JSON.stringify({
-        text: params.processedText,
-        target_language_code: 'te-IN',
-        speaker,
-        pace: Math.max(0.75, Math.min(1.25, params.dsp.rate)),
-        temperature: tempMap[params.modulation.id] || 0.65,
-        speech_sample_rate: 24000,
-        enable_preprocessing: true,
-        model: 'bulbul:v3'
-      })
-    });
-    if (!res.ok) throw new Error(`Sarvam AI error (${res.status}): ${await res.text()}`);
+    let res;
+    try {
+      res = await fetch('https://api.sarvam.ai/text-to-speech', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'api-subscription-key': cfg.sarvamKey
+        },
+        body: JSON.stringify({
+          text: params.processedText,
+          target_language_code: 'te-IN',
+          speaker,
+          pace: Math.max(0.75, Math.min(1.25, params.dsp.rate)),
+          temperature: tempMap[params.modulation.id] || 0.65,
+          speech_sample_rate: 24000,
+          model: 'bulbul:v3'
+        })
+      });
+    } catch (netErr) {
+      throw new Error(
+        'Sarvam AI blocks direct browser requests (CORS) from GitHub Pages. ' +
+        'To use your Sarvam AI key with zero errors: run the MIK Linux app (`mik-voice-studio` or `python3 linux/server.py` on 127.0.0.1:8787) — this site will automatically route Sarvam through it! ' +
+        'Or use a Google Gemini API key directly in the browser.'
+      );
+    }
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => '');
+      throw new Error(`Sarvam AI error (${res.status}): ${errBody || res.statusText}`);
+    }
     const data = await res.json();
     const audioB64 = data.audios && data.audios[0];
     if (!audioB64) throw new Error('Sarvam AI returned no audio payload.');

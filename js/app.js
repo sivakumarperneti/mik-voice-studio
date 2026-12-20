@@ -438,9 +438,10 @@
       $('stopBtn').disabled = true;
       $('statusText').textContent = 'Synthesis failed';
       const notice = $('providerNotice');
-      notice.textContent = err.message || String(err);
+      const msg = err.message || String(err);
+      notice.textContent = msg;
       notice.classList.remove('hidden');
-      showToast('Synthesis error — check Providers');
+      showToast(msg.includes('CORS') ? 'Sarvam needs Local MIK Server (CORS)' : 'Synthesis error — see banner');
     } finally {
       $('synthBtn').disabled = false;
     }

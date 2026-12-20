@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
 
 APP_NAME = "MIK voice studio"
-VERSION = "1.3.1"
+VERSION = "1.3.2"
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT_DIR / "assets" / "voices.json"
@@ -311,10 +311,13 @@ def _synth_sarvam(text: str, voice: Dict[str, Any], mod: Dict[str, Any], dsp: Di
         "pace": max(0.75, min(1.25, dsp["rate"])),
         "temperature": temp_map.get(mod["id"], 0.65),
         "speech_sample_rate": 24000,
-        "enable_preprocessing": True,
         "model": "bulbul:v3",
     }
-    raw, _ = _http_json("https://api.sarvam.ai/text-to-speech", body, {"api-subscription-key": api_key})
+    try:
+        raw, _ = _http_json("https://api.sarvam.ai/text-to-speech", body, {"api-subscription-key": api_key})
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Sarvam AI HTTP {e.code}: {detail}") from e
     parsed = json.loads(raw.decode("utf-8"))
     out_path.write_bytes(base64.b64decode(parsed["audios"][0]))
     return f"sarvam-bulbul-v3:{speaker}"
@@ -525,6 +528,7 @@ class MikHandler(SimpleHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        self.send_header("Access-Control-Allow-Private-Network", "true")
         self.send_header("Access-Control-Expose-Headers", "X-MIK-Engine, X-MIK-Voice, X-MIK-Modulation")
 
     def _send_json(self, code: int, obj: Any) -> None:
