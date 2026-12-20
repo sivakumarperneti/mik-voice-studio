@@ -254,6 +254,143 @@
     return text;
   }
 
+  // Andhra Telugu A-Z Vocative / Calling Vowel Lengthening (సంబోధన దీర్ఘం / ప్లుతం)
+  // Short form (subject/possessive: "మా అమ్మ ఇంట్లో ఉంది") vs Long stressed form (calling: "అమ్మా, ఇటు రా!")
+  const VOCATIVE_MAP = {
+    'అమ్మ': 'అమ్మా', 'నాన్న': 'నాన్నా', 'అక్క': 'అక్కా', 'అన్న': 'అన్నా',
+    'చెల్లి': 'చెల్లీ', 'తమ్ముడు': 'తమ్ముడూ', 'తల్లి': 'తల్లీ', 'బిడ్డ': 'బిడ్డా',
+    'బుజ్జి': 'బుజ్జీ', 'దివ్య': 'దివ్యా', 'చంటి': 'చంటీ', 'కోడలు': 'కోడలూ',
+    'కొడుకు': 'కొడుకా', 'బాబాయ్': 'బాబాయీ', 'బాబయ్య': 'బాబయ్యా',
+    'తాతయ్య': 'తాతయ్యా', 'తాత': 'తాతా', 'బామ్మ': 'బామ్మా',
+    'అమ్మమ్మ': 'అమ్మమ్మా', 'నాన్నమ్మ': 'నాన్నమ్మా',
+    'అత్తయ్య': 'అత్తయ్యా', 'అత్తమ్మ': 'అత్తమ్మా', 'మామయ్య': 'మామయ్యా',
+    'పిన్ని': 'పిన్నీ', 'బావ': 'బావా', 'వదిన': 'వదినా',
+    'పిల్లలు': 'పిల్లలూ', 'ఫ్రెండ్స్': 'ఫ్రెండ్స్', 'మిత్రులారా': 'మిత్రులారా',
+    'నాని': 'నానీ', 'చింటు': 'చింటూ', 'కిట్టు': 'కిట్టూ', 'బంటి': 'బంటీ',
+    'కావ్య': 'కావ్యా', 'శ్రావణి': 'శ్రావణీ', 'రమేష్': 'రమేష్', 'రాజు': 'రాజూ',
+    'బాబు': 'బాబూ', 'అయ్యా': 'అయ్యా', 'అమ్మాయి': 'అమ్మాయీ', 'అబ్బాయి': 'అబ్బాయీ',
+    'స్నేహితులు': 'స్నేహితులూ', 'అందరు': 'అందరూ', 'అందరికీ': 'అందరికీ'
+  };
+
+  // Words that indicate POSSESSIVE/SUBJECT (NOT a direct vocative call!)
+  const NON_VOCATIVE_PREV = new Set([
+    'మా', 'మీ', 'నా', 'నీ', 'వాడి', 'ఆమె', 'అతని', 'వాళ్ల', 'మన', 'ఒక', 'ఈ', 'ఆ', 'పాత', 'కొత్త', 'మంచి'
+  ]);
+
+  // Andhra greeting & emotional-press openers that need a crisp breath release comma (like Sarvam reference!)
+  const BREATH_AFTER_OPENERS = [
+    'నమస్కారం', 'నమస్కారమండీ', 'హాయ్ ఫ్రెండ్స్', 'హలో', 'రాండి రాండి', 'రండి రండి',
+    'ఏమండీ', 'అయ్యో', 'అబ్బా', 'ఓయమ్మా', 'ఓహో', 'అరేయ్', 'అమ్మో', 'నిజం చెప్పాలంటే',
+    'సరే', 'చూడు', 'చూడండి', 'వినండి', 'విను', 'దయచేసి', 'అయితే', 'కానీ', 'అసలు'
+  ];
+
+  // Interrogative cues for natural rising Telugu question release (?)
+  const QUESTION_END_PATTERNS = [
+    /(?:బాగున్నారా|తిన్నావా|తిన్నారా|వెళ్లనా|వస్తావా|వస్తారా|చెప్పారా|చెబుతావా|చెప్పుతావా|తెలుసా|నిజమా|అలాగా|ఏమైంది|ఏంటి సంగతి|ఏంటండీ|ఎక్కడికి|ఎప్పుడు|ఎందుకు|ఎలా|ఉందా|ఉన్నారా|లేదా|చేస్తావా|చేయనా|రావా|పోదామా)$/
+  ];
+
+  // A–Z Andhra Telugu Phonetics Knowledge Reference (used in UI & Gemini/LLM acting prompts)
+  const ANDHRA_PHONETIC_RULES = [
+    { rule: 'Vocative Lengthening (సంబోధన దీర్ఘం)', example: 'మా అమ్మ (short) vs అమ్మా, ఇటు రా! (long call)' },
+    { rule: 'Long-Distance Call (ప్లుతం)', example: 'yelling/calling holds the final vowel: అమ్మా..., బుజ్జీ...' },
+    { rule: 'Semantic Breath Pauses (యతి/విరామం)', example: 'నమస్కారం, సర్వం AI కి స్వాగతం. (crisp short release)' },
+    { rule: 'Question Lift Release (ప్రశ్నార్థక విన్యాసం)', example: 'బాగున్నారా? తిన్నావా? (natural rising pitch tail)' },
+    { rule: 'Andhra Honorific Flow (గౌరవ వాచకాలు)', example: 'ఏమండీ, రాండి బాబూ, తల్లీ, గారూ (soft warm release)' },
+    { rule: 'Mahaprana & Retroflex Clarity', example: 'ఖ/ఘ/ఛ/ఝ/ఠ/ఢ/థ/ధ/ఫ/భ and ట/డ/ణ/ళ/ష pressed cleanly' }
+  ];
+
+  /**
+   * Applies authentic Andhra Pradesh context-aware Telugu phonetics:
+   * - Lengthens vocative calls (అమ్మ → అమ్మా, బుజ్జి → బుజ్జీ, నాన్న → నాన్నా) ONLY when calling
+   * - Keeps short vowels for possessives/subjects (మా అమ్మ, నా నాన్న)
+   * - Adds natural Sarvam-reference-style breath commas & question lift (?)
+   * - Returns both transformed text AND exact human-readable rule tags applied.
+   */
+  function applyAndhraPhonetics(rawText, options = {}) {
+    let text = String(rawText || '').trim();
+    if (!text) return { text: '', notes: [] };
+    const notes = [];
+    const modulationId = options.modulationId || 'natural';
+    const isCallingMod = modulationId === 'yelling' || modulationId === 'excited' || modulationId === 'weeping';
+
+    // 1. Context-aware vocative vowel lengthening (check word position + previous possessive token)
+    const tokens = text.split(/(\s+)/);
+    for (let i = 0; i < tokens.length; i++) {
+      const tok = tokens[i];
+      if (!tok || /^\s+$/.test(tok)) continue;
+      const m = tok.match(/^([^\u0C00-\u0C7F]*)([\u0C00-\u0C7F]+)([^\u0C00-\u0C7F]*)$/);
+      if (!m) continue;
+      const [, pre, word, post] = m;
+      const lengthened = VOCATIVE_MAP[word];
+      if (!lengthened || lengthened === word) continue;
+
+      // Find previous non-whitespace word
+      let prevWord = '';
+      for (let j = i - 1; j >= 0; j--) {
+        if (!/^\s+$/.test(tokens[j]) && tokens[j]) {
+          prevWord = tokens[j].replace(/[^\u0C00-\u0C7F]/g, '');
+          break;
+        }
+      }
+      // Find next non-whitespace word
+      let nextWord = '';
+      for (let j = i + 1; j < tokens.length; j++) {
+        if (!/^\s+$/.test(tokens[j]) && tokens[j]) {
+          nextWord = tokens[j].replace(/[^\u0C00-\u0C7F]/g, '');
+          break;
+        }
+      }
+
+      const isFirstToken = prevWord === '';
+      const isPossessive = NON_VOCATIVE_PREV.has(prevWord);
+      const hasPunctCall = /[,!…]$/.test(post);
+      const afterExclaim = ['ఓయమ్మా', 'అరేయ్', 'హేయ్', 'హలో', 'రండి', 'రాండి', 'రా', 'ఇటు', 'ఒక'].includes(prevWord);
+      const followedByCallCue = ['ఇటు', 'రా', 'రండి', 'ఇక్కడికి', 'విను', 'వినండి', 'చూడు', 'చూడండి', 'నాకు', 'నువ్వు', 'మీరు', 'ఎక్కడ', 'తొందరగా', 'త్వరగా'].includes(nextWord);
+
+      const shouldLengthen = !isPossessive && (
+        hasPunctCall ||
+        afterExclaim ||
+        (isFirstToken && (followedByCallCue || isCallingMod)) ||
+        (isCallingMod && nextWord !== 'గారు' && nextWord !== 'అంటే')
+      );
+
+      if (shouldLengthen) {
+        const commaTail = (isFirstToken || afterExclaim || isCallingMod) && !post ? ',' : post;
+        tokens[i] = `${pre}${lengthened}${commaTail}`;
+        notes.push(`${word} → ${lengthened}${commaTail ? ' (call+release)' : ' (vocative)'}`);
+      }
+    }
+    text = tokens.join('');
+
+    // 2. Natural breath comma after Andhra greetings / emotional presses (matches Sarvam reference cadence)
+    BREATH_AFTER_OPENERS.forEach((opener) => {
+      const re = new RegExp(`(^|\\s)(${opener})(\\s+)(?![,!?.])`, 'g');
+      const next = text.replace(re, (_, lead, w, sp) => {
+        if (notes.length < 6) notes.push(`${w}, (breath pause)`);
+        return `${lead}${w},${sp}`;
+      });
+      text = next;
+    });
+
+    // 3. Long-distance yelling sustain cue (press + pause release)
+    if (modulationId === 'yelling') {
+      text = text.replace(/([\u0C00-\u0C7F]+),(\s+)/, '$1...$2');
+    }
+
+    // 4. Question-lift release (?) when interrogative phrase lacks punctuation
+    if (!/[?!.]$/.test(text)) {
+      const hitQ = QUESTION_END_PATTERNS.some((p) => p.test(text));
+      if (hitQ) {
+        text = `${text}?`;
+        notes.push('? (question lift)');
+      }
+    }
+
+    // Deduplicate commas/whitespace
+    text = text.replace(/,{2,}/g, ',').replace(/,\s*([.?!])/g, '$1').replace(/[ \t]{2,}/g, ' ').trim();
+    return { text, notes };
+  }
+
   /**
    * Full Telugu text understanding & normalization pipeline for proper pronunciation.
    */
@@ -282,6 +419,11 @@
     SANDHI_FIXES.forEach(([pat, rep]) => {
       text = text.replace(pat, rep);
     });
+
+    // Apply Andhra context-aware phonetics (vocative lengthening, breath commas, question lift)
+    if (options.andhraPhonetics !== false) {
+      text = applyAndhraPhonetics(text, options).text;
+    }
 
     // Clean invisible artifacts while keeping valid ZWNJ between Telugu virama and consonant
     text = text.replace(/\u200B|\uFEFF/g, '');
@@ -364,9 +506,11 @@
   const API = {
     TENGLISH_DICT,
     LITERATURE_LIBRARY,
+    ANDHRA_PHONETIC_RULES,
     numberToTeluguWords,
     convertTenglishToTelugu,
     normalizeNumbersToTelugu,
+    applyAndhraPhonetics,
     prepareTeluguSpeech,
     analyzeTeluguScript,
     chunkTeluguForTts

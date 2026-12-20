@@ -1,6 +1,6 @@
 {
   "app": "MIK voice studio",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "language": "te-IN",
   "style": "Andhra Telugu Village Studio",
   "counts": {
@@ -675,6 +675,15 @@
       "dialect": "coastal_andhra",
       "persona": "Main signature playful 8–10 yr village girl",
       "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
+      "ageSculpt": {
+        "pitchRatio": 1.32,
+        "formant": "shifted",
+        "tempo": 1.04,
+        "lowDb": -4,
+        "midDb": 1.4,
+        "highDb": 2.5,
+        "targetF0": "295–350 Hz (child girl)"
+      },
       "acoustic": {
         "pitch": 6.1,
         "rate": 1.09,
@@ -713,6 +722,15 @@
       "dialect": "godavari",
       "persona": "Soft innocent affectionate Bujji tone",
       "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
+      "ageSculpt": {
+        "pitchRatio": 1.36,
+        "formant": "shifted",
+        "tempo": 1.04,
+        "lowDb": -4,
+        "midDb": 1.4,
+        "highDb": 2.5,
+        "targetF0": "295–350 Hz (child girl)"
+      },
       "acoustic": {
         "pitch": 6.6,
         "rate": 1.03,
@@ -751,6 +769,15 @@
       "dialect": "guntur_crisp",
       "persona": "Cheeky giggling mischievous Bujji",
       "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
+      "ageSculpt": {
+        "pitchRatio": 1.28,
+        "formant": "shifted",
+        "tempo": 1.04,
+        "lowDb": -4,
+        "midDb": 1.4,
+        "highDb": 2.5,
+        "targetF0": "295–350 Hz (child girl)"
+      },
       "acoustic": {
         "pitch": 5.5,
         "rate": 1.16,
@@ -789,6 +816,15 @@
       "dialect": "krishna_neutral",
       "persona": "Question-asking bright schoolgirl tone",
       "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
+      "ageSculpt": {
+        "pitchRatio": 1.34,
+        "formant": "shifted",
+        "tempo": 1.04,
+        "lowDb": -4,
+        "midDb": 1.4,
+        "highDb": 2.5,
+        "targetF0": "295–350 Hz (child girl)"
+      },
       "acoustic": {
         "pitch": 5.1,
         "rate": 1.05,
@@ -827,6 +863,15 @@
       "dialect": "godavari",
       "persona": "High-energy storytelling 10 yr girl",
       "sampleDialogue": "అమ్మా నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు నాన్నమ్మకు కూడా చూపించాలి!",
+      "ageSculpt": {
+        "pitchRatio": 1.294,
+        "formant": "shifted",
+        "tempo": 1.04,
+        "lowDb": -4,
+        "midDb": 1.4,
+        "highDb": 2.5,
+        "targetF0": "295–350 Hz (child girl)"
+      },
       "acoustic": {
         "pitch": 4.7,
         "rate": 1.14,
@@ -865,6 +910,15 @@
       "dialect": "coastal_andhra",
       "persona": "Main warm respectful 25 yr daughter-in-law",
       "sampleDialogue": "అత్తయ్యా వేడివేడిగా కాఫీ పెట్టాను మీరు కూడా మామయ్యతో కలిసి తాగండి నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 1,
+        "formant": "preserved",
+        "tempo": 1,
+        "lowDb": 0,
+        "midDb": 0.5,
+        "highDb": 0.5,
+        "targetF0": "205–240 Hz (25 yr woman)"
+      },
       "acoustic": {
         "pitch": 0.6,
         "rate": 1.01,
@@ -903,6 +957,15 @@
       "dialect": "godavari",
       "persona": "Shy affectionate newly-married tone",
       "sampleDialogue": "అత్తయ్యా వేడివేడిగా కాఫీ పెట్టాను మీరు కూడా మామయ్యతో కలిసి తాగండి నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 1.03,
+        "formant": "preserved",
+        "tempo": 1,
+        "lowDb": 0,
+        "midDb": 0.5,
+        "highDb": 0.5,
+        "targetF0": "205–240 Hz (25 yr woman)"
+      },
       "acoustic": {
         "pitch": 1,
         "rate": 0.96,
@@ -941,6 +1004,15 @@
       "dialect": "krishna_neutral",
       "persona": "Clear confident modern village kodalu",
       "sampleDialogue": "అత్తయ్యా వేడివేడిగా కాఫీ పెట్టాను మీరు కూడా మామయ్యతో కలిసి తాగండి నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 0.97,
+        "formant": "preserved",
+        "tempo": 1,
+        "lowDb": 0,
+        "midDb": 0.5,
+        "highDb": 0.5,
+        "targetF0": "205–240 Hz (25 yr woman)"
+      },
       "acoustic": {
         "pitch": 0.2,
         "rate": 1.05,
@@ -979,6 +1051,15 @@
       "dialect": "guntur_crisp",
       "persona": "Expressive spirited young wife",
       "sampleDialogue": "అత్తయ్యా వేడివేడిగా కాఫీ పెట్టాను మీరు కూడా మామయ్యతో కలిసి తాగండి నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 1.015,
+        "formant": "preserved",
+        "tempo": 1,
+        "lowDb": 0,
+        "midDb": 0.5,
+        "highDb": 0.5,
+        "targetF0": "205–240 Hz (25 yr woman)"
+      },
       "acoustic": {
         "pitch": 0.8,
         "rate": 1.08,
@@ -1017,6 +1098,15 @@
       "dialect": "coastal_andhra",
       "persona": "Calm empathetic family pillar tone",
       "sampleDialogue": "అత్తయ్యా వేడివేడిగా కాఫీ పెట్టాను మీరు కూడా మామయ్యతో కలిసి తాగండి నేను టిఫిన్ సిద్ధం చేస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 0.98,
+        "formant": "preserved",
+        "tempo": 1,
+        "lowDb": 0,
+        "midDb": 0.5,
+        "highDb": 0.5,
+        "targetF0": "205–240 Hz (25 yr woman)"
+      },
       "acoustic": {
         "pitch": -0.2,
         "rate": 0.98,
@@ -1055,6 +1145,15 @@
       "dialect": "coastal_andhra",
       "persona": "Main grounded caring 30 yr son",
       "sampleDialogue": "అమ్మా నాన్నా మీరు ఏం కంగారు పడకండి నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి సర్పంచ్ గారిని కలిసి ఇప్పుడే వస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 1,
+        "formant": "preserved",
+        "tempo": 1,
+        "lowDb": 0.6,
+        "midDb": 0.5,
+        "highDb": 0.2,
+        "targetF0": "115–145 Hz (30 yr man)"
+      },
       "acoustic": {
         "pitch": -0.3,
         "rate": 1.02,
@@ -1093,6 +1192,15 @@
       "dialect": "godavari",
       "persona": "Affectionate respectful family son",
       "sampleDialogue": "అమ్మా నాన్నా మీరు ఏం కంగారు పడకండి నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి సర్పంచ్ గారిని కలిసి ఇప్పుడే వస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 1.03,
+        "formant": "preserved",
+        "tempo": 1,
+        "lowDb": 0.6,
+        "midDb": 0.5,
+        "highDb": 0.2,
+        "targetF0": "115–145 Hz (30 yr man)"
+      },
       "acoustic": {
         "pitch": 0.1,
         "rate": 0.97,
@@ -1131,6 +1239,15 @@
       "dialect": "guntur_crisp",
       "persona": "Confident responsible young man",
       "sampleDialogue": "అమ్మా నాన్నా మీరు ఏం కంగారు పడకండి నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి సర్పంచ్ గారిని కలిసి ఇప్పుడే వస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 0.97,
+        "formant": "preserved",
+        "tempo": 1,
+        "lowDb": 0.6,
+        "midDb": 0.5,
+        "highDb": 0.2,
+        "targetF0": "115–145 Hz (30 yr man)"
+      },
       "acoustic": {
         "pitch": -1,
         "rate": 1.06,
@@ -1169,6 +1286,15 @@
       "dialect": "krishna_neutral",
       "persona": "Smooth working-professional son",
       "sampleDialogue": "అమ్మా నాన్నా మీరు ఏం కంగారు పడకండి నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి సర్పంచ్ గారిని కలిసి ఇప్పుడే వస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 1.015,
+        "formant": "preserved",
+        "tempo": 1,
+        "lowDb": 0.6,
+        "midDb": 0.5,
+        "highDb": 0.2,
+        "targetF0": "115–145 Hz (30 yr man)"
+      },
       "acoustic": {
         "pitch": -0.7,
         "rate": 1.04,
@@ -1207,6 +1333,15 @@
       "dialect": "coastal_andhra",
       "persona": "Patient reassuring brother/son",
       "sampleDialogue": "అమ్మా నాన్నా మీరు ఏం కంగారు పడకండి నేను టీ స్టాల్ బాబాయ్ దగ్గరికి వెళ్లి సర్పంచ్ గారిని కలిసి ఇప్పుడే వస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 0.98,
+        "formant": "preserved",
+        "tempo": 1,
+        "lowDb": 0.6,
+        "midDb": 0.5,
+        "highDb": 0.2,
+        "targetF0": "115–145 Hz (30 yr man)"
+      },
       "acoustic": {
         "pitch": -1.2,
         "rate": 0.95,
@@ -1245,6 +1380,15 @@
       "dialect": "godavari",
       "persona": "Main loving protective 50 yr village mother",
       "sampleDialogue": "అరేయ్ కొడుకా పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా కోడలు వేడిగా ఇడ్లీ చేసింది తిని వెళ్లు.",
+      "ageSculpt": {
+        "pitchRatio": 0.91,
+        "formant": "preserved",
+        "tempo": 0.94,
+        "lowDb": 2,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "175–205 Hz (50 yr mother)"
+      },
       "acoustic": {
         "pitch": -1.3,
         "rate": 0.93,
@@ -1283,6 +1427,15 @@
       "dialect": "coastal_andhra",
       "persona": "Comforting gentle nurturing mom",
       "sampleDialogue": "అరేయ్ కొడుకా పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా కోడలు వేడిగా ఇడ్లీ చేసింది తిని వెళ్లు.",
+      "ageSculpt": {
+        "pitchRatio": 0.937,
+        "formant": "preserved",
+        "tempo": 0.94,
+        "lowDb": 2,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "175–205 Hz (50 yr mother)"
+      },
       "acoustic": {
         "pitch": -1,
         "rate": 0.91,
@@ -1321,6 +1474,15 @@
       "dialect": "guntur_crisp",
       "persona": "Firm household discipline Amma",
       "sampleDialogue": "అరేయ్ కొడుకా పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా కోడలు వేడిగా ఇడ్లీ చేసింది తిని వెళ్లు.",
+      "ageSculpt": {
+        "pitchRatio": 0.883,
+        "formant": "preserved",
+        "tempo": 0.94,
+        "lowDb": 2,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "175–205 Hz (50 yr mother)"
+      },
       "acoustic": {
         "pitch": -1.7,
         "rate": 0.99,
@@ -1359,6 +1521,15 @@
       "dialect": "godavari",
       "persona": "Emotional caring motherly concern",
       "sampleDialogue": "అరేయ్ కొడుకా పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా కోడలు వేడిగా ఇడ్లీ చేసింది తిని వెళ్లు.",
+      "ageSculpt": {
+        "pitchRatio": 0.924,
+        "formant": "preserved",
+        "tempo": 0.94,
+        "lowDb": 2,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "175–205 Hz (50 yr mother)"
+      },
       "acoustic": {
         "pitch": -0.8,
         "rate": 0.96,
@@ -1397,6 +1568,15 @@
       "dialect": "krishna_neutral",
       "persona": "Composed mature 50 yr matriarch",
       "sampleDialogue": "అరేయ్ కొడుకా పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా కోడలు వేడిగా ఇడ్లీ చేసింది తిని వెళ్లు.",
+      "ageSculpt": {
+        "pitchRatio": 0.892,
+        "formant": "preserved",
+        "tempo": 0.94,
+        "lowDb": 2,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "175–205 Hz (50 yr mother)"
+      },
       "acoustic": {
         "pitch": -1.9,
         "rate": 0.9,
@@ -1435,6 +1615,15 @@
       "dialect": "coastal_andhra",
       "persona": "Main steady dignified 55 yr village father",
       "sampleDialogue": "చూడు నాన్నా ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది జాగ్రత్తగా మాట్లాడు.",
+      "ageSculpt": {
+        "pitchRatio": 0.91,
+        "formant": "preserved",
+        "tempo": 0.94,
+        "lowDb": 2.4,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "96–125 Hz (55 yr father)"
+      },
       "acoustic": {
         "pitch": -2.2,
         "rate": 0.91,
@@ -1473,6 +1662,15 @@
       "dialect": "godavari",
       "persona": "Soft-spoken mentoring father",
       "sampleDialogue": "చూడు నాన్నా ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది జాగ్రత్తగా మాట్లాడు.",
+      "ageSculpt": {
+        "pitchRatio": 0.937,
+        "formant": "preserved",
+        "tempo": 0.94,
+        "lowDb": 2.4,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "96–125 Hz (55 yr father)"
+      },
       "acoustic": {
         "pitch": -1.7,
         "rate": 0.89,
@@ -1511,6 +1709,15 @@
       "dialect": "guntur_crisp",
       "persona": "Strict principled head of family",
       "sampleDialogue": "చూడు నాన్నా ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది జాగ్రత్తగా మాట్లాడు.",
+      "ageSculpt": {
+        "pitchRatio": 0.883,
+        "formant": "preserved",
+        "tempo": 0.94,
+        "lowDb": 2.4,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "96–125 Hz (55 yr father)"
+      },
       "acoustic": {
         "pitch": -2.8,
         "rate": 0.95,
@@ -1549,6 +1756,15 @@
       "dialect": "godavari",
       "persona": "Earthy hardworking village father",
       "sampleDialogue": "చూడు నాన్నా ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది జాగ్రత్తగా మాట్లాడు.",
+      "ageSculpt": {
+        "pitchRatio": 0.924,
+        "formant": "preserved",
+        "tempo": 0.94,
+        "lowDb": 2.4,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "96–125 Hz (55 yr father)"
+      },
       "acoustic": {
         "pitch": -2,
         "rate": 0.92,
@@ -1587,6 +1803,15 @@
       "dialect": "krishna_neutral",
       "persona": "Measured philosophical 55 yr dad",
       "sampleDialogue": "చూడు నాన్నా ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది జాగ్రత్తగా మాట్లాడు.",
+      "ageSculpt": {
+        "pitchRatio": 0.892,
+        "formant": "preserved",
+        "tempo": 0.94,
+        "lowDb": 2.4,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "96–125 Hz (55 yr father)"
+      },
       "acoustic": {
         "pitch": -2.5,
         "rate": 0.88,
@@ -1625,6 +1850,15 @@
       "dialect": "godavari",
       "persona": "Main cheerful chatty 60 yr tea master",
       "sampleDialogue": "రాండి బాబూ వేడివేడి అల్లం టీ పోస్తాను ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి చెప్పండి ఏంటి సంగతి!",
+      "ageSculpt": {
+        "pitchRatio": 0.87,
+        "formant": "preserved",
+        "tempo": 0.92,
+        "lowDb": 2.8,
+        "midDb": 1.6,
+        "highDb": -1.2,
+        "targetF0": "88–116 Hz (60 yr uncle)"
+      },
       "acoustic": {
         "pitch": -2.6,
         "rate": 0.94,
@@ -1663,6 +1897,15 @@
       "dialect": "guntur_crisp",
       "persona": "Witty teasing village commentator",
       "sampleDialogue": "రాండి బాబూ వేడివేడి అల్లం టీ పోస్తాను ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి చెప్పండి ఏంటి సంగతి!",
+      "ageSculpt": {
+        "pitchRatio": 0.896,
+        "formant": "preserved",
+        "tempo": 0.92,
+        "lowDb": 2.8,
+        "midDb": 1.6,
+        "highDb": -1.2,
+        "targetF0": "88–116 Hz (60 yr uncle)"
+      },
       "acoustic": {
         "pitch": -2.1,
         "rate": 1,
@@ -1701,6 +1944,15 @@
       "dialect": "coastal_andhra",
       "persona": "Deep gravelly 60 yr old-timer",
       "sampleDialogue": "రాండి బాబూ వేడివేడి అల్లం టీ పోస్తాను ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి చెప్పండి ఏంటి సంగతి!",
+      "ageSculpt": {
+        "pitchRatio": 0.844,
+        "formant": "preserved",
+        "tempo": 0.92,
+        "lowDb": 2.8,
+        "midDb": 1.6,
+        "highDb": -1.2,
+        "targetF0": "88–116 Hz (60 yr uncle)"
+      },
       "acoustic": {
         "pitch": -3.3,
         "rate": 0.88,
@@ -1739,6 +1991,15 @@
       "dialect": "godavari",
       "persona": "Friendly neighborhood gossip hub",
       "sampleDialogue": "రాండి బాబూ వేడివేడి అల్లం టీ పోస్తాను ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి చెప్పండి ఏంటి సంగతి!",
+      "ageSculpt": {
+        "pitchRatio": 0.883,
+        "formant": "preserved",
+        "tempo": 0.92,
+        "lowDb": 2.8,
+        "midDb": 1.6,
+        "highDb": -1.2,
+        "targetF0": "88–116 Hz (60 yr uncle)"
+      },
       "acoustic": {
         "pitch": -2.4,
         "rate": 0.91,
@@ -1777,6 +2038,15 @@
       "dialect": "guntur_crisp",
       "persona": "Quick outspoken stall owner",
       "sampleDialogue": "రాండి బాబూ వేడివేడి అల్లం టీ పోస్తాను ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి చెప్పండి ఏంటి సంగతి!",
+      "ageSculpt": {
+        "pitchRatio": 0.853,
+        "formant": "preserved",
+        "tempo": 0.92,
+        "lowDb": 2.8,
+        "midDb": 1.6,
+        "highDb": -1.2,
+        "targetF0": "88–116 Hz (60 yr uncle)"
+      },
       "acoustic": {
         "pitch": -1.9,
         "rate": 1.02,
@@ -1815,6 +2085,15 @@
       "dialect": "guntur_crisp",
       "persona": "Main commanding 45 yr village leader",
       "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి ఈరోజు సాయంత్రం పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి.",
+      "ageSculpt": {
+        "pitchRatio": 0.94,
+        "formant": "preserved",
+        "tempo": 0.95,
+        "lowDb": 2,
+        "midDb": 1.4,
+        "highDb": 0.2,
+        "targetF0": "100–130 Hz (45 yr leader)"
+      },
       "acoustic": {
         "pitch": -2.7,
         "rate": 0.95,
@@ -1853,6 +2132,15 @@
       "dialect": "coastal_andhra",
       "persona": "Polite persuasive panchayat head",
       "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి ఈరోజు సాయంత్రం పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి.",
+      "ageSculpt": {
+        "pitchRatio": 0.968,
+        "formant": "preserved",
+        "tempo": 0.95,
+        "lowDb": 2,
+        "midDb": 1.4,
+        "highDb": 0.2,
+        "targetF0": "100–130 Hz (45 yr leader)"
+      },
       "acoustic": {
         "pitch": -2.1,
         "rate": 0.93,
@@ -1891,6 +2179,15 @@
       "dialect": "guntur_crisp",
       "persona": "Oratorical rally/meeting leader voice",
       "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి ఈరోజు సాయంత్రం పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి.",
+      "ageSculpt": {
+        "pitchRatio": 0.912,
+        "formant": "preserved",
+        "tempo": 0.95,
+        "lowDb": 2,
+        "midDb": 1.4,
+        "highDb": 0.2,
+        "targetF0": "100–130 Hz (45 yr leader)"
+      },
       "acoustic": {
         "pitch": -2.4,
         "rate": 1.02,
@@ -1929,6 +2226,15 @@
       "dialect": "krishna_neutral",
       "persona": "No-nonsense authoritative decision maker",
       "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి ఈరోజు సాయంత్రం పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి.",
+      "ageSculpt": {
+        "pitchRatio": 0.954,
+        "formant": "preserved",
+        "tempo": 0.95,
+        "lowDb": 2,
+        "midDb": 1.4,
+        "highDb": 0.2,
+        "targetF0": "100–130 Hz (45 yr leader)"
+      },
       "acoustic": {
         "pitch": -3.2,
         "rate": 0.9,
@@ -1967,6 +2273,15 @@
       "dialect": "godavari",
       "persona": "Respected conciliator Sarpanch",
       "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి ఈరోజు సాయంత్రం పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి.",
+      "ageSculpt": {
+        "pitchRatio": 0.921,
+        "formant": "preserved",
+        "tempo": 0.95,
+        "lowDb": 2,
+        "midDb": 1.4,
+        "highDb": 0.2,
+        "targetF0": "100–130 Hz (45 yr leader)"
+      },
       "acoustic": {
         "pitch": -2.5,
         "rate": 0.89,
@@ -2005,6 +2320,15 @@
       "dialect": "krishna_neutral",
       "persona": "Main crisp warm 22–25 yr school teacher",
       "sampleDialogue": "పిల్లలూ అందరూ శ్రద్ధగా వినండి ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది బుజ్జీ నువ్వు ముందు వరుసలో కూర్చో.",
+      "ageSculpt": {
+        "pitchRatio": 1.02,
+        "formant": "preserved",
+        "tempo": 0.99,
+        "lowDb": 0,
+        "midDb": 0.8,
+        "highDb": 0.8,
+        "targetF0": "210–245 Hz (22–25 yr teacher)"
+      },
       "acoustic": {
         "pitch": 0.8,
         "rate": 1,
@@ -2043,6 +2367,15 @@
       "dialect": "coastal_andhra",
       "persona": "Patient affectionate primary teacher",
       "sampleDialogue": "పిల్లలూ అందరూ శ్రద్ధగా వినండి ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది బుజ్జీ నువ్వు ముందు వరుసలో కూర్చో.",
+      "ageSculpt": {
+        "pitchRatio": 1.051,
+        "formant": "preserved",
+        "tempo": 0.99,
+        "lowDb": 0,
+        "midDb": 0.8,
+        "highDb": 0.8,
+        "targetF0": "210–245 Hz (22–25 yr teacher)"
+      },
       "acoustic": {
         "pitch": 1.1,
         "rate": 0.95,
@@ -2081,6 +2414,15 @@
       "dialect": "guntur_crisp",
       "persona": "Clear projecting classroom voice",
       "sampleDialogue": "పిల్లలూ అందరూ శ్రద్ధగా వినండి ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది బుజ్జీ నువ్వు ముందు వరుసలో కూర్చో.",
+      "ageSculpt": {
+        "pitchRatio": 0.989,
+        "formant": "preserved",
+        "tempo": 0.99,
+        "lowDb": 0,
+        "midDb": 0.8,
+        "highDb": 0.8,
+        "targetF0": "210–245 Hz (22–25 yr teacher)"
+      },
       "acoustic": {
         "pitch": 0.3,
         "rate": 1.04,
@@ -2119,6 +2461,15 @@
       "dialect": "godavari",
       "persona": "Encouraging playful mentor tone",
       "sampleDialogue": "పిల్లలూ అందరూ శ్రద్ధగా వినండి ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది బుజ్జీ నువ్వు ముందు వరుసలో కూర్చో.",
+      "ageSculpt": {
+        "pitchRatio": 1.035,
+        "formant": "preserved",
+        "tempo": 0.99,
+        "lowDb": 0,
+        "midDb": 0.8,
+        "highDb": 0.8,
+        "targetF0": "210–245 Hz (22–25 yr teacher)"
+      },
       "acoustic": {
         "pitch": 1.4,
         "rate": 1.03,
@@ -2157,6 +2508,15 @@
       "dialect": "krishna_neutral",
       "persona": "Articulate narration & lesson reader",
       "sampleDialogue": "పిల్లలూ అందరూ శ్రద్ధగా వినండి ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది బుజ్జీ నువ్వు ముందు వరుసలో కూర్చో.",
+      "ageSculpt": {
+        "pitchRatio": 1,
+        "formant": "preserved",
+        "tempo": 0.99,
+        "lowDb": 0,
+        "midDb": 0.8,
+        "highDb": 0.8,
+        "targetF0": "210–245 Hz (22–25 yr teacher)"
+      },
       "acoustic": {
         "pitch": 0.5,
         "rate": 0.94,
@@ -2195,6 +2555,15 @@
       "dialect": "guntur_crisp",
       "persona": "Main energetic influencer & entrepreneur",
       "sampleDialogue": "హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది ఫాలో కొట్టండి!",
+      "ageSculpt": {
+        "pitchRatio": 1.04,
+        "formant": "preserved",
+        "tempo": 1.06,
+        "lowDb": -0.4,
+        "midDb": 1.2,
+        "highDb": 1,
+        "targetF0": "125–160 Hz (young creator)"
+      },
       "acoustic": {
         "pitch": 1.4,
         "rate": 1.15,
@@ -2233,6 +2602,15 @@
       "dialect": "coastal_andhra",
       "persona": "Fast upbeat social media host",
       "sampleDialogue": "హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది ఫాలో కొట్టండి!",
+      "ageSculpt": {
+        "pitchRatio": 1.071,
+        "formant": "preserved",
+        "tempo": 1.06,
+        "lowDb": -0.4,
+        "midDb": 1.2,
+        "highDb": 1,
+        "targetF0": "125–160 Hz (young creator)"
+      },
       "acoustic": {
         "pitch": 1.9,
         "rate": 1.2,
@@ -2271,6 +2649,15 @@
       "dialect": "krishna_neutral",
       "persona": "Confident startup founder pitch voice",
       "sampleDialogue": "హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది ఫాలో కొట్టండి!",
+      "ageSculpt": {
+        "pitchRatio": 1.009,
+        "formant": "preserved",
+        "tempo": 1.06,
+        "lowDb": -0.4,
+        "midDb": 1.2,
+        "highDb": 1,
+        "targetF0": "125–160 Hz (young creator)"
+      },
       "acoustic": {
         "pitch": 0.6,
         "rate": 1.08,
@@ -2309,6 +2696,15 @@
       "dialect": "godavari",
       "persona": "Playful witty creator tone",
       "sampleDialogue": "హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది ఫాలో కొట్టండి!",
+      "ageSculpt": {
+        "pitchRatio": 1.056,
+        "formant": "preserved",
+        "tempo": 1.06,
+        "lowDb": -0.4,
+        "midDb": 1.2,
+        "highDb": 1,
+        "targetF0": "125–160 Hz (young creator)"
+      },
       "acoustic": {
         "pitch": 1.6,
         "rate": 1.12,
@@ -2347,6 +2743,15 @@
       "dialect": "coastal_andhra",
       "persona": "Relaxed friendly vlog talkback",
       "sampleDialogue": "హాయ్ ఫ్రెండ్స్ నేను మీ చంటిని మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది ఫాలో కొట్టండి!",
+      "ageSculpt": {
+        "pitchRatio": 1.019,
+        "formant": "preserved",
+        "tempo": 1.06,
+        "lowDb": -0.4,
+        "midDb": 1.2,
+        "highDb": 1,
+        "targetF0": "125–160 Hz (young creator)"
+      },
       "acoustic": {
         "pitch": 0.9,
         "rate": 1.05,
@@ -2385,6 +2790,15 @@
       "dialect": "godavari",
       "persona": "Main juicy gossiping 45 yr neighbor",
       "sampleDialogue": "ఓయమ్మా నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా చెవిలో చెప్తాను ఎవరికీ చెప్పకండి అసలు ఆ విషయం విని షాకైపోయా!",
+      "ageSculpt": {
+        "pitchRatio": 0.96,
+        "formant": "preserved",
+        "tempo": 1.03,
+        "lowDb": 0.8,
+        "midDb": 1.6,
+        "highDb": 0.6,
+        "targetF0": "190–225 Hz (45 yr woman)"
+      },
       "acoustic": {
         "pitch": -0.3,
         "rate": 1.11,
@@ -2423,6 +2837,15 @@
       "dialect": "guntur_crisp",
       "persona": "Expressive eyebrow-raising gasps & punch",
       "sampleDialogue": "ఓయమ్మా నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా చెవిలో చెప్తాను ఎవరికీ చెప్పకండి అసలు ఆ విషయం విని షాకైపోయా!",
+      "ageSculpt": {
+        "pitchRatio": 0.989,
+        "formant": "preserved",
+        "tempo": 1.03,
+        "lowDb": 0.8,
+        "midDb": 1.6,
+        "highDb": 0.6,
+        "targetF0": "190–225 Hz (45 yr woman)"
+      },
       "acoustic": {
         "pitch": 0.2,
         "rate": 1.14,
@@ -2461,6 +2884,15 @@
       "dialect": "godavari",
       "persona": "Hushed conspiratorial compound-wall chat",
       "sampleDialogue": "ఓయమ్మా నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా చెవిలో చెప్తాను ఎవరికీ చెప్పకండి అసలు ఆ విషయం విని షాకైపోయా!",
+      "ageSculpt": {
+        "pitchRatio": 0.931,
+        "formant": "preserved",
+        "tempo": 1.03,
+        "lowDb": 0.8,
+        "midDb": 1.6,
+        "highDb": 0.6,
+        "targetF0": "190–225 Hz (45 yr woman)"
+      },
       "acoustic": {
         "pitch": -0.8,
         "rate": 1.04,
@@ -2499,6 +2931,15 @@
       "dialect": "guntur_crisp",
       "persona": "Quick-tongued candid commentator",
       "sampleDialogue": "ఓయమ్మా నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా చెవిలో చెప్తాను ఎవరికీ చెప్పకండి అసలు ఆ విషయం విని షాకైపోయా!",
+      "ageSculpt": {
+        "pitchRatio": 0.974,
+        "formant": "preserved",
+        "tempo": 1.03,
+        "lowDb": 0.8,
+        "midDb": 1.6,
+        "highDb": 0.6,
+        "targetF0": "190–225 Hz (45 yr woman)"
+      },
       "acoustic": {
         "pitch": -0.9,
         "rate": 1.09,
@@ -2537,6 +2978,15 @@
       "dialect": "coastal_andhra",
       "persona": "Polite curious visitor asking questions",
       "sampleDialogue": "ఓయమ్మా నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా చెవిలో చెప్తాను ఎవరికీ చెప్పకండి అసలు ఆ విషయం విని షాకైపోయా!",
+      "ageSculpt": {
+        "pitchRatio": 0.941,
+        "formant": "preserved",
+        "tempo": 1.03,
+        "lowDb": 0.8,
+        "midDb": 1.6,
+        "highDb": 0.6,
+        "targetF0": "190–225 Hz (45 yr woman)"
+      },
       "acoustic": {
         "pitch": 0,
         "rate": 1.05,
@@ -2575,6 +3025,15 @@
       "dialect": "coastal_andhra",
       "persona": "Main bright 16 yr schoolgirl student",
       "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
+      "ageSculpt": {
+        "pitchRatio": 1.12,
+        "formant": "preserved",
+        "tempo": 1.02,
+        "lowDb": -1.5,
+        "midDb": 0.8,
+        "highDb": 1.5,
+        "targetF0": "235–270 Hz (teen girl)"
+      },
       "acoustic": {
         "pitch": 2.4,
         "rate": 1.07,
@@ -2613,6 +3072,15 @@
       "dialect": "godavari",
       "persona": "Soft thoughtful 16 yr student",
       "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
+      "ageSculpt": {
+        "pitchRatio": 1.154,
+        "formant": "preserved",
+        "tempo": 1.02,
+        "lowDb": -1.5,
+        "midDb": 0.8,
+        "highDb": 1.5,
+        "targetF0": "235–270 Hz (teen girl)"
+      },
       "acoustic": {
         "pitch": 2.8,
         "rate": 1,
@@ -2651,6 +3119,15 @@
       "dialect": "guntur_crisp",
       "persona": "Confident class topper teen girl",
       "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
+      "ageSculpt": {
+        "pitchRatio": 1.086,
+        "formant": "preserved",
+        "tempo": 1.02,
+        "lowDb": -1.5,
+        "midDb": 0.8,
+        "highDb": 1.5,
+        "targetF0": "235–270 Hz (teen girl)"
+      },
       "acoustic": {
         "pitch": 1.8,
         "rate": 1.13,
@@ -2689,6 +3166,15 @@
       "dialect": "krishna_neutral",
       "persona": "Lively friendly classmate voice",
       "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
+      "ageSculpt": {
+        "pitchRatio": 1.137,
+        "formant": "preserved",
+        "tempo": 1.02,
+        "lowDb": -1.5,
+        "midDb": 0.8,
+        "highDb": 1.5,
+        "targetF0": "235–270 Hz (teen girl)"
+      },
       "acoustic": {
         "pitch": 2.1,
         "rate": 1.1,
@@ -2727,6 +3213,15 @@
       "dialect": "coastal_andhra",
       "persona": "Caring older-sister teen voice",
       "sampleDialogue": "అక్కా రేపు టెన్త్ క్లాస్ మాక్స్ టెస్ట్ ఉందంట నాకు చాలా భయంగా ఉంది కొంచెం సహాయం చేస్తావా?",
+      "ageSculpt": {
+        "pitchRatio": 1.098,
+        "formant": "preserved",
+        "tempo": 1.02,
+        "lowDb": -1.5,
+        "midDb": 0.8,
+        "highDb": 1.5,
+        "targetF0": "235–270 Hz (teen girl)"
+      },
       "acoustic": {
         "pitch": 1.5,
         "rate": 1.01,
@@ -2765,6 +3260,15 @@
       "dialect": "guntur_crisp",
       "persona": "Main gruff alert 50 yr school watchman",
       "sampleDialogue": "ఏయ్ పిల్లలూ గేటు దగ్గర ఆగండి గంట కొట్టాకే లోపలికి వెళ్లాలి దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 0.9,
+        "formant": "preserved",
+        "tempo": 0.93,
+        "lowDb": 2.6,
+        "midDb": 1.6,
+        "highDb": -0.8,
+        "targetF0": "92–120 Hz (50 yr guard)"
+      },
       "acoustic": {
         "pitch": -2.9,
         "rate": 0.92,
@@ -2803,6 +3307,15 @@
       "dialect": "godavari",
       "persona": "Friendly caring uncle at school gate",
       "sampleDialogue": "ఏయ్ పిల్లలూ గేటు దగ్గర ఆగండి గంట కొట్టాకే లోపలికి వెళ్లాలి దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 0.927,
+        "formant": "preserved",
+        "tempo": 0.93,
+        "lowDb": 2.6,
+        "midDb": 1.6,
+        "highDb": -0.8,
+        "targetF0": "92–120 Hz (50 yr guard)"
+      },
       "acoustic": {
         "pitch": -2.2,
         "rate": 0.9,
@@ -2841,6 +3354,15 @@
       "dialect": "guntur_crisp",
       "persona": "No-entry booming gatekeeper voice",
       "sampleDialogue": "ఏయ్ పిల్లలూ గేటు దగ్గర ఆగండి గంట కొట్టాకే లోపలికి వెళ్లాలి దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 0.873,
+        "formant": "preserved",
+        "tempo": 0.93,
+        "lowDb": 2.6,
+        "midDb": 1.6,
+        "highDb": -0.8,
+        "targetF0": "92–120 Hz (50 yr guard)"
+      },
       "acoustic": {
         "pitch": -3.4,
         "rate": 0.95,
@@ -2879,6 +3401,15 @@
       "dialect": "coastal_andhra",
       "persona": "Low slow late-shift watchman tone",
       "sampleDialogue": "ఏయ్ పిల్లలూ గేటు దగ్గర ఆగండి గంట కొట్టాకే లోపలికి వెళ్లాలి దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 0.913,
+        "formant": "preserved",
+        "tempo": 0.93,
+        "lowDb": 2.6,
+        "midDb": 1.6,
+        "highDb": -0.8,
+        "targetF0": "92–120 Hz (50 yr guard)"
+      },
       "acoustic": {
         "pitch": -3.1,
         "rate": 0.84,
@@ -2917,6 +3448,15 @@
       "dialect": "coastal_andhra",
       "persona": "Bold weathered local guard",
       "sampleDialogue": "ఏయ్ పిల్లలూ గేటు దగ్గర ఆగండి గంట కొట్టాకే లోపలికి వెళ్లాలి దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
+      "ageSculpt": {
+        "pitchRatio": 0.882,
+        "formant": "preserved",
+        "tempo": 0.93,
+        "lowDb": 2.6,
+        "midDb": 1.6,
+        "highDb": -0.8,
+        "targetF0": "92–120 Hz (50 yr guard)"
+      },
       "acoustic": {
         "pitch": -2.6,
         "rate": 0.93,
@@ -2955,6 +3495,15 @@
       "dialect": "godavari",
       "persona": "Main warm hardworking 40 yr school aaya",
       "sampleDialogue": "రా నాన్నా బుజ్జీ నీళ్ల సీసా మర్చిపోయావా ఇదిగో తీసుకో గది అంతా ఇప్పుడే తుడిచాను జాగ్రత్తగా నడవమ్మా.",
+      "ageSculpt": {
+        "pitchRatio": 0.96,
+        "formant": "preserved",
+        "tempo": 0.97,
+        "lowDb": 1,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "190–220 Hz (40 yr woman)"
+      },
       "acoustic": {
         "pitch": -0.7,
         "rate": 0.98,
@@ -2993,6 +3542,15 @@
       "dialect": "coastal_andhra",
       "persona": "Gentle comforting helper to kids",
       "sampleDialogue": "రా నాన్నా బుజ్జీ నీళ్ల సీసా మర్చిపోయావా ఇదిగో తీసుకో గది అంతా ఇప్పుడే తుడిచాను జాగ్రత్తగా నడవమ్మా.",
+      "ageSculpt": {
+        "pitchRatio": 0.989,
+        "formant": "preserved",
+        "tempo": 0.97,
+        "lowDb": 1,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "190–220 Hz (40 yr woman)"
+      },
       "acoustic": {
         "pitch": -0.4,
         "rate": 0.94,
@@ -3031,6 +3589,15 @@
       "dialect": "guntur_crisp",
       "persona": "Energetic multitasking caretaker",
       "sampleDialogue": "రా నాన్నా బుజ్జీ నీళ్ల సీసా మర్చిపోయావా ఇదిగో తీసుకో గది అంతా ఇప్పుడే తుడిచాను జాగ్రత్తగా నడవమ్మా.",
+      "ageSculpt": {
+        "pitchRatio": 0.931,
+        "formant": "preserved",
+        "tempo": 0.97,
+        "lowDb": 1,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "190–220 Hz (40 yr woman)"
+      },
       "acoustic": {
         "pitch": -0.5,
         "rate": 1.06,
@@ -3069,6 +3636,15 @@
       "dialect": "godavari",
       "persona": "Warm gossipy corridor helper",
       "sampleDialogue": "రా నాన్నా బుజ్జీ నీళ్ల సీసా మర్చిపోయావా ఇదిగో తీసుకో గది అంతా ఇప్పుడే తుడిచాను జాగ్రత్తగా నడవమ్మా.",
+      "ageSculpt": {
+        "pitchRatio": 0.974,
+        "formant": "preserved",
+        "tempo": 0.97,
+        "lowDb": 1,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "190–220 Hz (40 yr woman)"
+      },
       "acoustic": {
         "pitch": -0.2,
         "rate": 1.04,
@@ -3107,6 +3683,15 @@
       "dialect": "guntur_crisp",
       "persona": "Caring-stern voice keeping kids safe",
       "sampleDialogue": "రా నాన్నా బుజ్జీ నీళ్ల సీసా మర్చిపోయావా ఇదిగో తీసుకో గది అంతా ఇప్పుడే తుడిచాను జాగ్రత్తగా నడవమ్మా.",
+      "ageSculpt": {
+        "pitchRatio": 0.941,
+        "formant": "preserved",
+        "tempo": 0.97,
+        "lowDb": 1,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "190–220 Hz (40 yr woman)"
+      },
       "acoustic": {
         "pitch": -1.2,
         "rate": 1.01,
@@ -3145,6 +3730,15 @@
       "dialect": "coastal_andhra",
       "persona": "Bright mischievous 8-year-old boy",
       "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
+      "ageSculpt": {
+        "pitchRatio": 1.36,
+        "formant": "shifted",
+        "tempo": 1.05,
+        "lowDb": -4.5,
+        "midDb": 1.4,
+        "highDb": 2.5,
+        "targetF0": "260–320 Hz (child boy)"
+      },
       "acoustic": {
         "pitch": 6.8,
         "rate": 1.12,
@@ -3183,6 +3777,15 @@
       "dialect": "guntur_crisp",
       "persona": "Playful energetic schoolboy",
       "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
+      "ageSculpt": {
+        "pitchRatio": 1.401,
+        "formant": "shifted",
+        "tempo": 1.05,
+        "lowDb": -4.5,
+        "midDb": 1.4,
+        "highDb": 2.5,
+        "targetF0": "260–320 Hz (child boy)"
+      },
       "acoustic": {
         "pitch": 6.1,
         "rate": 1.18,
@@ -3221,6 +3824,15 @@
       "dialect": "godavari",
       "persona": "Innocent sweet-voiced kid",
       "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
+      "ageSculpt": {
+        "pitchRatio": 1.319,
+        "formant": "shifted",
+        "tempo": 1.05,
+        "lowDb": -4.5,
+        "midDb": 1.4,
+        "highDb": 2.5,
+        "targetF0": "260–320 Hz (child boy)"
+      },
       "acoustic": {
         "pitch": 7.4,
         "rate": 1.04,
@@ -3259,6 +3871,15 @@
       "dialect": "krishna_neutral",
       "persona": "Curious storyteller boy",
       "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
+      "ageSculpt": {
+        "pitchRatio": 1.38,
+        "formant": "shifted",
+        "tempo": 1.05,
+        "lowDb": -4.5,
+        "midDb": 1.4,
+        "highDb": 2.5,
+        "targetF0": "260–320 Hz (child boy)"
+      },
       "acoustic": {
         "pitch": 5.5,
         "rate": 1.08,
@@ -3297,6 +3918,15 @@
       "dialect": "coastal_andhra",
       "persona": "Lively sporty 10-year-old",
       "sampleDialogue": "అమ్మా నేను హోమ్‌వర్క్ అయిపోయాను స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా!",
+      "ageSculpt": {
+        "pitchRatio": 1.333,
+        "formant": "shifted",
+        "tempo": 1.05,
+        "lowDb": -4.5,
+        "midDb": 1.4,
+        "highDb": 2.5,
+        "targetF0": "260–320 Hz (child boy)"
+      },
       "acoustic": {
         "pitch": 5,
         "rate": 1.15,
@@ -3335,6 +3965,15 @@
       "dialect": "guntur_crisp",
       "persona": "Confident breezy teen",
       "sampleDialogue": "అరేయ్ బస్సు మిస్ అవుతుందేమో త్వరగా రా మచ్చా ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "ageSculpt": {
+        "pitchRatio": 1.14,
+        "formant": "preserved",
+        "tempo": 1.03,
+        "lowDb": -1.5,
+        "midDb": 0.8,
+        "highDb": 1.2,
+        "targetF0": "150–190 Hz (teen boy)"
+      },
       "acoustic": {
         "pitch": 2.6,
         "rate": 1.12,
@@ -3373,6 +4012,15 @@
       "dialect": "coastal_andhra",
       "persona": "Friendly neighborhood boy",
       "sampleDialogue": "అరేయ్ బస్సు మిస్ అవుతుందేమో త్వరగా రా మచ్చా ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "ageSculpt": {
+        "pitchRatio": 1.174,
+        "formant": "preserved",
+        "tempo": 1.03,
+        "lowDb": -1.5,
+        "midDb": 0.8,
+        "highDb": 1.2,
+        "targetF0": "150–190 Hz (teen boy)"
+      },
       "acoustic": {
         "pitch": 2,
         "rate": 1.06,
@@ -3411,6 +4059,15 @@
       "dialect": "godavari",
       "persona": "Lighthearted teasing teen",
       "sampleDialogue": "అరేయ్ బస్సు మిస్ అవుతుందేమో త్వరగా రా మచ్చా ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "ageSculpt": {
+        "pitchRatio": 1.106,
+        "formant": "preserved",
+        "tempo": 1.03,
+        "lowDb": -1.5,
+        "midDb": 0.8,
+        "highDb": 1.2,
+        "targetF0": "150–190 Hz (teen boy)"
+      },
       "acoustic": {
         "pitch": 3.1,
         "rate": 1.1,
@@ -3449,6 +4106,15 @@
       "dialect": "krishna_neutral",
       "persona": "Thoughtful quiet teen",
       "sampleDialogue": "అరేయ్ బస్సు మిస్ అవుతుందేమో త్వరగా రా మచ్చా ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "ageSculpt": {
+        "pitchRatio": 1.157,
+        "formant": "preserved",
+        "tempo": 1.03,
+        "lowDb": -1.5,
+        "midDb": 0.8,
+        "highDb": 1.2,
+        "targetF0": "150–190 Hz (teen boy)"
+      },
       "acoustic": {
         "pitch": 1.5,
         "rate": 0.99,
@@ -3487,6 +4153,15 @@
       "dialect": "guntur_crisp",
       "persona": "High-energy sports teen",
       "sampleDialogue": "అరేయ్ బస్సు మిస్ అవుతుందేమో త్వరగా రా మచ్చా ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
+      "ageSculpt": {
+        "pitchRatio": 1.117,
+        "formant": "preserved",
+        "tempo": 1.03,
+        "lowDb": -1.5,
+        "midDb": 0.8,
+        "highDb": 1.2,
+        "targetF0": "150–190 Hz (teen boy)"
+      },
       "acoustic": {
         "pitch": 2.2,
         "rate": 1.16,
@@ -3525,6 +4200,15 @@
       "dialect": "krishna_neutral",
       "persona": "Smart campus leader",
       "sampleDialogue": "సర్ ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను ఒక్కసారి చూసి మీ సలహా చెప్పగలరా?",
+      "ageSculpt": {
+        "pitchRatio": 1.03,
+        "formant": "preserved",
+        "tempo": 1.02,
+        "lowDb": 0,
+        "midDb": 0.6,
+        "highDb": 0.5,
+        "targetF0": "125–155 Hz (college male)"
+      },
       "acoustic": {
         "pitch": 0.9,
         "rate": 1.08,
@@ -3563,6 +4247,15 @@
       "dialect": "guntur_crisp",
       "persona": "Energetic college buddy",
       "sampleDialogue": "సర్ ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను ఒక్కసారి చూసి మీ సలహా చెప్పగలరా?",
+      "ageSculpt": {
+        "pitchRatio": 1.061,
+        "formant": "preserved",
+        "tempo": 1.02,
+        "lowDb": 0,
+        "midDb": 0.6,
+        "highDb": 0.5,
+        "targetF0": "125–155 Hz (college male)"
+      },
       "acoustic": {
         "pitch": 1.4,
         "rate": 1.14,
@@ -3601,6 +4294,15 @@
       "dialect": "coastal_andhra",
       "persona": "Earnest sincere student",
       "sampleDialogue": "సర్ ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను ఒక్కసారి చూసి మీ సలహా చెప్పగలరా?",
+      "ageSculpt": {
+        "pitchRatio": 0.999,
+        "formant": "preserved",
+        "tempo": 1.02,
+        "lowDb": 0,
+        "midDb": 0.6,
+        "highDb": 0.5,
+        "targetF0": "125–155 Hz (college male)"
+      },
       "acoustic": {
         "pitch": 0.3,
         "rate": 1.02,
@@ -3639,6 +4341,15 @@
       "dialect": "godavari",
       "persona": "Humorous easygoing guy",
       "sampleDialogue": "సర్ ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను ఒక్కసారి చూసి మీ సలహా చెప్పగలరా?",
+      "ageSculpt": {
+        "pitchRatio": 1.045,
+        "formant": "preserved",
+        "tempo": 1.02,
+        "lowDb": 0,
+        "midDb": 0.6,
+        "highDb": 0.5,
+        "targetF0": "125–155 Hz (college male)"
+      },
       "acoustic": {
         "pitch": 1.1,
         "rate": 1.06,
@@ -3677,6 +4388,15 @@
       "dialect": "krishna_neutral",
       "persona": "Deep-voiced engineering senior",
       "sampleDialogue": "సర్ ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను ఒక్కసారి చూసి మీ సలహా చెప్పగలరా?",
+      "ageSculpt": {
+        "pitchRatio": 1.009,
+        "formant": "preserved",
+        "tempo": 1.02,
+        "lowDb": 0,
+        "midDb": 0.6,
+        "highDb": 0.5,
+        "targetF0": "125–155 Hz (college male)"
+      },
       "acoustic": {
         "pitch": -0.5,
         "rate": 1,
@@ -3715,6 +4435,15 @@
       "dialect": "coastal_andhra",
       "persona": "Cheerful bicycle postman",
       "sampleDialogue": "అయ్యా ఉత్తరం వచ్చింది సంతకం పెట్టండి అలాగే రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "ageSculpt": {
+        "pitchRatio": 0.97,
+        "formant": "preserved",
+        "tempo": 0.98,
+        "lowDb": 0.8,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "110–145 Hz (adult villager)"
+      },
       "acoustic": {
         "pitch": -0.6,
         "rate": 1.04,
@@ -3753,6 +4482,15 @@
       "dialect": "krishna_neutral",
       "persona": "Calm reassuring village doctor",
       "sampleDialogue": "అయ్యా ఉత్తరం వచ్చింది సంతకం పెట్టండి అలాగే రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "ageSculpt": {
+        "pitchRatio": 0.999,
+        "formant": "preserved",
+        "tempo": 0.98,
+        "lowDb": 0.8,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "110–145 Hz (adult villager)"
+      },
       "acoustic": {
         "pitch": -1.8,
         "rate": 0.94,
@@ -3791,6 +4529,15 @@
       "dialect": "godavari",
       "persona": "Melodic traditional temple priest",
       "sampleDialogue": "అయ్యా ఉత్తరం వచ్చింది సంతకం పెట్టండి అలాగే రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "ageSculpt": {
+        "pitchRatio": 0.941,
+        "formant": "preserved",
+        "tempo": 0.98,
+        "lowDb": 0.8,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "110–145 Hz (adult villager)"
+      },
       "acoustic": {
         "pitch": -1.5,
         "rate": 0.87,
@@ -3829,6 +4576,15 @@
       "dialect": "guntur_crisp",
       "persona": "Energetic witty auto driver",
       "sampleDialogue": "అయ్యా ఉత్తరం వచ్చింది సంతకం పెట్టండి అలాగే రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "ageSculpt": {
+        "pitchRatio": 0.985,
+        "formant": "preserved",
+        "tempo": 0.98,
+        "lowDb": 0.8,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "110–145 Hz (adult villager)"
+      },
       "acoustic": {
         "pitch": -0.9,
         "rate": 1.11,
@@ -3867,6 +4623,15 @@
       "dialect": "godavari",
       "persona": "Friendly local shopkeeper",
       "sampleDialogue": "అయ్యా ఉత్తరం వచ్చింది సంతకం పెట్టండి అలాగే రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
+      "ageSculpt": {
+        "pitchRatio": 0.951,
+        "formant": "preserved",
+        "tempo": 0.98,
+        "lowDb": 0.8,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "110–145 Hz (adult villager)"
+      },
       "acoustic": {
         "pitch": -1.4,
         "rate": 0.98,
@@ -3905,6 +4670,15 @@
       "dialect": "godavari",
       "persona": "Loving story-telling Thatha",
       "sampleDialogue": "అబ్బాయి మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా ఊరంతా ఒకే కుటుంబంలా ప్రేమగా బతికేవాళ్లం రా.",
+      "ageSculpt": {
+        "pitchRatio": 0.82,
+        "formant": "preserved",
+        "tempo": 0.85,
+        "lowDb": 3.4,
+        "midDb": 0.8,
+        "highDb": -2.4,
+        "targetF0": "80–108 Hz (70+ elder)"
+      },
       "acoustic": {
         "pitch": -3.8,
         "rate": 0.82,
@@ -3943,6 +4717,15 @@
       "dialect": "coastal_andhra",
       "persona": "Wise gentle village elder",
       "sampleDialogue": "అబ్బాయి మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా ఊరంతా ఒకే కుటుంబంలా ప్రేమగా బతికేవాళ్లం రా.",
+      "ageSculpt": {
+        "pitchRatio": 0.845,
+        "formant": "preserved",
+        "tempo": 0.85,
+        "lowDb": 3.4,
+        "midDb": 0.8,
+        "highDb": -2.4,
+        "targetF0": "80–108 Hz (70+ elder)"
+      },
       "acoustic": {
         "pitch": -4.2,
         "rate": 0.8,
@@ -3981,6 +4764,15 @@
       "dialect": "krishna_neutral",
       "persona": "Dignified retired professor",
       "sampleDialogue": "అబ్బాయి మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా ఊరంతా ఒకే కుటుంబంలా ప్రేమగా బతికేవాళ్లం రా.",
+      "ageSculpt": {
+        "pitchRatio": 0.795,
+        "formant": "preserved",
+        "tempo": 0.85,
+        "lowDb": 3.4,
+        "midDb": 0.8,
+        "highDb": -2.4,
+        "targetF0": "80–108 Hz (70+ elder)"
+      },
       "acoustic": {
         "pitch": -3.5,
         "rate": 0.85,
@@ -4019,6 +4811,15 @@
       "dialect": "guntur_crisp",
       "persona": "Spirited gruff grandfather",
       "sampleDialogue": "అబ్బాయి మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా ఊరంతా ఒకే కుటుంబంలా ప్రేమగా బతికేవాళ్లం రా.",
+      "ageSculpt": {
+        "pitchRatio": 0.832,
+        "formant": "preserved",
+        "tempo": 0.85,
+        "lowDb": 3.4,
+        "midDb": 0.8,
+        "highDb": -2.4,
+        "targetF0": "80–108 Hz (70+ elder)"
+      },
       "acoustic": {
         "pitch": -3.2,
         "rate": 0.88,
@@ -4057,6 +4858,15 @@
       "dialect": "godavari",
       "persona": "Soft frail 80+ elder",
       "sampleDialogue": "అబ్బాయి మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా ఊరంతా ఒకే కుటుంబంలా ప్రేమగా బతికేవాళ్లం రా.",
+      "ageSculpt": {
+        "pitchRatio": 0.804,
+        "formant": "preserved",
+        "tempo": 0.85,
+        "lowDb": 3.4,
+        "midDb": 0.8,
+        "highDb": -2.4,
+        "targetF0": "80–108 Hz (70+ elder)"
+      },
       "acoustic": {
         "pitch": -4.6,
         "rate": 0.77,
@@ -4095,6 +4905,15 @@
       "dialect": "godavari",
       "persona": "Affectionate blessing Bamma",
       "sampleDialogue": "ఓయమ్మా బుజ్జీ కడుపు నిండా తిన్నావా లేదా ఒంట్లో శక్తి ఉండాలంటే వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "ageSculpt": {
+        "pitchRatio": 0.85,
+        "formant": "preserved",
+        "tempo": 0.86,
+        "lowDb": 2.8,
+        "midDb": 0.8,
+        "highDb": -2.2,
+        "targetF0": "160–190 Hz (70+ elder)"
+      },
       "acoustic": {
         "pitch": -2.8,
         "rate": 0.83,
@@ -4133,6 +4952,15 @@
       "dialect": "coastal_andhra",
       "persona": "Warm folk-tale Ammamma",
       "sampleDialogue": "ఓయమ్మా బుజ్జీ కడుపు నిండా తిన్నావా లేదా ఒంట్లో శక్తి ఉండాలంటే వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "ageSculpt": {
+        "pitchRatio": 0.875,
+        "formant": "preserved",
+        "tempo": 0.86,
+        "lowDb": 2.8,
+        "midDb": 0.8,
+        "highDb": -2.2,
+        "targetF0": "160–190 Hz (70+ elder)"
+      },
       "acoustic": {
         "pitch": -2.5,
         "rate": 0.81,
@@ -4171,6 +4999,15 @@
       "dialect": "guntur_crisp",
       "persona": "Feisty sharp-witted grandma",
       "sampleDialogue": "ఓయమ్మా బుజ్జీ కడుపు నిండా తిన్నావా లేదా ఒంట్లో శక్తి ఉండాలంటే వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "ageSculpt": {
+        "pitchRatio": 0.825,
+        "formant": "preserved",
+        "tempo": 0.86,
+        "lowDb": 2.8,
+        "midDb": 0.8,
+        "highDb": -2.2,
+        "targetF0": "160–190 Hz (70+ elder)"
+      },
       "acoustic": {
         "pitch": -2.2,
         "rate": 0.89,
@@ -4209,6 +5046,15 @@
       "dialect": "godavari",
       "persona": "Devotional calm elder",
       "sampleDialogue": "ఓయమ్మా బుజ్జీ కడుపు నిండా తిన్నావా లేదా ఒంట్లో శక్తి ఉండాలంటే వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "ageSculpt": {
+        "pitchRatio": 0.863,
+        "formant": "preserved",
+        "tempo": 0.86,
+        "lowDb": 2.8,
+        "midDb": 0.8,
+        "highDb": -2.2,
+        "targetF0": "160–190 Hz (70+ elder)"
+      },
       "acoustic": {
         "pitch": -3.2,
         "rate": 0.79,
@@ -4247,6 +5093,15 @@
       "dialect": "krishna_neutral",
       "persona": "Dignified family matriarch",
       "sampleDialogue": "ఓయమ్మా బుజ్జీ కడుపు నిండా తిన్నావా లేదా ఒంట్లో శక్తి ఉండాలంటే వేళకి ఇంత అన్నం తినాలి తల్లీ.",
+      "ageSculpt": {
+        "pitchRatio": 0.833,
+        "formant": "preserved",
+        "tempo": 0.86,
+        "lowDb": 2.8,
+        "midDb": 0.8,
+        "highDb": -2.2,
+        "targetF0": "160–190 Hz (70+ elder)"
+      },
       "acoustic": {
         "pitch": -2.6,
         "rate": 0.85,

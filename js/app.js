@@ -206,11 +206,12 @@
     const h = v.providerHints || {};
     const badges = $('activeModelBadges');
     if (badges) {
+      const f0 = v.ageSculpt ? v.ageSculpt.targetF0 : '';
       badges.innerHTML = [
         `<span class="model-chip">Sarvam v3: <strong>${h.sarvam || '—'}</strong></span>`,
         `<span class="model-chip">Gemini 2.5: <strong>${h.gemini || '—'}</strong></span>`,
         `<span class="model-chip">Chirp 3 HD: <strong>${(h.google || '').replace('te-IN-Chirp3-HD-', '') || '—'}</strong></span>`,
-        `<span class="model-chip">Edge: <strong>${h.edge || '—'}</strong></span>`
+        f0 ? `<span class="model-chip">Age F0: <strong>${f0}</strong></span>` : ''
       ].join('');
     }
   }
@@ -218,8 +219,26 @@
   function updateFlowAndCode() {
     const raw = $('scriptInput').value.trim() || currentVoice().sampleDialogue;
     const dsp = currentDsp();
-    const flowText = P.normalizeTeluguFlow(raw, { flowMode: state.flowMode, pauseMs: dsp.pauseMs, convertTenglish: true });
+    const flowText = P.normalizeTeluguFlow(raw, {
+      flowMode: state.flowMode,
+      pauseMs: dsp.pauseMs,
+      convertTenglish: true,
+      andhraPhonetics: true,
+      modulationId: state.modulationId
+    });
     $('flowPreviewText').textContent = flowText || '—';
+
+    const pNotes = $('phoneticNotesStrip');
+    if (pNotes && L && L.applyAndhraPhonetics) {
+      const basePrepped = L.convertTenglishToTelugu(L.normalizeNumbersToTelugu(raw));
+      const resPh = L.applyAndhraPhonetics(basePrepped, { modulationId: state.modulationId });
+      if (resPh.notes.length) {
+        pNotes.innerHTML = resPh.notes.map((n) => `<span class="phonetic-tag">♪ ${escapeHtml(n)}</span>`).join('');
+        pNotes.classList.remove('hidden');
+      } else {
+        pNotes.classList.add('hidden');
+      }
+    }
 
     if (L) {
       const stats = L.analyzeTeluguScript(flowText);

@@ -950,7 +950,9 @@
     const processedText = global.MIK_PROSODY.normalizeTeluguFlow(request.text, {
       flowMode: request.flowMode,
       pauseMs: request.dsp.pauseMs,
-      convertTenglish: request.convertTenglish !== false
+      convertTenglish: request.convertTenglish !== false,
+      andhraPhonetics: request.andhraPhonetics !== false,
+      modulationId: request.modulation ? request.modulation.id : 'natural'
     });
     const params = Object.assign({}, request, { processedText });
 

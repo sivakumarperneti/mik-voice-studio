@@ -40,10 +40,12 @@
     let text = String(rawText || '').trim();
     if (!text) return '';
 
-    // Deep Telugu understanding: convert Tenglish/numbers/abbreviations/sandhi
+    // Deep Telugu understanding: convert Tenglish/numbers/abbreviations/sandhi + Andhra vocative phonetics
     if (global.MIK_TELUGU_LEXICON) {
       text = global.MIK_TELUGU_LEXICON.prepareTeluguSpeech(text, {
-        convertTenglish: options.convertTenglish !== false
+        convertTenglish: options.convertTenglish !== false,
+        andhraPhonetics: options.andhraPhonetics !== false,
+        modulationId: options.modulationId || 'natural'
       });
     } else {
       COMMON_ABBREVIATIONS.forEach(([pattern, replacement]) => {
@@ -51,22 +53,11 @@
       });
     }
 
-    // Collapse ellipses, double dashes, repeated punctuation that trigger long silences
-    text = text.replace(/\.{2,}|…+/g, flowMode ? ' ' : ', ');
+    // Preserve natural Andhra breath commas & question marks (like Sarvam reference voice!)
+    // Only collapse robotic artifacts: stray double dashes, newlines, repeated punctuation
     text = text.replace(/[–—]{1,}|-{2,}/g, ' ');
-    text = text.replace(/[\r\n]+/g, flowMode ? ' ' : '. ');
-    text = text.replace(/\s*([,;:|])\s*/g, flowMode && pauseMs <= 120 ? ' ' : '$1 ');
-    text = text.replace(/([!?।.]){2,}/g, '$1');
-
-    // In strict zero-pause flow mode, strip inner commas/periods between short clauses
-    if (flowMode && pauseMs <= 60) {
-      text = text.replace(/[,;]/g, ' ');
-      text = text.replace(/\.(?=\s+\S)/g, ' ');
-    } else if (flowMode && pauseMs <= 180) {
-      text = text.replace(/[,;]/g, ' ');
-    }
-
-    // Normalize whitespace & invisible artifacts
+    text = text.replace(/[\r\n]+/g, ' ');
+    text = text.replace(/([!?।,]){2,}/g, '$1');
     text = text.replace(/\u200B|\uFEFF/g, '');
     text = text.replace(/[ \t]{2,}/g, ' ').trim();
     return text;
@@ -135,14 +126,16 @@
       pauseMs: options.pauseMs !== undefined ? options.pauseMs : 60
     });
     const flowLine = options.flowMode !== false
-      ? 'Deliver in continuous, seamless dialogue flow with zero awkward pauses between phrases.'
+      ? 'Deliver with authentic Andhra Pradesh natural phrasing: crisp short breath commas after greetings/calls (e.g., "నమస్కారం,"), lengthening vocative calls (e.g., "అమ్మా" when calling vs short "అమ్మ" as noun), natural press-and-release syllable stress, and rising lift on questions.'
       : `Use natural cinematic pacing with roughly ${options.pauseMs || 260}ms pauses between sentences.`;
 
     return [
-      `Character: ${voice.name} (${voice.teluguName}) — ${voice.categoryLabel}, ${voice.ageRange}, ${voice.gender}.`,
+      `Character: ${voice.name} (${voice.teluguName}) — ${voice.categoryLabel}, EXACT AGE ${voice.ageRange}, ${voice.gender}.`,
+      `Voice Age Direction: Sound unmistakably like a ${voice.ageRange} ${voice.gender} (NOT a generic young adult).`,
       `Persona: ${voice.persona}.`,
       `Dialect: ${dialect ? dialect.promptCue : 'authentic Andhra Telugu'}.`,
       `Expression (${modulation.label} / ${modulation.teluguLabel}): ${modulation.promptCue}.`,
+      `Phonetics: Pronounce every Telugu achchu, hallu, gunintam, ottu, and mahaprana accurately like a native Andhra Pradesh speaker.`,
       flowLine,
       `Speak ONLY the following Telugu dialogue verbatim:`,
       `"${processed}"`

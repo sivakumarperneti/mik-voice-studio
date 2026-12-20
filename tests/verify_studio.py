@@ -104,10 +104,12 @@ def test_rest_api() -> None:
         html = urllib.request.urlopen(f"{base}/", timeout=5).read().decode("utf-8")
         assert "MIK" in html and "voice studio" in html
 
-        # Test Telugu normalization helper
-        norm = mik_server.normalize_telugu_flow("అమ్మా... ఇటు రండి, త్వరగా!", flow_mode=True, pause_ms=40)
-        assert "..." not in norm and "," not in norm
-        print(f"[PASS] REST API live checks passed on port {port}")
+        # Test Andhra Telugu context-aware vocative, breath pause & question lift
+        poss = mik_server.normalize_telugu_flow("మా అమ్మ ఇంట్లో ఉంది", modulation_id="natural")
+        call = mik_server.normalize_telugu_flow("అమ్మ ఇటు రా", modulation_id="natural")
+        yell = mik_server.normalize_telugu_flow("అమ్మ ఇటు రా", modulation_id="yelling")
+        assert "మా అమ్మ" in poss and call.startswith("అమ్మా,") and yell.startswith("అమ్మా..."), f"Bad Andhra phonetics: {poss} | {call} | {yell}"
+        print(f"[PASS] REST API & Andhra phonetics live checks passed on port {port}")
     finally:
         httpd.shutdown()
         httpd.server_close()
@@ -126,6 +128,17 @@ def test_telugu_engine() -> None:
             const conv = L.prepareTeluguSpeech('emme ee roj nen shool kai vellaan');
             if (!conv.includes('అమ్మా') || !conv.includes('స్కూల్') || !conv.includes('వెళ్లాను')) {
               throw new Error('Bad Tenglish conversion: ' + conv);
+            }
+            // Context-aware vocative vs possessive check!
+            const poss = L.applyAndhraPhonetics('మా అమ్మ ఇంట్లో ఉంది', { modulationId: 'natural' });
+            const call = L.applyAndhraPhonetics('అమ్మ ఇటు రా', { modulationId: 'natural' });
+            const yell = L.applyAndhraPhonetics('అమ్మ ఇటు రా', { modulationId: 'yelling' });
+            if (!poss.text.includes('మా అమ్మ') || !call.text.startsWith('అమ్మా,') || !yell.text.startsWith('అమ్మా...')) {
+              throw new Error('Bad vocative context: ' + JSON.stringify({ poss, call, yell }));
+            }
+            const q = L.applyAndhraPhonetics('నమస్కారం అందరూ బాగున్నారా', { modulationId: 'natural' });
+            if (!q.text.includes('నమస్కారం,') || !q.text.endsWith('?')) {
+              throw new Error('Bad breath/question rule: ' + JSON.stringify(q));
             }
             const nums = L.normalizeNumbersToTelugu('₹500 6:30 25');
             if (!nums.includes('ఐదు వందల రూపాయలు') || !nums.includes('ఆరున్నరకు') || !nums.includes('ఇరవై ఐదు')) {
@@ -153,7 +166,7 @@ def test_telugu_engine() -> None:
 
 
 def test_deb() -> None:
-    deb = ROOT / "dist" / "mik-voice-studio_1.3.4_all.deb"
+    deb = ROOT / "dist" / "mik-voice-studio_1.4.0_all.deb"
     assert deb.exists() and deb.stat().st_size > 10000, f"Missing or tiny .deb: {deb}"
     info = subprocess.run(["dpkg-deb", "--info", str(deb)], capture_output=True, text=True)
     assert info.returncode == 0 and "Package: mik-voice-studio" in info.stdout

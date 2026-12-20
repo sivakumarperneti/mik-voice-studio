@@ -728,6 +728,21 @@ body.embed-mode .console-grid { grid-template-columns: 260px 1fr; }
   color: var(--text-muted);
   word-break: break-word;
 }
+.phonetic-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+.phonetic-tag {
+  font-family: var(--font-te);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--amber);
+  background: var(--amber-soft);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
 
 /* Waveform & Transport */
 .waveform-wrap {

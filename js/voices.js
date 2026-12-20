@@ -596,10 +596,35 @@
     }
   };
 
+  // Age-authentic studio vocal-tract calibration (applied cleanly via ffmpeg rubberband!)
+  // Ensures 8–10 yr Bujji sounds genuinely like a child (NOT a teenager!), 50–60 yr mature, 70+ elder.
+  const AGE_SCULPT_MAP = {
+    bujji: { pitchRatio: 1.32, formant: 'shifted', tempo: 1.04, lowDb: -4.0, midDb: 1.4, highDb: 2.5, targetF0: '295–350 Hz (child girl)' },
+    child_boy: { pitchRatio: 1.36, formant: 'shifted', tempo: 1.05, lowDb: -4.5, midDb: 1.4, highDb: 2.5, targetF0: '260–320 Hz (child boy)' },
+    student_female_16: { pitchRatio: 1.12, formant: 'preserved', tempo: 1.02, lowDb: -1.5, midDb: 0.8, highDb: 1.5, targetF0: '235–270 Hz (teen girl)' },
+    teen_boy: { pitchRatio: 1.14, formant: 'preserved', tempo: 1.03, lowDb: -1.5, midDb: 0.8, highDb: 1.2, targetF0: '150–190 Hz (teen boy)' },
+    kodalu: { pitchRatio: 1.00, formant: 'preserved', tempo: 1.00, lowDb: 0.0, midDb: 0.5, highDb: 0.5, targetF0: '205–240 Hz (25 yr woman)' },
+    divya_teacher: { pitchRatio: 1.02, formant: 'preserved', tempo: 0.99, lowDb: 0.0, midDb: 0.8, highDb: 0.8, targetF0: '210–245 Hz (22–25 yr teacher)' },
+    koduku: { pitchRatio: 1.00, formant: 'preserved', tempo: 1.00, lowDb: 0.6, midDb: 0.5, highDb: 0.2, targetF0: '115–145 Hz (30 yr man)' },
+    chanti: { pitchRatio: 1.04, formant: 'preserved', tempo: 1.06, lowDb: -0.4, midDb: 1.2, highDb: 1.0, targetF0: '125–160 Hz (young creator)' },
+    student_male: { pitchRatio: 1.03, formant: 'preserved', tempo: 1.02, lowDb: 0.0, midDb: 0.6, highDb: 0.5, targetF0: '125–155 Hz (college male)' },
+    village_extras: { pitchRatio: 0.97, formant: 'preserved', tempo: 0.98, lowDb: 0.8, midDb: 0.8, highDb: 0.0, targetF0: '110–145 Hz (adult villager)' },
+    school_aaya: { pitchRatio: 0.96, formant: 'preserved', tempo: 0.97, lowDb: 1.0, midDb: 0.8, highDb: 0.0, targetF0: '190–220 Hz (40 yr woman)' },
+    pakkinti_aunty: { pitchRatio: 0.96, formant: 'preserved', tempo: 1.03, lowDb: 0.8, midDb: 1.6, highDb: 0.6, targetF0: '190–225 Hz (45 yr woman)' },
+    sarpanch: { pitchRatio: 0.94, formant: 'preserved', tempo: 0.95, lowDb: 2.0, midDb: 1.4, highDb: 0.2, targetF0: '100–130 Hz (45 yr leader)' },
+    amma: { pitchRatio: 0.91, formant: 'preserved', tempo: 0.94, lowDb: 2.0, midDb: 1.0, highDb: -0.6, targetF0: '175–205 Hz (50 yr mother)' },
+    nanna: { pitchRatio: 0.91, formant: 'preserved', tempo: 0.94, lowDb: 2.4, midDb: 1.0, highDb: -0.6, targetF0: '96–125 Hz (55 yr father)' },
+    school_watchman: { pitchRatio: 0.90, formant: 'preserved', tempo: 0.93, lowDb: 2.6, midDb: 1.6, highDb: -0.8, targetF0: '92–120 Hz (50 yr guard)' },
+    tea_stall_babai: { pitchRatio: 0.87, formant: 'preserved', tempo: 0.92, lowDb: 2.8, midDb: 1.6, highDb: -1.2, targetF0: '88–116 Hz (60 yr uncle)' },
+    grandfather: { pitchRatio: 0.82, formant: 'preserved', tempo: 0.85, lowDb: 3.4, midDb: 0.8, highDb: -2.4, targetF0: '80–108 Hz (70+ elder)' },
+    grandmother: { pitchRatio: 0.85, formant: 'preserved', tempo: 0.86, lowDb: 2.8, midDb: 0.8, highDb: -2.2, targetF0: '160–190 Hz (70+ elder)' }
+  };
+
   const MIK_VOICES = [];
   MIK_CATEGORIES.forEach((cat) => {
     const list = VOICE_SEEDS[cat.id] || [];
     const cast = NEURAL_CAST_MAP[cat.id] || {};
+    const ageSculpt = AGE_SCULPT_MAP[cat.id] || { pitchRatio: 1.0, formant: 'preserved', tempo: 1.0, lowDb: 0, midDb: 0, highDb: 0, targetF0: 'natural adult' };
     list.forEach((entry, idx) => {
       const [slug, name, teluguName, dialect, persona, acoustic] = entry;
       const num = String(idx + 1).padStart(2, '0');
@@ -609,6 +634,9 @@
       const googleStd = cat.gender === 'female'
         ? (idx % 2 === 0 ? 'te-IN-Standard-A' : 'te-IN-Standard-C')
         : (idx % 2 === 0 ? 'te-IN-Standard-B' : 'te-IN-Standard-D');
+      // Small per-variation pitch micro-offset so all 5 voices in a role sound distinct!
+      const varOffsets = [0.0, 0.03, -0.03, 0.015, -0.02];
+      const varRatio = Number((ageSculpt.pitchRatio * (1 + (varOffsets[idx] || 0))).toFixed(3));
       MIK_VOICES.push({
         id: `${cat.id}_${num}_${slug}`,
         name,
@@ -625,6 +653,7 @@
         dialect,
         persona,
         sampleDialogue: cat.sample,
+        ageSculpt: Object.assign({}, ageSculpt, { pitchRatio: varRatio }),
         acoustic: Object.assign(
           { pitch: 0, rate: 1.0, lowGain: 0, midGain: 0, highGain: 0, breath: 0.04, warmth: 1.0, rasp: 0, tremolo: 0, volume: 1.0 },
           acoustic
@@ -702,7 +731,7 @@
     const mainCategories = MIK_CATEGORIES.filter((c) => c.groupTier === 'main').length;
     return {
       app: 'MIK voice studio',
-      version: '1.3.0',
+      version: '1.4.0',
       language: 'te-IN',
       style: 'Andhra Telugu Village Studio',
       counts: {

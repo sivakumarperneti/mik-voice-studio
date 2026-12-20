@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
 
 APP_NAME = "MIK voice studio"
-VERSION = "1.3.4"
+VERSION = "1.4.0"
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT_DIR / "assets" / "voices.json"
@@ -153,7 +153,69 @@ def chunk_telugu_text(text: str, max_len: int = 165) -> List[str]:
     return chunks
 
 
-def normalize_telugu_flow(text: str, flow_mode: bool = True, pause_ms: int = 60, convert_tenglish: bool = True) -> str:
+_VOCATIVE_MAP = {
+    "అమ్మ": "అమ్మా", "నాన్న": "నాన్నా", "అక్క": "అక్కా", "అన్న": "అన్నా",
+    "చెల్లి": "చెల్లీ", "తమ్ముడు": "తమ్ముడూ", "తల్లి": "తల్లీ", "బిడ్డ": "బిడ్డా",
+    "బుజ్జి": "బుజ్జీ", "దివ్య": "దివ్యా", "చంటి": "చంటీ", "కోడలు": "కోడలూ",
+    "కొడుకు": "కొడుకా", "బాబాయ్": "బాబాయీ", "బాబయ్య": "బాబయ్యా",
+    "తాతయ్య": "తాతయ్యా", "తాత": "తాతా", "బామ్మ": "బామ్మా",
+    "అమ్మమ్మ": "అమ్మమ్మా", "నాన్నమ్మ": "నాన్నమ్మా",
+    "అత్తయ్య": "అత్తయ్యా", "అత్తమ్మ": "అత్తమ్మా", "మామయ్య": "మామయ్యా",
+    "పిన్ని": "పిన్నీ", "పిల్లలు": "పిల్లలూ", "బాబు": "బాబూ",
+    "అమ్మాయి": "అమ్మాయీ", "అబ్బాయి": "అబ్బాయీ",
+}
+_NON_VOCATIVE_PREV = {"మా", "మీ", "నా", "నీ", "వాడి", "ఆమె", "అతని", "వాళ్ల", "మన", "ఒక", "ఈ", "ఆ"}
+_BREATH_OPENERS = [
+    "నమస్కారం", "నమస్కారమండీ", "హాయ్ ఫ్రెండ్స్", "రాండి రాండి", "రండి రండి",
+    "ఏమండీ", "అయ్యో", "అబ్బా", "ఓయమ్మా", "ఓహో", "అరేయ్", "అమ్మో", "నిజం చెప్పాలంటే",
+    "సరే", "చూడు", "చూడండి", "వినండి", "దయచేసి", "అయితే", "కానీ",
+]
+_CALL_CUES = {"ఇటు", "రా", "రండి", "ఇక్కడికి", "విను", "వినండి", "చూడు", "చూడండి", "నాకు", "నువ్వు", "మీరు", "ఎక్కడ", "తొందరగా", "త్వరగా"}
+
+
+def apply_andhra_phonetics(text: str, modulation_id: str = "natural") -> str:
+    """Context-aware Andhra Telugu vocatives, breath commas, and question-lift release."""
+    t = str(text or "").strip()
+    if not t:
+        return ""
+    is_calling = modulation_id in ("yelling", "excited", "weeping")
+    tokens = re.split(r"(\s+)", t)
+    word_positions = [i for i, tk in enumerate(tokens) if tk and not tk.isspace()]
+    for pos_idx, i in enumerate(word_positions):
+        m = re.match(r"^([^\u0C00-\u0C7F]*)([\u0C00-\u0C7F]+)([^\u0C00-\u0C7F]*)$", tokens[i])
+        if not m:
+            continue
+        pre, word, post = m.groups()
+        long_w = _VOCATIVE_MAP.get(word)
+        if not long_w or long_w == word:
+            continue
+        prev_w = re.sub(r"[^\u0C00-\u0C7F]", "", tokens[word_positions[pos_idx - 1]]) if pos_idx > 0 else ""
+        next_w = re.sub(r"[^\u0C00-\u0C7F]", "", tokens[word_positions[pos_idx + 1]]) if pos_idx + 1 < len(word_positions) else ""
+        if prev_w in _NON_VOCATIVE_PREV:
+            continue
+        should = (
+            bool(re.search(r"[,!…]$", post))
+            or prev_w in {"ఓయమ్మా", "అరేయ్", "హేయ్", "హలో", "రండి", "రాండి", "రా", "ఇటు"}
+            or (pos_idx == 0 and (next_w in _CALL_CUES or is_calling))
+            or (is_calling and next_w not in {"గారు", "అంటే"})
+        )
+        if should:
+            tail = ("," if (pos_idx == 0 or is_calling) and not post else post)
+            tokens[i] = f"{pre}{long_w}{tail}"
+    t = "".join(tokens)
+    for op in _BREATH_OPENERS:
+        t = re.sub(rf"(^|\s)({op})(\s+)(?![,!?.])", r"\1\2,\3", t)
+    if modulation_id == "yelling":
+        t = re.sub(r"([\u0C00-\u0C7F]+),(\s+)", r"\1...\2", t, count=1)
+    if not re.search(r"[?!.]$", t):
+        if re.search(r"(?:బాగున్నారా|తిన్నావా|తిన్నారా|వెళ్లనా|వస్తావా|వస్తారా|చెప్పారా|తెలుసా|నిజమా|అలాగా|ఏమైంది|ఏంటి సంగతి|ఏంటండీ|ఉందా|ఉన్నారా|లేదా|చేస్తావా)$", t):
+            t += "?"
+    t = re.sub(r",{2,}", ",", t)
+    t = re.sub(r",\s*([.?!])", r"\1", t)
+    return re.sub(r"[ \t]{2,}", " ", t).strip()
+
+
+def normalize_telugu_flow(text: str, flow_mode: bool = True, pause_ms: int = 60, convert_tenglish: bool = True, modulation_id: str = "natural") -> str:
     t = str(text or "").strip()
     if not t:
         return ""
@@ -168,7 +230,7 @@ def normalize_telugu_flow(text: str, flow_mode: bool = True, pause_ms: int = 60,
     ]
     for pat, rep in repls:
         t = re.sub(pat, rep, t, flags=re.IGNORECASE)
-    # Currency & numbers -> proper Telugu oblique plural (వందల/వేల/లక్షల/కోట్ల రూపాయలు)
+
     def _currency(m: re.Match) -> str:
         w = number_to_telugu_words(int(m.group(1)))
         w = re.sub(r"వందలు$", "వందల", w)
@@ -182,15 +244,11 @@ def normalize_telugu_flow(text: str, flow_mode: bool = True, pause_ms: int = 60,
     t = re.sub(r"\b(\d{1,9})\b", lambda m: number_to_telugu_words(int(m.group(1))), t)
     t = re.sub(r"స్కూల్\s*కి", "స్కూల్‌కి", t)
     t = re.sub(r"స్కూల్\s*లో", "స్కూల్లో", t)
-    t = re.sub(r"\.{2,}|…+", " " if flow_mode else ", ", t)
     t = re.sub(r"[–—]+|-{2,}", " ", t)
-    t = re.sub(r"[\r\n]+", " " if flow_mode else ". ", t)
-    if flow_mode and pause_ms <= 60:
-        t = re.sub(r"[,;:|]", " ", t)
-        t = re.sub(r"\.(?=\s+\S)", " ", t)
-    elif flow_mode and pause_ms <= 180:
-        t = re.sub(r"[,;:|]", " ", t)
-    t = re.sub(r"([!?।.]){2,}", r"\1", t)
+    t = re.sub(r"[\r\n]+", " ", t)
+    # Apply Andhra context-aware phonetics while preserving natural breath commas (Sarvam style!)
+    t = apply_andhra_phonetics(t, modulation_id=modulation_id)
+    t = re.sub(r"([!?।,]){2,}", r"\1", t)
     t = re.sub(r"\u200B|\uFEFF", "", t)
     t = re.sub(r"[ \t]{2,}", " ", t).strip()
     return t
@@ -429,19 +487,54 @@ def _synth_espeak(text: str, voice: Dict[str, Any], dsp: Dict[str, float], out_p
     return res.returncode == 0 and out_path.exists() and out_path.stat().st_size > 200
 
 
-def apply_ffmpeg_dsp(in_path: Path, out_path: Path, dsp: Dict[str, float], flow_mode: bool = True, skip_pitch: bool = False, human_mode: bool = True) -> None:
+def apply_ffmpeg_dsp(
+    in_path: Path,
+    out_path: Path,
+    dsp: Dict[str, float],
+    flow_mode: bool = True,
+    skip_pitch: bool = False,
+    human_mode: bool = True,
+    age_sculpt: Optional[Dict[str, Any]] = None,
+    gender_shift_from_female: bool = False,
+) -> None:
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         shutil.copyfile(in_path, out_path)
         return
 
     sr = 24000
-    # In 100% Human Studio Mode, DO NOT apply artificial pitch-warp, distortion, tremolo, or harsh silence chopping!
+    sculpt = age_sculpt or {}
+    base_pr = float(sculpt.get("pitchRatio", 1.0))
+    if gender_shift_from_female:
+        # Google Translate TTS te-IN only has a ~220 Hz female base voice — map male characters into authentic ~100–140 Hz!
+        pitch_ratio = max(0.44, min(0.68, base_pr * 0.57))
+        formant_mode = "shifted"
+    else:
+        pitch_ratio = max(0.76, min(1.42, base_pr))
+        formant_mode = str(sculpt.get("formant", "preserved"))
+    tempo = max(0.80, min(1.18, float(sculpt.get("tempo", 1.0))))
+    low_db = float(sculpt.get("lowDb", 0.0)) + (2.5 if gender_shift_from_female else 0.0)
+    mid_db = float(sculpt.get("midDb", 0.0))
+    high_db = float(sculpt.get("highDb", 0.0))
+
+    # Clean Studio Age-Authentic Sculpting (NO robotic distortion, NO fake tremolo, NO white-noise hiss!)
+    # Uses ffmpeg rubberband so 8–10 yr Bujji genuinely sounds like a child, 50–60 yr mature, 70+ elder.
     if human_mode:
-        cmd = [ffmpeg, "-y", "-i", str(in_path), "-ar", str(sr), "-ac", "1", "-af", "aresample=24000", str(out_path)]
-        subprocess.run(cmd, capture_output=True, text=True, timeout=45)
-        if not out_path.exists() or out_path.stat().st_size < 200:
-            shutil.copyfile(in_path, out_path)
+        af_parts: List[str] = ["aresample=24000"]
+        if abs(pitch_ratio - 1.0) > 0.015 or abs(tempo - 1.0) > 0.015:
+            rb_formant = "shifted" if formant_mode == "shifted" else "preserved"
+            af_parts.append(f"rubberband=pitch={pitch_ratio:.3f}:tempo={tempo:.3f}:formant={rb_formant}:pitchq=quality:window=short")
+        if abs(low_db) > 0.3:
+            af_parts.append(f"equalizer=f=180:width_type=o:width=1.3:g={low_db:.1f}")
+        if abs(mid_db) > 0.3:
+            af_parts.append(f"equalizer=f=1800:width_type=o:width=1.4:g={mid_db:.1f}")
+        if abs(high_db) > 0.3:
+            af_parts.append(f"equalizer=f=4200:width_type=o:width=1.4:g={high_db:.1f}")
+        af_parts.append("loudnorm=I=-16:TP=-1.5:LRA=11")
+        cmd = [ffmpeg, "-y", "-i", str(in_path), "-ar", str(sr), "-ac", "1", "-af", ",".join(af_parts), str(out_path)]
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
+        if res.returncode != 0 or not out_path.exists() or out_path.stat().st_size < 200:
+            subprocess.run([ffmpeg, "-y", "-i", str(in_path), "-ar", str(sr), "-ac", "1", "-af", "aresample=24000,loudnorm=I=-16:TP=-1.5:LRA=11", str(out_path)], capture_output=True, timeout=30)
         return
 
     filters: List[str] = []
@@ -500,7 +593,7 @@ def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, A
     mod = MODS_BY_ID.get(mod_id, MANIFEST["modulations"][0])
     dialect = DIALECTS_BY_ID.get(dialect_id, MANIFEST["dialects"][0])
     dsp = compute_dsp(voice, mod, intensity, overrides)
-    text = normalize_telugu_flow(raw_text, flow_mode=flow_mode, pause_ms=int(dsp["pauseMs"]))
+    text = normalize_telugu_flow(raw_text, flow_mode=flow_mode, pause_ms=int(dsp["pauseMs"]), modulation_id=mod_id)
 
     keys = payload.get("apiKeys") or {}
     sarvam_key = keys.get("sarvam") or os.environ.get("SARVAM_API_KEY", "")
@@ -549,6 +642,7 @@ def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, A
             )
 
         is_real_human = any(p in engine_used for p in ("sarvam", "gemini", "google:", "azure", "elevenlabs", "edge-tts"))
+        is_single_female_preview = (engine_used == "google-translate-preview" and voice.get("gender") == "male")
         apply_ffmpeg_dsp(
             raw_audio,
             out_wav,
@@ -556,6 +650,8 @@ def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, A
             flow_mode=flow_mode,
             skip_pitch=skip_pitch or is_real_human,
             human_mode=human_mode or is_real_human,
+            age_sculpt=voice.get("ageSculpt"),
+            gender_shift_from_female=is_single_female_preview,
         )
         return out_wav.read_bytes(), engine_used, dsp
 
