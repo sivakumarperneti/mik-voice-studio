@@ -18,6 +18,7 @@
     dialectId: 'coastal_andhra',
     intensity: 0.85,
     flowMode: true,
+    humanMode: true,
     overrides: {
       pitchOffset: 0,
       rateScale: 1.0,
@@ -202,6 +203,16 @@
     $('activeVoiceCategory').textContent = `${v.categoryLabel} (${v.categoryTelugu})`;
     $('activeVoicePersona').textContent = v.persona;
     $('activeVoiceId').textContent = v.id;
+    const h = v.providerHints || {};
+    const badges = $('activeModelBadges');
+    if (badges) {
+      badges.innerHTML = [
+        `<span class="model-chip">Sarvam v3: <strong>${h.sarvam || '—'}</strong></span>`,
+        `<span class="model-chip">Gemini 2.5: <strong>${h.gemini || '—'}</strong></span>`,
+        `<span class="model-chip">Chirp 3 HD: <strong>${(h.google || '').replace('te-IN-Chirp3-HD-', '') || '—'}</strong></span>`,
+        `<span class="model-chip">Edge: <strong>${h.edge || '—'}</strong></span>`
+      ].join('');
+    }
   }
 
   function updateFlowAndCode() {
@@ -345,16 +356,16 @@
     const txt = $('engineBadgeText');
     const labels = {
       local: `Local API (${res.info?.defaultEngine || 'online'})`,
-      'google-web': 'Google Telugu TTS (Proper te-IN)',
-      sarvam: 'Sarvam AI Bulbul',
-      gemini: 'Gemini 2.5 TTS',
+      'google-web': 'Basic Preview (Add key for human)',
+      sarvam: '★ Sarvam Bulbul v3 (Human)',
+      gemini: '★ Gemini 2.5 TTS (Human)',
       azure: 'Azure Neural te-IN',
-      google: 'Google Cloud te-IN',
-      elevenlabs: 'ElevenLabs v2',
-      browser: A.listBrowserTeluguVoices().length > 0 ? 'Browser te-IN Voice' : 'Google Telugu TTS'
+      google: '★ Google Chirp 3 HD (Human)',
+      elevenlabs: '★ ElevenLabs v2 (Human)',
+      browser: A.listBrowserTeluguVoices().length > 0 ? 'Browser te-IN Voice' : 'Basic Preview (Add key for human)'
     };
     txt.textContent = labels[resolved] || resolved;
-    pill.classList.add('online');
+    pill.classList.toggle('online', ['sarvam', 'gemini', 'google', 'elevenlabs', 'azure', 'local'].includes(resolved));
   }
 
   async function handleSynthesize() {
@@ -379,6 +390,7 @@
         dsp,
         intensity: state.intensity,
         flowMode: state.flowMode,
+        humanMode: state.humanMode,
         overrides: state.overrides
       }, {
         onEnd: () => {
@@ -391,9 +403,9 @@
 
       if (result.isLiveSpeech) {
         startWaveformAnim(true);
-        if (!result.hasTeluguVoice) {
+        if (result.isPreviewOnly) {
           const notice = $('providerNotice');
-          notice.innerHTML = `No native <code>te-IN</code> voice was detected in this browser. For authentic Andhra Telugu studio audio &amp; WAV export, launch the <strong>Linux MIK App</strong> (with <code>edge-tts</code>) or add a <strong>Sarvam AI / Gemini</strong> key in <strong>Providers</strong>.`;
+          notice.innerHTML = `Playing <strong>basic dictionary preview</strong> (sounds robotic because no human neural model key is configured yet). For <strong>100% natural human Andhra Telugu</strong> across all ${V.MIK_VOICES.length} voices, open <strong>Providers</strong> and add a <strong>Sarvam AI Bulbul v3</strong> (37 Telugu speakers), <strong>Google Gemini 2.5 TTS</strong> (30 expressive actors), or <strong>Google Cloud Chirp 3 HD</strong> key.`;
           notice.classList.remove('hidden');
         }
         $('statusText').textContent = `Speaking via ${result.engine}`;
@@ -704,6 +716,13 @@
       state.flowMode = e.target.checked;
       updateFlowAndCode();
     });
+    const hm = $('humanModeToggle');
+    if (hm) {
+      hm.addEventListener('change', (e) => {
+        state.humanMode = e.target.checked;
+        showToast(state.humanMode ? 'Human Mode ON — pure neural voices (no robotic DSP)' : 'DSP Sculpting ON');
+      });
+    }
     $('scriptInput').addEventListener('input', updateFlowAndCode);
     $('phraseBar').addEventListener('click', (e) => {
       if (e.target.id === 'loadSampleBtn') {

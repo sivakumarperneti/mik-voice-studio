@@ -86,10 +86,11 @@
                 <span class="tag tag-soft" id="activeVoiceGender">Male</span>
               </div>
               <div class="identity-meta">
-                <span id="activeVoiceCategory">Child Boy</span>
+                <span id="activeVoiceCategory">Bujji (Kid)</span>
                 <span class="sep">·</span>
-                <span id="activeVoicePersona">Bright mischievous 8-year-old</span>
+                <span id="activeVoicePersona">Main signature playful 8–10 yr village girl</span>
               </div>
+              <div class="model-map-strip" id="activeModelBadges"></div>
             </div>
             <div class="identity-id">
               <code id="activeVoiceId">child_boy_01_chintu</code>
@@ -121,6 +122,11 @@
               </div>
               <div class="composer-tools">
                 <select id="dialectSelect" class="select-sm" aria-label="Andhra dialect flavor"></select>
+                <label class="switch-label" title="Bypass artificial pitch/tremolo/distortion DSP so real neural Telugu actors sound 100% human">
+                  <input id="humanModeToggle" type="checkbox" checked />
+                  <span class="switch-track"></span>
+                  <span>Human Mode</span>
+                </label>
                 <label class="switch-label" title="Remove awkward mid-sentence pauses and trim dead air">
                   <input id="flowModeToggle" type="checkbox" checked />
                   <span class="switch-track"></span>
@@ -344,15 +350,15 @@
             <label class="field">
               <span>Active Engine Mode</span>
               <select id="cfgProvider" class="input">
-                <option value="auto">Auto (Local Server → Cloud Key → Browser te-IN → Google Telugu TTS)</option>
-                <option value="google-web">Google Telugu TTS (Free Instant Proper Telugu Stream)</option>
-                <option value="local">Local MIK Linux Server (Google Telugu / edge-tts + ffmpeg DSP)</option>
-                <option value="sarvam">Sarvam AI Bulbul v2 (Authentic Andhra Telugu)</option>
-                <option value="gemini">Google Gemini 2.5 Flash TTS (Style Prompted)</option>
-                <option value="azure">Azure Neural Speech (te-IN-Mohan/Shruti)</option>
-                <option value="google">Google Cloud TTS (te-IN WaveNet)</option>
-                <option value="elevenlabs">ElevenLabs Multilingual v2</option>
-                <option value="browser">Browser te-IN Voice (Strictly requires installed Telugu voice)</option>
+                <option value="auto">Auto (Local → Sarvam v3 → Gemini 2.5 → Chirp 3 HD → Edge → Preview)</option>
+                <option value="sarvam">★ Sarvam AI Bulbul v3 — 37 Human Telugu Voices (Recommended)</option>
+                <option value="gemini">★ Google Gemini 2.5 Flash TTS — 30 Expressive Human Voices</option>
+                <option value="google">★ Google Cloud Chirp 3 HD — 30 Conversational te-IN Voices</option>
+                <option value="elevenlabs">★ ElevenLabs Multilingual v2 — Human Acting</option>
+                <option value="azure">Azure Neural Speech (te-IN-Mohan / Shruti)</option>
+                <option value="local">Local MIK Linux Server (REST + ffmpeg)</option>
+                <option value="browser">Browser te-IN Voice (Only if installed)</option>
+                <option value="google-web">Basic Google Translate Preview (Not human — robotic)</option>
               </select>
             </label>
             <label class="field">
@@ -393,9 +399,9 @@
           <div class="divider"></div>
           <h3>Linux Desktop App &amp; Local Server</h3>
           <p class="muted-sm">
-            Install the generated <code>mik-voice-studio_1.2.0_all.deb</code> package on Ubuntu/Debian/Mint to launch the native app with built-in REST API on <code>127.0.0.1:8787</code>, <strong>Google Telugu TTS</strong>, and automatic <code>ffmpeg</code> DSP modulation &amp; zero-pause flow trimming.
+            Install the generated <code>mik-voice-studio_1.3.0_all.deb</code> package on Ubuntu/Debian/Mint to launch the native app with built-in REST API on <code>127.0.0.1:8787</code>, <strong>Sarvam Bulbul v3</strong>, <strong>Gemini 2.5 TTS (30 voices)</strong>, and <strong>Google Cloud Chirp 3 HD</strong>.
           </p>
-          <pre class="code-box"><code>sudo dpkg -i mik-voice-studio_1.2.0_all.deb
+          <pre class="code-box"><code>sudo dpkg -i mik-voice-studio_1.3.0_all.deb
 # Optional for free neural Andhra Telugu voices on Linux:
 pip install edge-tts</code></pre>
         </div>

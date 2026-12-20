@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
 
 APP_NAME = "MIK voice studio"
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT_DIR / "assets" / "voices.json"
@@ -298,38 +298,44 @@ def _synth_edge(text: str, voice: Dict[str, Any], dsp: Dict[str, float], out_pat
     return False
 
 
-def _synth_sarvam(text: str, voice: Dict[str, Any], dsp: Dict[str, float], api_key: str, out_path: Path) -> None:
-    speaker = voice.get("providerHints", {}).get("sarvam", "meera")
+def _synth_sarvam(text: str, voice: Dict[str, Any], mod: Dict[str, Any], dsp: Dict[str, float], api_key: str, out_path: Path) -> str:
+    speaker = voice.get("providerHints", {}).get("sarvam", "shruti" if voice["gender"] == "female" else "shubh")
+    temp_map = {
+        "natural": 0.6, "smiling": 0.72, "excited": 0.85, "angry": 0.8, "yelling": 0.9,
+        "weeping": 0.78, "sad": 0.55, "whispering": 0.5, "fearful": 0.8, "commanding": 0.5,
+    }
     body = {
-        "inputs": [text],
+        "text": text,
         "target_language_code": "te-IN",
         "speaker": speaker,
-        "pitch": max(-0.75, min(0.75, dsp["pitchSemitones"] / 12.0)),
-        "pace": max(0.5, min(2.0, dsp["rate"])),
-        "loudness": max(0.5, min(2.0, dsp["volume"])),
+        "pace": max(0.75, min(1.25, dsp["rate"])),
+        "temperature": temp_map.get(mod["id"], 0.65),
         "speech_sample_rate": 24000,
         "enable_preprocessing": True,
-        "model": "bulbul:v2",
+        "model": "bulbul:v3",
     }
     raw, _ = _http_json("https://api.sarvam.ai/text-to-speech", body, {"api-subscription-key": api_key})
     parsed = json.loads(raw.decode("utf-8"))
     out_path.write_bytes(base64.b64decode(parsed["audios"][0]))
+    return f"sarvam-bulbul-v3:{speaker}"
 
 
-def _synth_gemini(text: str, voice: Dict[str, Any], mod: Dict[str, Any], dialect: Dict[str, Any], flow_mode: bool, pause_ms: float, api_key: str, out_path: Path) -> None:
+def _synth_gemini(text: str, voice: Dict[str, Any], mod: Dict[str, Any], dialect: Dict[str, Any], flow_mode: bool, pause_ms: float, api_key: str, out_path: Path) -> str:
     flow_line = (
-        "Deliver in continuous seamless dialogue flow with zero awkward pauses."
+        "Deliver in continuous seamless natural dialogue flow with organic breath and zero robotic pauses."
         if flow_mode
-        else f"Use natural pauses around {int(pause_ms)}ms between sentences."
+        else f"Use natural cinematic pauses around {int(pause_ms)}ms between sentences."
     )
     prompt = (
+        "You are an experienced Telugu film/radio voice actor from Andhra Pradesh.\n"
+        "Sound 100% like a real human speaking naturally — genuine breath, warmth, organic rhythm, zero robotic or announcer stiffness.\n"
         f"Character: {voice['name']} ({voice['teluguName']}), {voice['categoryLabel']}, {voice['ageRange']}, {voice['gender']}.\n"
         f"Dialect: {dialect.get('promptCue', 'authentic Andhra Telugu')}.\n"
         f"Expression ({mod['label']}): {mod.get('promptCue', '')}.\n"
         f"{flow_line}\n"
         f'Speak ONLY this Telugu dialogue verbatim:\n"{text}"'
     )
-    vname = "Kore" if voice["gender"] == "female" else "Puck"
+    vname = voice.get("providerHints", {}).get("gemini") or ("Aoede" if voice["gender"] == "female" else "Charon")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={api_key}"
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -342,13 +348,32 @@ def _synth_gemini(text: str, voice: Dict[str, Any], mod: Dict[str, Any], dialect
     data = json.loads(raw.decode("utf-8"))
     b64 = data["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
     pcm = base64.b64decode(b64)
-    # Wrap raw 24kHz 16-bit mono PCM into WAV
     import wave
     with wave.open(str(out_path), "wb") as wf:
         wf.setnchannels(1)
         wf.setsampwidth(2)
         wf.setframerate(24000)
         wf.writeframes(pcm)
+    return f"gemini-2.5-tts:{vname}"
+
+
+def _synth_google_cloud(text: str, voice: Dict[str, Any], dsp: Dict[str, float], api_key: str, out_path: Path) -> str:
+    chirp = voice.get("providerHints", {}).get("google", "te-IN-Chirp3-HD-Aoede")
+    std = voice.get("providerHints", {}).get("googleStandard", "te-IN-Standard-A")
+    url = f"https://texttospeech.googleapis.com/v1/text:synthesize?key={api_key}"
+    for vname, is_chirp in ((chirp, "Chirp3-HD" in chirp), (std, False)):
+        ac: Dict[str, Any] = {"audioEncoding": "LINEAR16", "speakingRate": max(0.75, min(1.25, dsp["rate"]))}
+        if not is_chirp:
+            ac["pitch"] = max(-8.0, min(8.0, dsp["pitchSemitones"] * 0.5))
+        body = {"input": {"text": text}, "voice": {"languageCode": "te-IN", "name": vname}, "audioConfig": ac}
+        try:
+            raw, _ = _http_json(url, body, {}, timeout=45)
+            parsed = json.loads(raw.decode("utf-8"))
+            out_path.write_bytes(base64.b64decode(parsed["audioContent"]))
+            return f"google:{vname}"
+        except Exception:
+            continue
+    raise RuntimeError("Google Cloud TTS failed for both Chirp 3 HD and Standard voices.")
 
 
 def _synth_espeak(text: str, voice: Dict[str, Any], dsp: Dict[str, float], out_path: Path) -> bool:
@@ -361,13 +386,21 @@ def _synth_espeak(text: str, voice: Dict[str, Any], dsp: Dict[str, float], out_p
     return res.returncode == 0 and out_path.exists() and out_path.stat().st_size > 200
 
 
-def apply_ffmpeg_dsp(in_path: Path, out_path: Path, dsp: Dict[str, float], flow_mode: bool = True, skip_pitch: bool = False) -> None:
+def apply_ffmpeg_dsp(in_path: Path, out_path: Path, dsp: Dict[str, float], flow_mode: bool = True, skip_pitch: bool = False, human_mode: bool = True) -> None:
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         shutil.copyfile(in_path, out_path)
         return
 
     sr = 24000
+    # In 100% Human Studio Mode, DO NOT apply artificial pitch-warp, distortion, tremolo, or harsh silence chopping!
+    if human_mode:
+        cmd = [ffmpeg, "-y", "-i", str(in_path), "-ar", str(sr), "-ac", "1", "-af", "aresample=24000", str(out_path)]
+        subprocess.run(cmd, capture_output=True, text=True, timeout=45)
+        if not out_path.exists() or out_path.stat().st_size < 200:
+            shutil.copyfile(in_path, out_path)
+        return
+
     filters: List[str] = []
 
     if not skip_pitch and abs(dsp["pitchSemitones"]) > 0.25:
@@ -415,6 +448,7 @@ def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, A
     dialect_id = str(payload.get("dialect") or "coastal_andhra")
     intensity = float(payload.get("intensity", 0.85))
     flow_mode = bool(payload.get("flowMode", True))
+    human_mode = bool(payload.get("humanMode", True))
     overrides = payload.get("overrides") or {}
     if "pauseMs" in payload and payload["pauseMs"] is not None:
         overrides = {**overrides, "pauseMs": payload["pauseMs"]}
@@ -428,6 +462,7 @@ def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, A
     keys = payload.get("apiKeys") or {}
     sarvam_key = keys.get("sarvam") or os.environ.get("SARVAM_API_KEY", "")
     gemini_key = keys.get("gemini") or os.environ.get("GEMINI_API_KEY", "")
+    google_key = keys.get("google") or os.environ.get("GOOGLE_TTS_API_KEY", "")
     requested = str(payload.get("provider") or "auto")
 
     with tempfile.TemporaryDirectory(prefix="mik_tts_") as tmpdir:
@@ -439,13 +474,15 @@ def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, A
 
         if requested in ("auto", "sarvam") and sarvam_key:
             raw_audio = tmp / "raw.wav"
-            _synth_sarvam(text, voice, dsp, sarvam_key, raw_audio)
-            engine_used = "sarvam-bulbul-v2"
+            engine_used = _synth_sarvam(text, voice, mod, dsp, sarvam_key, raw_audio)
             skip_pitch = True
         elif requested in ("auto", "gemini") and gemini_key:
             raw_audio = tmp / "raw.wav"
-            _synth_gemini(text, voice, mod, dialect, flow_mode, dsp["pauseMs"], gemini_key, raw_audio)
-            engine_used = "gemini-2.5-flash-tts"
+            engine_used = _synth_gemini(text, voice, mod, dialect, flow_mode, dsp["pauseMs"], gemini_key, raw_audio)
+            skip_pitch = True
+        elif requested in ("auto", "google") and google_key:
+            raw_audio = tmp / "raw.wav"
+            engine_used = _synth_google_cloud(text, voice, dsp, google_key, raw_audio)
             skip_pitch = True
         elif requested in ("auto", "edge-tts"):
             raw_audio = tmp / "raw.mp3"
@@ -455,7 +492,7 @@ def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, A
         if not engine_used and requested in ("auto", "google-web", "google-telugu"):
             raw_audio = tmp / "raw_gtts.mp3"
             if _synth_google_translate_tts(text, raw_audio):
-                engine_used = "google-telugu-tts"
+                engine_used = "google-translate-preview"
 
         if not engine_used:
             raw_audio = tmp / "raw.wav"
@@ -464,11 +501,19 @@ def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, A
 
         if not engine_used:
             raise RuntimeError(
-                "No server-side Telugu TTS engine available yet. Install 'edge-tts' (pip install edge-tts), "
-                "'espeak-ng', or configure a Sarvam AI / Gemini API key in Providers."
+                "No server-side Telugu TTS engine available yet. Add a Gemini 2.5 TTS, Sarvam AI Bulbul v3, "
+                "or Google Cloud Chirp 3 HD key in Providers for 100% human Andhra Telugu, or install 'edge-tts'."
             )
 
-        apply_ffmpeg_dsp(raw_audio, out_wav, dsp, flow_mode=flow_mode, skip_pitch=skip_pitch)
+        is_real_human = any(p in engine_used for p in ("sarvam", "gemini", "google:", "azure", "elevenlabs", "edge-tts"))
+        apply_ffmpeg_dsp(
+            raw_audio,
+            out_wav,
+            dsp,
+            flow_mode=flow_mode,
+            skip_pitch=skip_pitch or is_real_human,
+            human_mode=human_mode or is_real_human,
+        )
         return out_wav.read_bytes(), engine_used, dsp
 
 

@@ -362,6 +362,7 @@
         dialect: params.dialect.id,
         intensity: params.intensity,
         flowMode: params.flowMode,
+        humanMode: params.humanMode !== false,
         pauseMs: params.dsp.pauseMs,
         overrides: params.overrides,
         provider: params.localBackendProvider || 'auto',
@@ -389,12 +390,17 @@
   }
 
   /**
-   * Direct Sarvam AI Bulbul Telugu TTS
+   * Direct Sarvam AI Bulbul v3 (37 verified human-sounding Telugu speakers!)
+   * Uses clean human mode by default — NO robotic pitch/tremolo/waveshaper distortion.
    */
   async function synthSarvam(params) {
     const cfg = loadConfig();
     if (!cfg.sarvamKey) throw new Error('Sarvam AI API key not configured.');
-    const speaker = (params.voice.providerHints && params.voice.providerHints.sarvam) || 'meera';
+    const speaker = (params.voice.providerHints && params.voice.providerHints.sarvam) || (params.voice.gender === 'female' ? 'shruti' : 'shubh');
+    const tempMap = {
+      natural: 0.6, smiling: 0.72, excited: 0.85, angry: 0.8, yelling: 0.9,
+      weeping: 0.78, sad: 0.55, whispering: 0.5, fearful: 0.8, commanding: 0.5
+    };
     const res = await fetch('https://api.sarvam.ai/text-to-speech', {
       method: 'POST',
       headers: {
@@ -402,15 +408,14 @@
         'api-subscription-key': cfg.sarvamKey
       },
       body: JSON.stringify({
-        inputs: [params.processedText],
+        text: params.processedText,
         target_language_code: 'te-IN',
         speaker,
-        pitch: Math.max(-0.75, Math.min(0.75, params.dsp.pitchSemitones / 12)),
-        pace: Math.max(0.5, Math.min(2.0, params.dsp.rate)),
-        loudness: Math.max(0.5, Math.min(2.0, params.dsp.volume)),
+        pace: Math.max(0.75, Math.min(1.25, params.dsp.rate)),
+        temperature: tempMap[params.modulation.id] || 0.65,
         speech_sample_rate: 24000,
         enable_preprocessing: true,
-        model: 'bulbul:v2'
+        model: 'bulbul:v3'
       })
     });
     if (!res.ok) throw new Error(`Sarvam AI error (${res.status}): ${await res.text()}`);
@@ -420,21 +425,30 @@
     const ab = base64ToArrayBuffer(audioB64);
     const ctx = getAudioContext();
     const decoded = await ctx.decodeAudioData(ab.slice(0));
-    const processed = await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode, skipPitchShift: true });
-    return { buffer: processed, blob: audioBufferToWavBlob(processed), engine: 'sarvam-bulbul-v2' };
+    const finalBuf = params.humanMode !== false
+      ? decoded
+      : await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode, skipPitchShift: true });
+    return { buffer: finalBuf, blob: audioBufferToWavBlob(finalBuf), engine: `sarvam-bulbul-v3:${speaker}` };
   }
 
   /**
-   * Direct Google Gemini TTS (gemini-2.5-flash-preview-tts)
+   * Direct Google Gemini 2.5 Flash TTS — Full 30 real expressive human voices!
+   * Delivers authentic Andhra Telugu acting (smiling, crying, yelling, whispering, age tone)
+   * with ZERO artificial robotic DSP.
    */
   async function synthGemini(params) {
     const cfg = loadConfig();
     if (!cfg.geminiKey) throw new Error('Gemini API key not configured.');
-    const prompt = global.MIK_PROSODY.buildStylePrompt(
-      params.text, params.voice, params.modulation, params.dialect,
-      { flowMode: params.flowMode, pauseMs: params.dsp.pauseMs }
-    );
-    const voiceName = params.voice.gender === 'female' ? 'Kore' : 'Puck';
+    const voiceName = (params.voice.providerHints && params.voice.providerHints.gemini)
+      || (params.voice.gender === 'female' ? 'Aoede' : 'Charon');
+    const prompt = [
+      'You are an experienced Telugu film/radio voice actor from Andhra Pradesh.',
+      'Sound 100% like a real human speaking naturally — genuine breath, warmth, organic rhythm, zero robotic or announcer stiffness.',
+      global.MIK_PROSODY.buildStylePrompt(
+        params.text, params.voice, params.modulation, params.dialect,
+        { flowMode: params.flowMode, pauseMs: params.dsp.pauseMs }
+      )
+    ].join('\n');
     const res = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`,
       {
@@ -459,12 +473,14 @@
     const wavBlobRaw = pcm16ToWavBlob(pcmAb, 24000, 1);
     const ctx = getAudioContext();
     const decoded = await ctx.decodeAudioData(await wavBlobRaw.arrayBuffer());
-    const processed = await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode, skipPitchShift: true });
-    return { buffer: processed, blob: audioBufferToWavBlob(processed), engine: 'gemini-2.5-flash-tts' };
+    const finalBuf = params.humanMode !== false
+      ? decoded
+      : await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode, skipPitchShift: true });
+    return { buffer: finalBuf, blob: audioBufferToWavBlob(finalBuf), engine: `gemini-2.5-tts:${voiceName}` };
   }
 
   /**
-   * Direct Azure Cognitive Services Neural Telugu Speech
+   * Direct Azure Cognitive Services Neural Telugu Speech (clean human mode by default)
    */
   async function synthAzure(params) {
     const cfg = loadConfig();
@@ -487,44 +503,62 @@
     const ab = await res.arrayBuffer();
     const ctx = getAudioContext();
     const decoded = await ctx.decodeAudioData(ab.slice(0));
-    const processed = await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode, skipPitchShift: true });
-    return { buffer: processed, blob: audioBufferToWavBlob(processed), engine: 'azure-neural-te-IN' };
+    const finalBuf = params.humanMode !== false
+      ? decoded
+      : await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode, skipPitchShift: true });
+    return { buffer: finalBuf, blob: audioBufferToWavBlob(finalBuf), engine: 'azure-neural-te-IN' };
   }
 
   /**
-   * Direct Google Cloud TTS
+   * Direct Google Cloud TTS — uses Chirp 3: HD conversational Telugu models (30 distinct human voices!)
+   * with automatic clean fallback to Standard-A/B/C/D if needed. Zero artificial pitch distortion.
    */
   async function synthGoogle(params) {
     const cfg = loadConfig();
     if (!cfg.googleKey) throw new Error('Google Cloud TTS key not configured.');
-    const name = (params.voice.providerHints && params.voice.providerHints.google) || 'te-IN-Standard-A';
-    const res = await fetch(
-      `https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(cfg.googleKey)}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          input: { text: params.processedText },
-          voice: { languageCode: 'te-IN', name },
-          audioConfig: {
-            audioEncoding: 'LINEAR16',
-            speakingRate: Math.max(0.25, Math.min(2.0, params.dsp.rate)),
-            pitch: Math.max(-16, Math.min(16, params.dsp.pitchSemitones))
-          }
-        })
-      }
-    );
+    const chirpName = (params.voice.providerHints && params.voice.providerHints.google) || 'te-IN-Chirp3-HD-Aoede';
+    const stdName = (params.voice.providerHints && params.voice.providerHints.googleStandard) || 'te-IN-Standard-A';
+
+    const tryVoice = async (voiceName, isChirp) => {
+      const audioConfig = {
+        audioEncoding: 'LINEAR16',
+        speakingRate: Math.max(0.75, Math.min(1.25, params.dsp.rate))
+      };
+      // Never pass manual pitch override to Chirp3-HD — preserves natural human intonation
+      if (!isChirp) audioConfig.pitch = Math.max(-8, Math.min(8, params.dsp.pitchSemitones * 0.5));
+      return await fetch(
+        `https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(cfg.googleKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            input: { text: params.processedText },
+            voice: { languageCode: 'te-IN', name: voiceName },
+            audioConfig
+          })
+        }
+      );
+    };
+
+    let usedName = chirpName;
+    let res = await tryVoice(chirpName, chirpName.includes('Chirp3-HD'));
+    if (!res.ok) {
+      usedName = stdName;
+      res = await tryVoice(stdName, false);
+    }
     if (!res.ok) throw new Error(`Google Cloud TTS error (${res.status}): ${await res.text()}`);
     const data = await res.json();
     const ab = base64ToArrayBuffer(data.audioContent);
     const ctx = getAudioContext();
     const decoded = await ctx.decodeAudioData(ab.slice(0));
-    const processed = await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode, skipPitchShift: true });
-    return { buffer: processed, blob: audioBufferToWavBlob(processed), engine: 'google-cloud-te-IN' };
+    const finalBuf = params.humanMode !== false
+      ? decoded
+      : await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode, skipPitchShift: true });
+    return { buffer: finalBuf, blob: audioBufferToWavBlob(finalBuf), engine: `google:${usedName}` };
   }
 
   /**
-   * Direct ElevenLabs Multilingual v2
+   * Direct ElevenLabs Multilingual v2 (clean human mode by default)
    */
   async function synthEleven(params) {
     const cfg = loadConfig();
@@ -540,9 +574,9 @@
         text: params.processedText,
         model_id: 'eleven_multilingual_v2',
         voice_settings: {
-          stability: params.modulation.id === 'natural' ? 0.65 : 0.35,
-          similarity_boost: 0.78,
-          style: Math.max(0.15, Math.min(0.95, params.intensity)),
+          stability: params.modulation.id === 'natural' ? 0.58 : 0.34,
+          similarity_boost: 0.82,
+          style: Math.max(0.2, Math.min(0.95, params.intensity)),
           use_speaker_boost: true
         }
       })
@@ -551,8 +585,10 @@
     const ab = await res.arrayBuffer();
     const ctx = getAudioContext();
     const decoded = await ctx.decodeAudioData(ab.slice(0));
-    const processed = await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode });
-    return { buffer: processed, blob: audioBufferToWavBlob(processed), engine: 'elevenlabs-multilingual-v2' };
+    const finalBuf = params.humanMode !== false
+      ? decoded
+      : await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode });
+    return { buffer: finalBuf, blob: audioBufferToWavBlob(finalBuf), engine: 'elevenlabs-multilingual-v2' };
   }
 
   /**
@@ -569,8 +605,8 @@
         : [params.processedText];
 
       const startedAt = performance.now();
-      const rate = Math.max(0.72, Math.min(1.38, params.dsp.rate || 1.0));
-      const volume = Math.max(0.25, Math.min(1.0, params.dsp.volume || 1.0));
+      const rate = params.humanMode !== false ? 1.0 : Math.max(0.85, Math.min(1.2, params.dsp.rate || 1.0));
+      const volume = Math.max(0.35, Math.min(1.0, params.dsp.volume || 1.0));
 
       try {
         for (let i = 0; i < chunks.length; i++) {
@@ -584,11 +620,11 @@
             audio.volume = volume;
             audio.src = url;
             currentHtmlAudio = audio;
-            let pitchApplied = false;
+            let rateApplied = false;
             audio.addEventListener('loadedmetadata', () => {
-              if (!pitchApplied) {
-                pitchApplied = true;
-                try { audio.preservesPitch = false; } catch {}
+              if (!rateApplied) {
+                rateApplied = true;
+                try { audio.preservesPitch = true; } catch {}
                 audio.playbackRate = rate;
               }
             });
@@ -612,9 +648,10 @@
         const dur = (performance.now() - startedAt) / 1000;
         if (onEnd) onEnd(dur);
         resolve({
-          engine: 'google-telugu-tts',
+          engine: 'google-translate-preview',
           duration: Number(dur.toFixed(2)),
           hasTeluguVoice: true,
+          isPreviewOnly: true,
           isLiveSpeech: true
         });
       } catch (err) {

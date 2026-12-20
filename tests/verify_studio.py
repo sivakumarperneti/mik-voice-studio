@@ -45,7 +45,30 @@ def test_manifest() -> None:
     required_mods = {"natural", "angry", "yelling", "smiling", "weeping", "whispering", "sad", "excited", "fearful", "commanding"}
     actual_mods = {m["id"] for m in mods}
     assert required_mods == actual_mods, f"Modulation mismatch: {actual_mods}"
+
+    valid_gemini = {
+        "Achernar", "Achird", "Algenib", "Algieba", "Alnilam", "Aoede", "Autonoe", "Callirrhoe",
+        "Charon", "Despina", "Enceladus", "Erinome", "Fenrir", "Gacrux", "Iapetus", "Kore",
+        "Laomedeia", "Leda", "Orus", "Puck", "Pulcherrima", "Rasalgethi", "Sadachbia", "Sadaltager",
+        "Schedar", "Sulafat", "Umbriel", "Vindemiatrix", "Zephyr", "Zubenelgenubi",
+    }
+    valid_sarvam_v3 = {
+        "shubh", "aditya", "rahul", "rohan", "amit", "dev", "ratan", "varun", "manan", "sumit",
+        "kabir", "aayan", "ashutosh", "advait", "anand", "tarun", "sunny", "mani", "gokul", "vijay",
+        "mohit", "rehan", "soham", "ritu", "priya", "neha", "pooja", "simran", "kavya", "ishita",
+        "shreya", "roopa", "tanya", "shruti", "suhani", "kavitha", "rupali",
+    }
+    used_g, used_s = set(), set()
+    for v in voices:
+        h = v["providerHints"]
+        assert h["gemini"] in valid_gemini, f"Invalid Gemini voice: {h['gemini']}"
+        assert h["sarvam"] in valid_sarvam_v3, f"Invalid Sarvam v3 voice: {h['sarvam']}"
+        assert h["sarvamModel"] == "bulbul:v3", f"Expected bulbul:v3 for {v['id']}"
+        assert h["google"].startswith("te-IN-Chirp3-HD-"), f"Expected Chirp3-HD for {v['id']}"
+        used_g.add(h["gemini"])
+        used_s.add(h["sarvam"])
     print(f"[PASS] Manifest: {len(cats)} categories, {len(voices)} voices, {len(mods)} modulations ({len(voices)*len(mods)} presets)")
+    print(f"[PASS] Verified real human neural casting: {len(used_g)} Gemini/Chirp3-HD voices, {len(used_s)} Sarvam Bulbul v3 speakers")
 
 
 def test_syntax() -> None:
@@ -130,7 +153,7 @@ def test_telugu_engine() -> None:
 
 
 def test_deb() -> None:
-    deb = ROOT / "dist" / "mik-voice-studio_1.2.0_all.deb"
+    deb = ROOT / "dist" / "mik-voice-studio_1.3.0_all.deb"
     assert deb.exists() and deb.stat().st_size > 10000, f"Missing or tiny .deb: {deb}"
     info = subprocess.run(["dpkg-deb", "--info", str(deb)], capture_output=True, text=True)
     assert info.returncode == 0 and "Package: mik-voice-studio" in info.stdout

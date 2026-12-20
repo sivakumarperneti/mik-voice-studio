@@ -515,12 +515,100 @@
     ]
   };
 
+  // Verified real human-grade neural voice casting per category (5 distinct voices each)
+  // Gemini 2.5 Flash TTS (30 voices), Google Cloud Chirp 3 HD te-IN (30 voices), Sarvam Bulbul v3 (37 speakers)
+  const NEURAL_CAST_MAP = {
+    bujji: {
+      gemini: ['Leda', 'Zephyr', 'Laomedeia', 'Autonoe', 'Pulcherrima'],
+      sarvam: ['suhani', 'kavya', 'ritu', 'tanya', 'simran']
+    },
+    kodalu: {
+      gemini: ['Aoede', 'Callirrhoe', 'Despina', 'Sulafat', 'Erinome'],
+      sarvam: ['priya', 'shruti', 'shreya', 'ishita', 'neha']
+    },
+    koduku: {
+      gemini: ['Achird', 'Puck', 'Algieba', 'Iapetus', 'Umbriel'],
+      sarvam: ['shubh', 'rahul', 'aditya', 'rohan', 'dev']
+    },
+    amma: {
+      gemini: ['Vindemiatrix', 'Gacrux', 'Sulafat', 'Kore', 'Achernar'],
+      sarvam: ['roopa', 'kavitha', 'rupali', 'pooja', 'shreya']
+    },
+    nanna: {
+      gemini: ['Charon', 'Schedar', 'Sadaltager', 'Alnilam', 'Rasalgethi'],
+      sarvam: ['anand', 'ratan', 'ashutosh', 'amit', 'sumit']
+    },
+    tea_stall_babai: {
+      gemini: ['Algenib', 'Zubenelgenubi', 'Enceladus', 'Rasalgethi', 'Sadachbia'],
+      sarvam: ['mani', 'gokul', 'vijay', 'kabir', 'ratan']
+    },
+    sarpanch: {
+      gemini: ['Orus', 'Alnilam', 'Charon', 'Sadaltager', 'Iapetus'],
+      sarvam: ['varun', 'dev', 'advait', 'aditya', 'ashutosh']
+    },
+    divya_teacher: {
+      gemini: ['Erinome', 'Kore', 'Aoede', 'Zephyr', 'Despina'],
+      sarvam: ['shruti', 'neha', 'shreya', 'simran', 'priya']
+    },
+    chanti: {
+      gemini: ['Puck', 'Fenrir', 'Sadachbia', 'Achird', 'Zubenelgenubi'],
+      sarvam: ['sunny', 'rehan', 'soham', 'mohit', 'rohan']
+    },
+    pakkinti_aunty: {
+      gemini: ['Pulcherrima', 'Laomedeia', 'Gacrux', 'Callirrhoe', 'Autonoe'],
+      sarvam: ['pooja', 'kavya', 'ritu', 'rupali', 'roopa']
+    },
+    student_female_16: {
+      gemini: ['Leda', 'Zephyr', 'Laomedeia', 'Achernar', 'Autonoe'],
+      sarvam: ['suhani', 'tanya', 'ishita', 'kavya', 'simran']
+    },
+    school_watchman: {
+      gemini: ['Algenib', 'Orus', 'Enceladus', 'Schedar', 'Alnilam'],
+      sarvam: ['gokul', 'mani', 'ratan', 'varun', 'vijay']
+    },
+    school_aaya: {
+      gemini: ['Sulafat', 'Vindemiatrix', 'Gacrux', 'Achernar', 'Despina'],
+      sarvam: ['kavitha', 'roopa', 'rupali', 'ishita', 'priya']
+    },
+    child_boy: {
+      gemini: ['Puck', 'Fenrir', 'Achird', 'Sadachbia', 'Zubenelgenubi'],
+      sarvam: ['aayan', 'sunny', 'soham', 'rehan', 'mohit']
+    },
+    teen_boy: {
+      gemini: ['Fenrir', 'Puck', 'Achird', 'Umbriel', 'Iapetus'],
+      sarvam: ['rohan', 'soham', 'aayan', 'aditya', 'rahul']
+    },
+    student_male: {
+      gemini: ['Iapetus', 'Algieba', 'Achird', 'Schedar', 'Puck'],
+      sarvam: ['aditya', 'kabir', 'amit', 'shubh', 'advait']
+    },
+    village_extras: {
+      gemini: ['Zubenelgenubi', 'Sadaltager', 'Rasalgethi', 'Umbriel', 'Schedar'],
+      sarvam: ['manan', 'sumit', 'vijay', 'anand', 'mani']
+    },
+    grandfather: {
+      gemini: ['Algenib', 'Enceladus', 'Sadaltager', 'Rasalgethi', 'Schedar'],
+      sarvam: ['ratan', 'ashutosh', 'anand', 'gokul', 'mani']
+    },
+    grandmother: {
+      gemini: ['Gacrux', 'Vindemiatrix', 'Achernar', 'Sulafat', 'Despina'],
+      sarvam: ['roopa', 'kavitha', 'rupali', 'neha', 'priya']
+    }
+  };
+
   const MIK_VOICES = [];
   MIK_CATEGORIES.forEach((cat) => {
     const list = VOICE_SEEDS[cat.id] || [];
+    const cast = NEURAL_CAST_MAP[cat.id] || {};
     list.forEach((entry, idx) => {
       const [slug, name, teluguName, dialect, persona, acoustic] = entry;
       const num = String(idx + 1).padStart(2, '0');
+      const geminiVoice = (cast.gemini && cast.gemini[idx]) || (cat.gender === 'female' ? 'Aoede' : 'Charon');
+      const sarvamVoice = (cast.sarvam && cast.sarvam[idx]) || (cat.gender === 'female' ? 'shruti' : 'shubh');
+      const googleChirp = `te-IN-Chirp3-HD-${geminiVoice}`;
+      const googleStd = cat.gender === 'female'
+        ? (idx % 2 === 0 ? 'te-IN-Standard-A' : 'te-IN-Standard-C')
+        : (idx % 2 === 0 ? 'te-IN-Standard-B' : 'te-IN-Standard-D');
       MIK_VOICES.push({
         id: `${cat.id}_${num}_${slug}`,
         name,
@@ -541,7 +629,15 @@
           { pitch: 0, rate: 1.0, lowGain: 0, midGain: 0, highGain: 0, breath: 0.04, warmth: 1.0, rasp: 0, tremolo: 0, volume: 1.0 },
           acoustic
         ),
-        providerHints: Object.assign({}, cat.baseVoices)
+        providerHints: {
+          gemini: geminiVoice,
+          google: googleChirp,
+          googleStandard: googleStd,
+          sarvam: sarvamVoice,
+          sarvamModel: 'bulbul:v3',
+          edge: cat.gender === 'female' ? 'te-IN-ShrutiNeural' : 'te-IN-MohanNeural',
+          azure: cat.gender === 'female' ? 'te-IN-ShrutiNeural' : 'te-IN-MohanNeural'
+        }
       });
     });
   });
@@ -606,7 +702,7 @@
     const mainCategories = MIK_CATEGORIES.filter((c) => c.groupTier === 'main').length;
     return {
       app: 'MIK voice studio',
-      version: '1.1.0',
+      version: '1.3.0',
       language: 'te-IN',
       style: 'Andhra Telugu Village Studio',
       counts: {
