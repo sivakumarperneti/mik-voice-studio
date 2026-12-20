@@ -173,7 +173,7 @@ def test_telugu_engine() -> None:
 
 
 def test_deb() -> None:
-    deb = ROOT / "dist" / "mik-voice-studio_2.1.0_all.deb"
+    deb = ROOT / "dist" / "mik-voice-studio_2.2.0_all.deb"
     assert deb.exists() and deb.stat().st_size > 10000, f"Missing or tiny .deb: {deb}"
     info = subprocess.run(["dpkg-deb", "--info", str(deb)], capture_output=True, text=True)
     assert info.returncode == 0 and "Package: mik-voice-studio" in info.stdout

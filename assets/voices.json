@@ -1,6 +1,6 @@
 {
   "app": "MIK voice studio",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "language": "te-IN",
   "style": "Andhra Telugu Village Studio",
   "counts": {
@@ -696,15 +696,15 @@
       "sampleDialogue": "అమ్మా, నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు! నాన్నమ్మకు కూడా చూపించాలి.",
       "sampleTinglish": "Ammaa, naaku eeroju schoollo Divya teacher bahumathi ichaaru! Naannammaku kooda choopinchaali.",
       "ageSculpt": {
-        "pitchRatio": 1.36,
-        "vocalTractScale": 1.35,
-        "highpassHz": 260,
+        "pitchRatio": 1.18,
+        "vocalTractScale": 1.18,
+        "highpassHz": 165,
         "formant": "child",
-        "tempo": 1.08,
-        "lowDb": -6,
-        "midDb": 2,
-        "highDb": 3.5,
-        "targetF0": "310–375 Hz (8–10 yr kid)"
+        "tempo": 1.05,
+        "lowDb": -3,
+        "midDb": 1,
+        "highDb": 2,
+        "targetF0": "260–310 Hz (8–10 yr kid)"
       },
       "acoustic": {
         "pitch": 6.1,
@@ -746,15 +746,15 @@
       "sampleDialogue": "అమ్మా, నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు! నాన్నమ్మకు కూడా చూపించాలి.",
       "sampleTinglish": "Ammaa, naaku eeroju schoollo Divya teacher bahumathi ichaaru! Naannammaku kooda choopinchaali.",
       "ageSculpt": {
-        "pitchRatio": 1.401,
-        "vocalTractScale": 1.35,
-        "highpassHz": 260,
+        "pitchRatio": 1.215,
+        "vocalTractScale": 1.18,
+        "highpassHz": 165,
         "formant": "child",
-        "tempo": 1.08,
-        "lowDb": -6,
-        "midDb": 2,
-        "highDb": 3.5,
-        "targetF0": "310–375 Hz (8–10 yr kid)"
+        "tempo": 1.05,
+        "lowDb": -3,
+        "midDb": 1,
+        "highDb": 2,
+        "targetF0": "260–310 Hz (8–10 yr kid)"
       },
       "acoustic": {
         "pitch": 6.6,
@@ -796,15 +796,15 @@
       "sampleDialogue": "అమ్మా, నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు! నాన్నమ్మకు కూడా చూపించాలి.",
       "sampleTinglish": "Ammaa, naaku eeroju schoollo Divya teacher bahumathi ichaaru! Naannammaku kooda choopinchaali.",
       "ageSculpt": {
-        "pitchRatio": 1.319,
-        "vocalTractScale": 1.35,
-        "highpassHz": 260,
+        "pitchRatio": 1.145,
+        "vocalTractScale": 1.18,
+        "highpassHz": 165,
         "formant": "child",
-        "tempo": 1.08,
-        "lowDb": -6,
-        "midDb": 2,
-        "highDb": 3.5,
-        "targetF0": "310–375 Hz (8–10 yr kid)"
+        "tempo": 1.05,
+        "lowDb": -3,
+        "midDb": 1,
+        "highDb": 2,
+        "targetF0": "260–310 Hz (8–10 yr kid)"
       },
       "acoustic": {
         "pitch": 5.5,
@@ -846,15 +846,15 @@
       "sampleDialogue": "అమ్మా, నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు! నాన్నమ్మకు కూడా చూపించాలి.",
       "sampleTinglish": "Ammaa, naaku eeroju schoollo Divya teacher bahumathi ichaaru! Naannammaku kooda choopinchaali.",
       "ageSculpt": {
-        "pitchRatio": 1.38,
-        "vocalTractScale": 1.35,
-        "highpassHz": 260,
+        "pitchRatio": 1.198,
+        "vocalTractScale": 1.18,
+        "highpassHz": 165,
         "formant": "child",
-        "tempo": 1.08,
-        "lowDb": -6,
-        "midDb": 2,
-        "highDb": 3.5,
-        "targetF0": "310–375 Hz (8–10 yr kid)"
+        "tempo": 1.05,
+        "lowDb": -3,
+        "midDb": 1,
+        "highDb": 2,
+        "targetF0": "260–310 Hz (8–10 yr kid)"
       },
       "acoustic": {
         "pitch": 5.1,
@@ -896,15 +896,15 @@
       "sampleDialogue": "అమ్మా, నాకు ఈరోజు స్కూల్లో దివ్య టీచర్ బహుమతి ఇచ్చారు! నాన్నమ్మకు కూడా చూపించాలి.",
       "sampleTinglish": "Ammaa, naaku eeroju schoollo Divya teacher bahumathi ichaaru! Naannammaku kooda choopinchaali.",
       "ageSculpt": {
-        "pitchRatio": 1.333,
-        "vocalTractScale": 1.35,
-        "highpassHz": 260,
+        "pitchRatio": 1.156,
+        "vocalTractScale": 1.18,
+        "highpassHz": 165,
         "formant": "child",
-        "tempo": 1.08,
-        "lowDb": -6,
-        "midDb": 2,
-        "highDb": 3.5,
-        "targetF0": "310–375 Hz (8–10 yr kid)"
+        "tempo": 1.05,
+        "lowDb": -3,
+        "midDb": 1,
+        "highDb": 2,
+        "targetF0": "260–310 Hz (8–10 yr kid)"
       },
       "acoustic": {
         "pitch": 4.7,
@@ -950,9 +950,9 @@
         "formant": "preserved",
         "tempo": 1,
         "lowDb": 0,
-        "midDb": 0.5,
-        "highDb": 0.5,
-        "targetF0": "205–240 Hz (25 yr woman)"
+        "midDb": 0,
+        "highDb": 0,
+        "targetF0": "Natural 25 yr woman"
       },
       "acoustic": {
         "pitch": 0.6,
@@ -998,9 +998,9 @@
         "formant": "preserved",
         "tempo": 1,
         "lowDb": 0,
-        "midDb": 0.5,
-        "highDb": 0.5,
-        "targetF0": "205–240 Hz (25 yr woman)"
+        "midDb": 0,
+        "highDb": 0,
+        "targetF0": "Natural 25 yr woman"
       },
       "acoustic": {
         "pitch": 1,
@@ -1046,9 +1046,9 @@
         "formant": "preserved",
         "tempo": 1,
         "lowDb": 0,
-        "midDb": 0.5,
-        "highDb": 0.5,
-        "targetF0": "205–240 Hz (25 yr woman)"
+        "midDb": 0,
+        "highDb": 0,
+        "targetF0": "Natural 25 yr woman"
       },
       "acoustic": {
         "pitch": 0.2,
@@ -1094,9 +1094,9 @@
         "formant": "preserved",
         "tempo": 1,
         "lowDb": 0,
-        "midDb": 0.5,
-        "highDb": 0.5,
-        "targetF0": "205–240 Hz (25 yr woman)"
+        "midDb": 0,
+        "highDb": 0,
+        "targetF0": "Natural 25 yr woman"
       },
       "acoustic": {
         "pitch": 0.8,
@@ -1142,9 +1142,9 @@
         "formant": "preserved",
         "tempo": 1,
         "lowDb": 0,
-        "midDb": 0.5,
-        "highDb": 0.5,
-        "targetF0": "205–240 Hz (25 yr woman)"
+        "midDb": 0,
+        "highDb": 0,
+        "targetF0": "Natural 25 yr woman"
       },
       "acoustic": {
         "pitch": -0.2,
@@ -1189,10 +1189,10 @@
         "pitchRatio": 1,
         "formant": "preserved",
         "tempo": 1,
-        "lowDb": 0.6,
-        "midDb": 0.5,
-        "highDb": 0.2,
-        "targetF0": "115–145 Hz (30 yr man)"
+        "lowDb": 0.4,
+        "midDb": 0,
+        "highDb": 0,
+        "targetF0": "Natural 30 yr man"
       },
       "acoustic": {
         "pitch": -0.3,
@@ -1237,10 +1237,10 @@
         "pitchRatio": 1.03,
         "formant": "preserved",
         "tempo": 1,
-        "lowDb": 0.6,
-        "midDb": 0.5,
-        "highDb": 0.2,
-        "targetF0": "115–145 Hz (30 yr man)"
+        "lowDb": 0.4,
+        "midDb": 0,
+        "highDb": 0,
+        "targetF0": "Natural 30 yr man"
       },
       "acoustic": {
         "pitch": 0.1,
@@ -1285,10 +1285,10 @@
         "pitchRatio": 0.97,
         "formant": "preserved",
         "tempo": 1,
-        "lowDb": 0.6,
-        "midDb": 0.5,
-        "highDb": 0.2,
-        "targetF0": "115–145 Hz (30 yr man)"
+        "lowDb": 0.4,
+        "midDb": 0,
+        "highDb": 0,
+        "targetF0": "Natural 30 yr man"
       },
       "acoustic": {
         "pitch": -1,
@@ -1333,10 +1333,10 @@
         "pitchRatio": 1.015,
         "formant": "preserved",
         "tempo": 1,
-        "lowDb": 0.6,
-        "midDb": 0.5,
-        "highDb": 0.2,
-        "targetF0": "115–145 Hz (30 yr man)"
+        "lowDb": 0.4,
+        "midDb": 0,
+        "highDb": 0,
+        "targetF0": "Natural 30 yr man"
       },
       "acoustic": {
         "pitch": -0.7,
@@ -1381,10 +1381,10 @@
         "pitchRatio": 0.98,
         "formant": "preserved",
         "tempo": 1,
-        "lowDb": 0.6,
-        "midDb": 0.5,
-        "highDb": 0.2,
-        "targetF0": "115–145 Hz (30 yr man)"
+        "lowDb": 0.4,
+        "midDb": 0,
+        "highDb": 0,
+        "targetF0": "Natural 30 yr man"
       },
       "acoustic": {
         "pitch": -1.2,
@@ -1426,13 +1426,13 @@
       "sampleDialogue": "అరేయ్ కొడుకా, పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా! కోడలు వేడిగా ఇడ్లీ చేసింది, తిని వెళ్లు.",
       "sampleTinglish": "Arey kodukaa, poddunne khaali kaduputho bayatiki vellaku raa! Kodalu vedigaa idli chesindi, thini vellu.",
       "ageSculpt": {
-        "pitchRatio": 0.91,
+        "pitchRatio": 0.95,
         "formant": "preserved",
-        "tempo": 0.94,
-        "lowDb": 2,
-        "midDb": 1,
-        "highDb": -0.6,
-        "targetF0": "175–205 Hz (50 yr mother)"
+        "tempo": 0.96,
+        "lowDb": 1.4,
+        "midDb": 0.6,
+        "highDb": -0.4,
+        "targetF0": "Natural 50 yr mother"
       },
       "acoustic": {
         "pitch": -1.3,
@@ -1474,13 +1474,13 @@
       "sampleDialogue": "అరేయ్ కొడుకా, పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా! కోడలు వేడిగా ఇడ్లీ చేసింది, తిని వెళ్లు.",
       "sampleTinglish": "Arey kodukaa, poddunne khaali kaduputho bayatiki vellaku raa! Kodalu vedigaa idli chesindi, thini vellu.",
       "ageSculpt": {
-        "pitchRatio": 0.937,
+        "pitchRatio": 0.978,
         "formant": "preserved",
-        "tempo": 0.94,
-        "lowDb": 2,
-        "midDb": 1,
-        "highDb": -0.6,
-        "targetF0": "175–205 Hz (50 yr mother)"
+        "tempo": 0.96,
+        "lowDb": 1.4,
+        "midDb": 0.6,
+        "highDb": -0.4,
+        "targetF0": "Natural 50 yr mother"
       },
       "acoustic": {
         "pitch": -1,
@@ -1522,13 +1522,13 @@
       "sampleDialogue": "అరేయ్ కొడుకా, పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా! కోడలు వేడిగా ఇడ్లీ చేసింది, తిని వెళ్లు.",
       "sampleTinglish": "Arey kodukaa, poddunne khaali kaduputho bayatiki vellaku raa! Kodalu vedigaa idli chesindi, thini vellu.",
       "ageSculpt": {
-        "pitchRatio": 0.883,
+        "pitchRatio": 0.921,
         "formant": "preserved",
-        "tempo": 0.94,
-        "lowDb": 2,
-        "midDb": 1,
-        "highDb": -0.6,
-        "targetF0": "175–205 Hz (50 yr mother)"
+        "tempo": 0.96,
+        "lowDb": 1.4,
+        "midDb": 0.6,
+        "highDb": -0.4,
+        "targetF0": "Natural 50 yr mother"
       },
       "acoustic": {
         "pitch": -1.7,
@@ -1570,13 +1570,13 @@
       "sampleDialogue": "అరేయ్ కొడుకా, పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా! కోడలు వేడిగా ఇడ్లీ చేసింది, తిని వెళ్లు.",
       "sampleTinglish": "Arey kodukaa, poddunne khaali kaduputho bayatiki vellaku raa! Kodalu vedigaa idli chesindi, thini vellu.",
       "ageSculpt": {
-        "pitchRatio": 0.924,
+        "pitchRatio": 0.964,
         "formant": "preserved",
-        "tempo": 0.94,
-        "lowDb": 2,
-        "midDb": 1,
-        "highDb": -0.6,
-        "targetF0": "175–205 Hz (50 yr mother)"
+        "tempo": 0.96,
+        "lowDb": 1.4,
+        "midDb": 0.6,
+        "highDb": -0.4,
+        "targetF0": "Natural 50 yr mother"
       },
       "acoustic": {
         "pitch": -0.8,
@@ -1618,13 +1618,13 @@
       "sampleDialogue": "అరేయ్ కొడుకా, పొద్దున్నే ఖాళీ కడుపుతో బయటికి వెళ్లకు రా! కోడలు వేడిగా ఇడ్లీ చేసింది, తిని వెళ్లు.",
       "sampleTinglish": "Arey kodukaa, poddunne khaali kaduputho bayatiki vellaku raa! Kodalu vedigaa idli chesindi, thini vellu.",
       "ageSculpt": {
-        "pitchRatio": 0.892,
+        "pitchRatio": 0.931,
         "formant": "preserved",
-        "tempo": 0.94,
-        "lowDb": 2,
-        "midDb": 1,
-        "highDb": -0.6,
-        "targetF0": "175–205 Hz (50 yr mother)"
+        "tempo": 0.96,
+        "lowDb": 1.4,
+        "midDb": 0.6,
+        "highDb": -0.4,
+        "targetF0": "Natural 50 yr mother"
       },
       "acoustic": {
         "pitch": -1.9,
@@ -1666,13 +1666,13 @@
       "sampleDialogue": "చూడు నాన్నా, ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది. జాగ్రత్తగా మాట్లాడు.",
       "sampleTinglish": "Choodu naannaa, oorilo andaritho manchigaa untene mana kutumbaaniki gauravam nilabaduthundi. Jaagratthagaa maatlaadu.",
       "ageSculpt": {
-        "pitchRatio": 0.91,
+        "pitchRatio": 0.95,
         "formant": "preserved",
-        "tempo": 0.94,
-        "lowDb": 2.4,
-        "midDb": 1,
-        "highDb": -0.6,
-        "targetF0": "96–125 Hz (55 yr father)"
+        "tempo": 0.95,
+        "lowDb": 1.8,
+        "midDb": 0.6,
+        "highDb": -0.4,
+        "targetF0": "Natural 55 yr father"
       },
       "acoustic": {
         "pitch": -2.2,
@@ -1714,13 +1714,13 @@
       "sampleDialogue": "చూడు నాన్నా, ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది. జాగ్రత్తగా మాట్లాడు.",
       "sampleTinglish": "Choodu naannaa, oorilo andaritho manchigaa untene mana kutumbaaniki gauravam nilabaduthundi. Jaagratthagaa maatlaadu.",
       "ageSculpt": {
-        "pitchRatio": 0.937,
+        "pitchRatio": 0.978,
         "formant": "preserved",
-        "tempo": 0.94,
-        "lowDb": 2.4,
-        "midDb": 1,
-        "highDb": -0.6,
-        "targetF0": "96–125 Hz (55 yr father)"
+        "tempo": 0.95,
+        "lowDb": 1.8,
+        "midDb": 0.6,
+        "highDb": -0.4,
+        "targetF0": "Natural 55 yr father"
       },
       "acoustic": {
         "pitch": -1.7,
@@ -1762,13 +1762,13 @@
       "sampleDialogue": "చూడు నాన్నా, ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది. జాగ్రత్తగా మాట్లాడు.",
       "sampleTinglish": "Choodu naannaa, oorilo andaritho manchigaa untene mana kutumbaaniki gauravam nilabaduthundi. Jaagratthagaa maatlaadu.",
       "ageSculpt": {
-        "pitchRatio": 0.883,
+        "pitchRatio": 0.921,
         "formant": "preserved",
-        "tempo": 0.94,
-        "lowDb": 2.4,
-        "midDb": 1,
-        "highDb": -0.6,
-        "targetF0": "96–125 Hz (55 yr father)"
+        "tempo": 0.95,
+        "lowDb": 1.8,
+        "midDb": 0.6,
+        "highDb": -0.4,
+        "targetF0": "Natural 55 yr father"
       },
       "acoustic": {
         "pitch": -2.8,
@@ -1810,13 +1810,13 @@
       "sampleDialogue": "చూడు నాన్నా, ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది. జాగ్రత్తగా మాట్లాడు.",
       "sampleTinglish": "Choodu naannaa, oorilo andaritho manchigaa untene mana kutumbaaniki gauravam nilabaduthundi. Jaagratthagaa maatlaadu.",
       "ageSculpt": {
-        "pitchRatio": 0.924,
+        "pitchRatio": 0.964,
         "formant": "preserved",
-        "tempo": 0.94,
-        "lowDb": 2.4,
-        "midDb": 1,
-        "highDb": -0.6,
-        "targetF0": "96–125 Hz (55 yr father)"
+        "tempo": 0.95,
+        "lowDb": 1.8,
+        "midDb": 0.6,
+        "highDb": -0.4,
+        "targetF0": "Natural 55 yr father"
       },
       "acoustic": {
         "pitch": -2,
@@ -1858,13 +1858,13 @@
       "sampleDialogue": "చూడు నాన్నా, ఊరిలో అందరితో మంచిగా ఉంటేనే మన కుటుంబానికి గౌరవం నిలబడుతుంది. జాగ్రత్తగా మాట్లాడు.",
       "sampleTinglish": "Choodu naannaa, oorilo andaritho manchigaa untene mana kutumbaaniki gauravam nilabaduthundi. Jaagratthagaa maatlaadu.",
       "ageSculpt": {
-        "pitchRatio": 0.892,
+        "pitchRatio": 0.931,
         "formant": "preserved",
-        "tempo": 0.94,
-        "lowDb": 2.4,
-        "midDb": 1,
-        "highDb": -0.6,
-        "targetF0": "96–125 Hz (55 yr father)"
+        "tempo": 0.95,
+        "lowDb": 1.8,
+        "midDb": 0.6,
+        "highDb": -0.4,
+        "targetF0": "Natural 55 yr father"
       },
       "acoustic": {
         "pitch": -2.5,
@@ -1906,13 +1906,13 @@
       "sampleDialogue": "రాండి బాబూ, వేడివేడి అల్లం టీ పోస్తాను! ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి... చెప్పండి, ఏంటి సంగతి?",
       "sampleTinglish": "Raandi baaboo, vedi-vedi allam tea posthaanu! Oori visheshaalanni ikkade thelipothaayi... cheppandi, enti sangathi?",
       "ageSculpt": {
-        "pitchRatio": 0.87,
+        "pitchRatio": 0.93,
         "formant": "preserved",
-        "tempo": 0.92,
-        "lowDb": 2.8,
-        "midDb": 1.6,
-        "highDb": -1.2,
-        "targetF0": "88–116 Hz (60 yr uncle)"
+        "tempo": 0.95,
+        "lowDb": 2.2,
+        "midDb": 1,
+        "highDb": -0.8,
+        "targetF0": "Natural 60 yr uncle"
       },
       "acoustic": {
         "pitch": -2.6,
@@ -1954,13 +1954,13 @@
       "sampleDialogue": "రాండి బాబూ, వేడివేడి అల్లం టీ పోస్తాను! ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి... చెప్పండి, ఏంటి సంగతి?",
       "sampleTinglish": "Raandi baaboo, vedi-vedi allam tea posthaanu! Oori visheshaalanni ikkade thelipothaayi... cheppandi, enti sangathi?",
       "ageSculpt": {
-        "pitchRatio": 0.896,
+        "pitchRatio": 0.958,
         "formant": "preserved",
-        "tempo": 0.92,
-        "lowDb": 2.8,
-        "midDb": 1.6,
-        "highDb": -1.2,
-        "targetF0": "88–116 Hz (60 yr uncle)"
+        "tempo": 0.95,
+        "lowDb": 2.2,
+        "midDb": 1,
+        "highDb": -0.8,
+        "targetF0": "Natural 60 yr uncle"
       },
       "acoustic": {
         "pitch": -2.1,
@@ -2002,13 +2002,13 @@
       "sampleDialogue": "రాండి బాబూ, వేడివేడి అల్లం టీ పోస్తాను! ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి... చెప్పండి, ఏంటి సంగతి?",
       "sampleTinglish": "Raandi baaboo, vedi-vedi allam tea posthaanu! Oori visheshaalanni ikkade thelipothaayi... cheppandi, enti sangathi?",
       "ageSculpt": {
-        "pitchRatio": 0.844,
+        "pitchRatio": 0.902,
         "formant": "preserved",
-        "tempo": 0.92,
-        "lowDb": 2.8,
-        "midDb": 1.6,
-        "highDb": -1.2,
-        "targetF0": "88–116 Hz (60 yr uncle)"
+        "tempo": 0.95,
+        "lowDb": 2.2,
+        "midDb": 1,
+        "highDb": -0.8,
+        "targetF0": "Natural 60 yr uncle"
       },
       "acoustic": {
         "pitch": -3.3,
@@ -2050,13 +2050,13 @@
       "sampleDialogue": "రాండి బాబూ, వేడివేడి అల్లం టీ పోస్తాను! ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి... చెప్పండి, ఏంటి సంగతి?",
       "sampleTinglish": "Raandi baaboo, vedi-vedi allam tea posthaanu! Oori visheshaalanni ikkade thelipothaayi... cheppandi, enti sangathi?",
       "ageSculpt": {
-        "pitchRatio": 0.883,
+        "pitchRatio": 0.944,
         "formant": "preserved",
-        "tempo": 0.92,
-        "lowDb": 2.8,
-        "midDb": 1.6,
-        "highDb": -1.2,
-        "targetF0": "88–116 Hz (60 yr uncle)"
+        "tempo": 0.95,
+        "lowDb": 2.2,
+        "midDb": 1,
+        "highDb": -0.8,
+        "targetF0": "Natural 60 yr uncle"
       },
       "acoustic": {
         "pitch": -2.4,
@@ -2098,13 +2098,13 @@
       "sampleDialogue": "రాండి బాబూ, వేడివేడి అల్లం టీ పోస్తాను! ఊరి విశేషాలన్నీ ఇక్కడే తేలిపోతాయి... చెప్పండి, ఏంటి సంగతి?",
       "sampleTinglish": "Raandi baaboo, vedi-vedi allam tea posthaanu! Oori visheshaalanni ikkade thelipothaayi... cheppandi, enti sangathi?",
       "ageSculpt": {
-        "pitchRatio": 0.853,
+        "pitchRatio": 0.911,
         "formant": "preserved",
-        "tempo": 0.92,
-        "lowDb": 2.8,
-        "midDb": 1.6,
-        "highDb": -1.2,
-        "targetF0": "88–116 Hz (60 yr uncle)"
+        "tempo": 0.95,
+        "lowDb": 2.2,
+        "midDb": 1,
+        "highDb": -0.8,
+        "targetF0": "Natural 60 yr uncle"
       },
       "acoustic": {
         "pitch": -1.9,
@@ -2146,13 +2146,13 @@
       "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి. ఈరోజు సాయంత్రం, పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి!",
       "sampleTinglish": "Mana oori abhivruddhiki prathi okkaroo sahakarinchaali. Eeroju saayanthram, panchaayathi daggara andaroo thappakundaa kalavandi!",
       "ageSculpt": {
-        "pitchRatio": 0.94,
+        "pitchRatio": 0.96,
         "formant": "preserved",
-        "tempo": 0.95,
-        "lowDb": 2,
-        "midDb": 1.4,
-        "highDb": 0.2,
-        "targetF0": "100–130 Hz (45 yr leader)"
+        "tempo": 0.96,
+        "lowDb": 1.4,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "Natural 45 yr leader"
       },
       "acoustic": {
         "pitch": -2.7,
@@ -2194,13 +2194,13 @@
       "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి. ఈరోజు సాయంత్రం, పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి!",
       "sampleTinglish": "Mana oori abhivruddhiki prathi okkaroo sahakarinchaali. Eeroju saayanthram, panchaayathi daggara andaroo thappakundaa kalavandi!",
       "ageSculpt": {
-        "pitchRatio": 0.968,
+        "pitchRatio": 0.989,
         "formant": "preserved",
-        "tempo": 0.95,
-        "lowDb": 2,
-        "midDb": 1.4,
-        "highDb": 0.2,
-        "targetF0": "100–130 Hz (45 yr leader)"
+        "tempo": 0.96,
+        "lowDb": 1.4,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "Natural 45 yr leader"
       },
       "acoustic": {
         "pitch": -2.1,
@@ -2242,13 +2242,13 @@
       "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి. ఈరోజు సాయంత్రం, పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి!",
       "sampleTinglish": "Mana oori abhivruddhiki prathi okkaroo sahakarinchaali. Eeroju saayanthram, panchaayathi daggara andaroo thappakundaa kalavandi!",
       "ageSculpt": {
-        "pitchRatio": 0.912,
+        "pitchRatio": 0.931,
         "formant": "preserved",
-        "tempo": 0.95,
-        "lowDb": 2,
-        "midDb": 1.4,
-        "highDb": 0.2,
-        "targetF0": "100–130 Hz (45 yr leader)"
+        "tempo": 0.96,
+        "lowDb": 1.4,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "Natural 45 yr leader"
       },
       "acoustic": {
         "pitch": -2.4,
@@ -2290,13 +2290,13 @@
       "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి. ఈరోజు సాయంత్రం, పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి!",
       "sampleTinglish": "Mana oori abhivruddhiki prathi okkaroo sahakarinchaali. Eeroju saayanthram, panchaayathi daggara andaroo thappakundaa kalavandi!",
       "ageSculpt": {
-        "pitchRatio": 0.954,
+        "pitchRatio": 0.974,
         "formant": "preserved",
-        "tempo": 0.95,
-        "lowDb": 2,
-        "midDb": 1.4,
-        "highDb": 0.2,
-        "targetF0": "100–130 Hz (45 yr leader)"
+        "tempo": 0.96,
+        "lowDb": 1.4,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "Natural 45 yr leader"
       },
       "acoustic": {
         "pitch": -3.2,
@@ -2338,13 +2338,13 @@
       "sampleDialogue": "మన ఊరి అభివృద్ధికి ప్రతి ఒక్కరూ సహకరించాలి. ఈరోజు సాయంత్రం, పంచాయతీ దగ్గర అందరూ తప్పకుండా కలవండి!",
       "sampleTinglish": "Mana oori abhivruddhiki prathi okkaroo sahakarinchaali. Eeroju saayanthram, panchaayathi daggara andaroo thappakundaa kalavandi!",
       "ageSculpt": {
-        "pitchRatio": 0.921,
+        "pitchRatio": 0.941,
         "formant": "preserved",
-        "tempo": 0.95,
-        "lowDb": 2,
-        "midDb": 1.4,
-        "highDb": 0.2,
-        "targetF0": "100–130 Hz (45 yr leader)"
+        "tempo": 0.96,
+        "lowDb": 1.4,
+        "midDb": 0.8,
+        "highDb": 0,
+        "targetF0": "Natural 45 yr leader"
       },
       "acoustic": {
         "pitch": -2.5,
@@ -2386,13 +2386,13 @@
       "sampleDialogue": "పిల్లలూ, అందరూ శ్రద్ధగా వినండి! ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది. బుజ్జీ, నువ్వు ముందు వరుసలో కూర్చో.",
       "sampleTinglish": "Pillaloo, andaroo shraddhagaa vinandi! Eeroju paatham chaalaa aasakthikarangaa untundi. Bujjee, nuvvu mundu varusalo koorcho.",
       "ageSculpt": {
-        "pitchRatio": 1.02,
+        "pitchRatio": 1.01,
         "formant": "preserved",
         "tempo": 0.99,
         "lowDb": 0,
-        "midDb": 0.8,
-        "highDb": 0.8,
-        "targetF0": "210–245 Hz (22–25 yr teacher)"
+        "midDb": 0.4,
+        "highDb": 0.4,
+        "targetF0": "Natural 22–25 yr teacher"
       },
       "acoustic": {
         "pitch": 0.8,
@@ -2434,13 +2434,13 @@
       "sampleDialogue": "పిల్లలూ, అందరూ శ్రద్ధగా వినండి! ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది. బుజ్జీ, నువ్వు ముందు వరుసలో కూర్చో.",
       "sampleTinglish": "Pillaloo, andaroo shraddhagaa vinandi! Eeroju paatham chaalaa aasakthikarangaa untundi. Bujjee, nuvvu mundu varusalo koorcho.",
       "ageSculpt": {
-        "pitchRatio": 1.051,
+        "pitchRatio": 1.04,
         "formant": "preserved",
         "tempo": 0.99,
         "lowDb": 0,
-        "midDb": 0.8,
-        "highDb": 0.8,
-        "targetF0": "210–245 Hz (22–25 yr teacher)"
+        "midDb": 0.4,
+        "highDb": 0.4,
+        "targetF0": "Natural 22–25 yr teacher"
       },
       "acoustic": {
         "pitch": 1.1,
@@ -2482,13 +2482,13 @@
       "sampleDialogue": "పిల్లలూ, అందరూ శ్రద్ధగా వినండి! ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది. బుజ్జీ, నువ్వు ముందు వరుసలో కూర్చో.",
       "sampleTinglish": "Pillaloo, andaroo shraddhagaa vinandi! Eeroju paatham chaalaa aasakthikarangaa untundi. Bujjee, nuvvu mundu varusalo koorcho.",
       "ageSculpt": {
-        "pitchRatio": 0.989,
+        "pitchRatio": 0.98,
         "formant": "preserved",
         "tempo": 0.99,
         "lowDb": 0,
-        "midDb": 0.8,
-        "highDb": 0.8,
-        "targetF0": "210–245 Hz (22–25 yr teacher)"
+        "midDb": 0.4,
+        "highDb": 0.4,
+        "targetF0": "Natural 22–25 yr teacher"
       },
       "acoustic": {
         "pitch": 0.3,
@@ -2530,13 +2530,13 @@
       "sampleDialogue": "పిల్లలూ, అందరూ శ్రద్ధగా వినండి! ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది. బుజ్జీ, నువ్వు ముందు వరుసలో కూర్చో.",
       "sampleTinglish": "Pillaloo, andaroo shraddhagaa vinandi! Eeroju paatham chaalaa aasakthikarangaa untundi. Bujjee, nuvvu mundu varusalo koorcho.",
       "ageSculpt": {
-        "pitchRatio": 1.035,
+        "pitchRatio": 1.025,
         "formant": "preserved",
         "tempo": 0.99,
         "lowDb": 0,
-        "midDb": 0.8,
-        "highDb": 0.8,
-        "targetF0": "210–245 Hz (22–25 yr teacher)"
+        "midDb": 0.4,
+        "highDb": 0.4,
+        "targetF0": "Natural 22–25 yr teacher"
       },
       "acoustic": {
         "pitch": 1.4,
@@ -2578,13 +2578,13 @@
       "sampleDialogue": "పిల్లలూ, అందరూ శ్రద్ధగా వినండి! ఈరోజు పాఠం చాలా ఆసక్తికరంగా ఉంటుంది. బుజ్జీ, నువ్వు ముందు వరుసలో కూర్చో.",
       "sampleTinglish": "Pillaloo, andaroo shraddhagaa vinandi! Eeroju paatham chaalaa aasakthikarangaa untundi. Bujjee, nuvvu mundu varusalo koorcho.",
       "ageSculpt": {
-        "pitchRatio": 1,
+        "pitchRatio": 0.99,
         "formant": "preserved",
         "tempo": 0.99,
         "lowDb": 0,
-        "midDb": 0.8,
-        "highDb": 0.8,
-        "targetF0": "210–245 Hz (22–25 yr teacher)"
+        "midDb": 0.4,
+        "highDb": 0.4,
+        "targetF0": "Natural 22–25 yr teacher"
       },
       "acoustic": {
         "pitch": 0.5,
@@ -2626,13 +2626,13 @@
       "sampleDialogue": "హాయ్ ఫ్రెండ్స్, నేను మీ చంటిని! మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది... వెంటనే ఫాలో కొట్టండి!",
       "sampleTinglish": "Hi friends, nenu mee Chantini! Mana oori business idea eeroju reello viral ayipoyindi... ventane follow kottandi!",
       "ageSculpt": {
-        "pitchRatio": 1.04,
+        "pitchRatio": 1.02,
         "formant": "preserved",
-        "tempo": 1.06,
-        "lowDb": -0.4,
-        "midDb": 1.2,
-        "highDb": 1,
-        "targetF0": "125–160 Hz (young creator)"
+        "tempo": 1.04,
+        "lowDb": 0,
+        "midDb": 0.6,
+        "highDb": 0.6,
+        "targetF0": "Natural young creator"
       },
       "acoustic": {
         "pitch": 1.4,
@@ -2674,13 +2674,13 @@
       "sampleDialogue": "హాయ్ ఫ్రెండ్స్, నేను మీ చంటిని! మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది... వెంటనే ఫాలో కొట్టండి!",
       "sampleTinglish": "Hi friends, nenu mee Chantini! Mana oori business idea eeroju reello viral ayipoyindi... ventane follow kottandi!",
       "ageSculpt": {
-        "pitchRatio": 1.071,
+        "pitchRatio": 1.051,
         "formant": "preserved",
-        "tempo": 1.06,
-        "lowDb": -0.4,
-        "midDb": 1.2,
-        "highDb": 1,
-        "targetF0": "125–160 Hz (young creator)"
+        "tempo": 1.04,
+        "lowDb": 0,
+        "midDb": 0.6,
+        "highDb": 0.6,
+        "targetF0": "Natural young creator"
       },
       "acoustic": {
         "pitch": 1.9,
@@ -2722,13 +2722,13 @@
       "sampleDialogue": "హాయ్ ఫ్రెండ్స్, నేను మీ చంటిని! మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది... వెంటనే ఫాలో కొట్టండి!",
       "sampleTinglish": "Hi friends, nenu mee Chantini! Mana oori business idea eeroju reello viral ayipoyindi... ventane follow kottandi!",
       "ageSculpt": {
-        "pitchRatio": 1.009,
+        "pitchRatio": 0.989,
         "formant": "preserved",
-        "tempo": 1.06,
-        "lowDb": -0.4,
-        "midDb": 1.2,
-        "highDb": 1,
-        "targetF0": "125–160 Hz (young creator)"
+        "tempo": 1.04,
+        "lowDb": 0,
+        "midDb": 0.6,
+        "highDb": 0.6,
+        "targetF0": "Natural young creator"
       },
       "acoustic": {
         "pitch": 0.6,
@@ -2770,13 +2770,13 @@
       "sampleDialogue": "హాయ్ ఫ్రెండ్స్, నేను మీ చంటిని! మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది... వెంటనే ఫాలో కొట్టండి!",
       "sampleTinglish": "Hi friends, nenu mee Chantini! Mana oori business idea eeroju reello viral ayipoyindi... ventane follow kottandi!",
       "ageSculpt": {
-        "pitchRatio": 1.056,
+        "pitchRatio": 1.035,
         "formant": "preserved",
-        "tempo": 1.06,
-        "lowDb": -0.4,
-        "midDb": 1.2,
-        "highDb": 1,
-        "targetF0": "125–160 Hz (young creator)"
+        "tempo": 1.04,
+        "lowDb": 0,
+        "midDb": 0.6,
+        "highDb": 0.6,
+        "targetF0": "Natural young creator"
       },
       "acoustic": {
         "pitch": 1.6,
@@ -2818,13 +2818,13 @@
       "sampleDialogue": "హాయ్ ఫ్రెండ్స్, నేను మీ చంటిని! మన ఊరి బిజినెస్ ఐడియా ఈరోజు రీల్‌లో వైరల్ అయిపోయింది... వెంటనే ఫాలో కొట్టండి!",
       "sampleTinglish": "Hi friends, nenu mee Chantini! Mana oori business idea eeroju reello viral ayipoyindi... ventane follow kottandi!",
       "ageSculpt": {
-        "pitchRatio": 1.019,
+        "pitchRatio": 1,
         "formant": "preserved",
-        "tempo": 1.06,
-        "lowDb": -0.4,
-        "midDb": 1.2,
-        "highDb": 1,
-        "targetF0": "125–160 Hz (young creator)"
+        "tempo": 1.04,
+        "lowDb": 0,
+        "midDb": 0.6,
+        "highDb": 0.6,
+        "targetF0": "Natural young creator"
       },
       "acoustic": {
         "pitch": 0.9,
@@ -2866,13 +2866,13 @@
       "sampleDialogue": "ఓయమ్మా, నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా? చెవిలో చెప్తాను, ఎవరికీ చెప్పకండి... అసలు ఆ విషయం విని షాకైపోయా!",
       "sampleTinglish": "Oyammaa, ninna saayanthram em jarigindo thelusaa? Chevilo chepthaanu, evarikee cheppakandi... asalu aa vishayam vini shock ayipoyaa!",
       "ageSculpt": {
-        "pitchRatio": 0.96,
+        "pitchRatio": 0.98,
         "formant": "preserved",
-        "tempo": 1.03,
-        "lowDb": 0.8,
-        "midDb": 1.6,
-        "highDb": 0.6,
-        "targetF0": "190–225 Hz (45 yr woman)"
+        "tempo": 1.02,
+        "lowDb": 0.4,
+        "midDb": 0.8,
+        "highDb": 0.4,
+        "targetF0": "Natural 45 yr woman"
       },
       "acoustic": {
         "pitch": -0.3,
@@ -2914,13 +2914,13 @@
       "sampleDialogue": "ఓయమ్మా, నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా? చెవిలో చెప్తాను, ఎవరికీ చెప్పకండి... అసలు ఆ విషయం విని షాకైపోయా!",
       "sampleTinglish": "Oyammaa, ninna saayanthram em jarigindo thelusaa? Chevilo chepthaanu, evarikee cheppakandi... asalu aa vishayam vini shock ayipoyaa!",
       "ageSculpt": {
-        "pitchRatio": 0.989,
+        "pitchRatio": 1.009,
         "formant": "preserved",
-        "tempo": 1.03,
-        "lowDb": 0.8,
-        "midDb": 1.6,
-        "highDb": 0.6,
-        "targetF0": "190–225 Hz (45 yr woman)"
+        "tempo": 1.02,
+        "lowDb": 0.4,
+        "midDb": 0.8,
+        "highDb": 0.4,
+        "targetF0": "Natural 45 yr woman"
       },
       "acoustic": {
         "pitch": 0.2,
@@ -2962,13 +2962,13 @@
       "sampleDialogue": "ఓయమ్మా, నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా? చెవిలో చెప్తాను, ఎవరికీ చెప్పకండి... అసలు ఆ విషయం విని షాకైపోయా!",
       "sampleTinglish": "Oyammaa, ninna saayanthram em jarigindo thelusaa? Chevilo chepthaanu, evarikee cheppakandi... asalu aa vishayam vini shock ayipoyaa!",
       "ageSculpt": {
-        "pitchRatio": 0.931,
+        "pitchRatio": 0.951,
         "formant": "preserved",
-        "tempo": 1.03,
-        "lowDb": 0.8,
-        "midDb": 1.6,
-        "highDb": 0.6,
-        "targetF0": "190–225 Hz (45 yr woman)"
+        "tempo": 1.02,
+        "lowDb": 0.4,
+        "midDb": 0.8,
+        "highDb": 0.4,
+        "targetF0": "Natural 45 yr woman"
       },
       "acoustic": {
         "pitch": -0.8,
@@ -3010,13 +3010,13 @@
       "sampleDialogue": "ఓయమ్మా, నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా? చెవిలో చెప్తాను, ఎవరికీ చెప్పకండి... అసలు ఆ విషయం విని షాకైపోయా!",
       "sampleTinglish": "Oyammaa, ninna saayanthram em jarigindo thelusaa? Chevilo chepthaanu, evarikee cheppakandi... asalu aa vishayam vini shock ayipoyaa!",
       "ageSculpt": {
-        "pitchRatio": 0.974,
+        "pitchRatio": 0.995,
         "formant": "preserved",
-        "tempo": 1.03,
-        "lowDb": 0.8,
-        "midDb": 1.6,
-        "highDb": 0.6,
-        "targetF0": "190–225 Hz (45 yr woman)"
+        "tempo": 1.02,
+        "lowDb": 0.4,
+        "midDb": 0.8,
+        "highDb": 0.4,
+        "targetF0": "Natural 45 yr woman"
       },
       "acoustic": {
         "pitch": -0.9,
@@ -3058,13 +3058,13 @@
       "sampleDialogue": "ఓయమ్మా, నిన్న సాయంత్రం ఏం జరిగిందో తెలుసా? చెవిలో చెప్తాను, ఎవరికీ చెప్పకండి... అసలు ఆ విషయం విని షాకైపోయా!",
       "sampleTinglish": "Oyammaa, ninna saayanthram em jarigindo thelusaa? Chevilo chepthaanu, evarikee cheppakandi... asalu aa vishayam vini shock ayipoyaa!",
       "ageSculpt": {
-        "pitchRatio": 0.941,
+        "pitchRatio": 0.96,
         "formant": "preserved",
-        "tempo": 1.03,
-        "lowDb": 0.8,
-        "midDb": 1.6,
-        "highDb": 0.6,
-        "targetF0": "190–225 Hz (45 yr woman)"
+        "tempo": 1.02,
+        "lowDb": 0.4,
+        "midDb": 0.8,
+        "highDb": 0.4,
+        "targetF0": "Natural 45 yr woman"
       },
       "acoustic": {
         "pitch": 0,
@@ -3106,15 +3106,15 @@
       "sampleDialogue": "అక్కా, రేపు టెన్త్ క్లాస్ మాథ్స్ టెస్ట్ ఉందంట! నాకు చాలా భయంగా ఉంది... కొంచెం సహాయం చేస్తావా?",
       "sampleTinglish": "Akkaa, repu tenth class maths test undanta! Naaku chaalaa bhayangaa undi... konchem sahaayam chesthaavaa?",
       "ageSculpt": {
-        "pitchRatio": 1.12,
-        "vocalTractScale": 1.09,
-        "highpassHz": 170,
+        "pitchRatio": 1.07,
+        "vocalTractScale": 1.06,
+        "highpassHz": 120,
         "formant": "preserved",
         "tempo": 1.02,
-        "lowDb": -1.8,
-        "midDb": 0.8,
-        "highDb": 1.6,
-        "targetF0": "240–275 Hz (16 yr teen)"
+        "lowDb": -1,
+        "midDb": 0.5,
+        "highDb": 1,
+        "targetF0": "225–255 Hz (16 yr teen)"
       },
       "acoustic": {
         "pitch": 2.4,
@@ -3156,15 +3156,15 @@
       "sampleDialogue": "అక్కా, రేపు టెన్త్ క్లాస్ మాథ్స్ టెస్ట్ ఉందంట! నాకు చాలా భయంగా ఉంది... కొంచెం సహాయం చేస్తావా?",
       "sampleTinglish": "Akkaa, repu tenth class maths test undanta! Naaku chaalaa bhayangaa undi... konchem sahaayam chesthaavaa?",
       "ageSculpt": {
-        "pitchRatio": 1.154,
-        "vocalTractScale": 1.09,
-        "highpassHz": 170,
+        "pitchRatio": 1.102,
+        "vocalTractScale": 1.06,
+        "highpassHz": 120,
         "formant": "preserved",
         "tempo": 1.02,
-        "lowDb": -1.8,
-        "midDb": 0.8,
-        "highDb": 1.6,
-        "targetF0": "240–275 Hz (16 yr teen)"
+        "lowDb": -1,
+        "midDb": 0.5,
+        "highDb": 1,
+        "targetF0": "225–255 Hz (16 yr teen)"
       },
       "acoustic": {
         "pitch": 2.8,
@@ -3206,15 +3206,15 @@
       "sampleDialogue": "అక్కా, రేపు టెన్త్ క్లాస్ మాథ్స్ టెస్ట్ ఉందంట! నాకు చాలా భయంగా ఉంది... కొంచెం సహాయం చేస్తావా?",
       "sampleTinglish": "Akkaa, repu tenth class maths test undanta! Naaku chaalaa bhayangaa undi... konchem sahaayam chesthaavaa?",
       "ageSculpt": {
-        "pitchRatio": 1.086,
-        "vocalTractScale": 1.09,
-        "highpassHz": 170,
+        "pitchRatio": 1.038,
+        "vocalTractScale": 1.06,
+        "highpassHz": 120,
         "formant": "preserved",
         "tempo": 1.02,
-        "lowDb": -1.8,
-        "midDb": 0.8,
-        "highDb": 1.6,
-        "targetF0": "240–275 Hz (16 yr teen)"
+        "lowDb": -1,
+        "midDb": 0.5,
+        "highDb": 1,
+        "targetF0": "225–255 Hz (16 yr teen)"
       },
       "acoustic": {
         "pitch": 1.8,
@@ -3256,15 +3256,15 @@
       "sampleDialogue": "అక్కా, రేపు టెన్త్ క్లాస్ మాథ్స్ టెస్ట్ ఉందంట! నాకు చాలా భయంగా ఉంది... కొంచెం సహాయం చేస్తావా?",
       "sampleTinglish": "Akkaa, repu tenth class maths test undanta! Naaku chaalaa bhayangaa undi... konchem sahaayam chesthaavaa?",
       "ageSculpt": {
-        "pitchRatio": 1.137,
-        "vocalTractScale": 1.09,
-        "highpassHz": 170,
+        "pitchRatio": 1.086,
+        "vocalTractScale": 1.06,
+        "highpassHz": 120,
         "formant": "preserved",
         "tempo": 1.02,
-        "lowDb": -1.8,
-        "midDb": 0.8,
-        "highDb": 1.6,
-        "targetF0": "240–275 Hz (16 yr teen)"
+        "lowDb": -1,
+        "midDb": 0.5,
+        "highDb": 1,
+        "targetF0": "225–255 Hz (16 yr teen)"
       },
       "acoustic": {
         "pitch": 2.1,
@@ -3306,15 +3306,15 @@
       "sampleDialogue": "అక్కా, రేపు టెన్త్ క్లాస్ మాథ్స్ టెస్ట్ ఉందంట! నాకు చాలా భయంగా ఉంది... కొంచెం సహాయం చేస్తావా?",
       "sampleTinglish": "Akkaa, repu tenth class maths test undanta! Naaku chaalaa bhayangaa undi... konchem sahaayam chesthaavaa?",
       "ageSculpt": {
-        "pitchRatio": 1.098,
-        "vocalTractScale": 1.09,
-        "highpassHz": 170,
+        "pitchRatio": 1.049,
+        "vocalTractScale": 1.06,
+        "highpassHz": 120,
         "formant": "preserved",
         "tempo": 1.02,
-        "lowDb": -1.8,
-        "midDb": 0.8,
-        "highDb": 1.6,
-        "targetF0": "240–275 Hz (16 yr teen)"
+        "lowDb": -1,
+        "midDb": 0.5,
+        "highDb": 1,
+        "targetF0": "225–255 Hz (16 yr teen)"
       },
       "acoustic": {
         "pitch": 1.5,
@@ -3356,13 +3356,13 @@
       "sampleDialogue": "ఏయ్ పిల్లలూ, గేటు దగ్గర ఆగండి! గంట కొట్టాకే లోపలికి వెళ్లాలి. దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
       "sampleTinglish": "Ey pillaloo, gate daggara aagandi! Ganta kottaake lopaliki vellaali. Divya teacher vachaakane register theesthaanu.",
       "ageSculpt": {
-        "pitchRatio": 0.9,
+        "pitchRatio": 0.94,
         "formant": "preserved",
-        "tempo": 0.93,
-        "lowDb": 2.6,
-        "midDb": 1.6,
-        "highDb": -0.8,
-        "targetF0": "92–120 Hz (50 yr guard)"
+        "tempo": 0.94,
+        "lowDb": 2,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "Natural 50 yr guard"
       },
       "acoustic": {
         "pitch": -2.9,
@@ -3404,13 +3404,13 @@
       "sampleDialogue": "ఏయ్ పిల్లలూ, గేటు దగ్గర ఆగండి! గంట కొట్టాకే లోపలికి వెళ్లాలి. దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
       "sampleTinglish": "Ey pillaloo, gate daggara aagandi! Ganta kottaake lopaliki vellaali. Divya teacher vachaakane register theesthaanu.",
       "ageSculpt": {
-        "pitchRatio": 0.927,
+        "pitchRatio": 0.968,
         "formant": "preserved",
-        "tempo": 0.93,
-        "lowDb": 2.6,
-        "midDb": 1.6,
-        "highDb": -0.8,
-        "targetF0": "92–120 Hz (50 yr guard)"
+        "tempo": 0.94,
+        "lowDb": 2,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "Natural 50 yr guard"
       },
       "acoustic": {
         "pitch": -2.2,
@@ -3452,13 +3452,13 @@
       "sampleDialogue": "ఏయ్ పిల్లలూ, గేటు దగ్గర ఆగండి! గంట కొట్టాకే లోపలికి వెళ్లాలి. దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
       "sampleTinglish": "Ey pillaloo, gate daggara aagandi! Ganta kottaake lopaliki vellaali. Divya teacher vachaakane register theesthaanu.",
       "ageSculpt": {
-        "pitchRatio": 0.873,
+        "pitchRatio": 0.912,
         "formant": "preserved",
-        "tempo": 0.93,
-        "lowDb": 2.6,
-        "midDb": 1.6,
-        "highDb": -0.8,
-        "targetF0": "92–120 Hz (50 yr guard)"
+        "tempo": 0.94,
+        "lowDb": 2,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "Natural 50 yr guard"
       },
       "acoustic": {
         "pitch": -3.4,
@@ -3500,13 +3500,13 @@
       "sampleDialogue": "ఏయ్ పిల్లలూ, గేటు దగ్గర ఆగండి! గంట కొట్టాకే లోపలికి వెళ్లాలి. దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
       "sampleTinglish": "Ey pillaloo, gate daggara aagandi! Ganta kottaake lopaliki vellaali. Divya teacher vachaakane register theesthaanu.",
       "ageSculpt": {
-        "pitchRatio": 0.913,
+        "pitchRatio": 0.954,
         "formant": "preserved",
-        "tempo": 0.93,
-        "lowDb": 2.6,
-        "midDb": 1.6,
-        "highDb": -0.8,
-        "targetF0": "92–120 Hz (50 yr guard)"
+        "tempo": 0.94,
+        "lowDb": 2,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "Natural 50 yr guard"
       },
       "acoustic": {
         "pitch": -3.1,
@@ -3548,13 +3548,13 @@
       "sampleDialogue": "ఏయ్ పిల్లలూ, గేటు దగ్గర ఆగండి! గంట కొట్టాకే లోపలికి వెళ్లాలి. దివ్య టీచర్ వచ్చాకనే రిజిస్టర్ తీస్తాను.",
       "sampleTinglish": "Ey pillaloo, gate daggara aagandi! Ganta kottaake lopaliki vellaali. Divya teacher vachaakane register theesthaanu.",
       "ageSculpt": {
-        "pitchRatio": 0.882,
+        "pitchRatio": 0.921,
         "formant": "preserved",
-        "tempo": 0.93,
-        "lowDb": 2.6,
-        "midDb": 1.6,
-        "highDb": -0.8,
-        "targetF0": "92–120 Hz (50 yr guard)"
+        "tempo": 0.94,
+        "lowDb": 2,
+        "midDb": 1,
+        "highDb": -0.6,
+        "targetF0": "Natural 50 yr guard"
       },
       "acoustic": {
         "pitch": -2.6,
@@ -3596,13 +3596,13 @@
       "sampleDialogue": "రా నాన్నా బుజ్జీ, నీళ్ల సీసా మర్చిపోయావా? ఇదిగో తీసుకో. గది అంతా ఇప్పుడే తుడిచాను, జాగ్రత్తగా నడవమ్మా.",
       "sampleTinglish": "Raa naannaa bujjee, neella seesaa marchipoyaavaa? Idigo theesuko. Gadi anthaa ippude thudichaanu, jaagratthagaa nadavammaa.",
       "ageSculpt": {
-        "pitchRatio": 0.96,
+        "pitchRatio": 0.98,
         "formant": "preserved",
-        "tempo": 0.97,
-        "lowDb": 1,
-        "midDb": 0.8,
+        "tempo": 0.98,
+        "lowDb": 0.8,
+        "midDb": 0.4,
         "highDb": 0,
-        "targetF0": "190–220 Hz (40 yr woman)"
+        "targetF0": "Natural 40 yr woman"
       },
       "acoustic": {
         "pitch": -0.7,
@@ -3644,13 +3644,13 @@
       "sampleDialogue": "రా నాన్నా బుజ్జీ, నీళ్ల సీసా మర్చిపోయావా? ఇదిగో తీసుకో. గది అంతా ఇప్పుడే తుడిచాను, జాగ్రత్తగా నడవమ్మా.",
       "sampleTinglish": "Raa naannaa bujjee, neella seesaa marchipoyaavaa? Idigo theesuko. Gadi anthaa ippude thudichaanu, jaagratthagaa nadavammaa.",
       "ageSculpt": {
-        "pitchRatio": 0.989,
+        "pitchRatio": 1.009,
         "formant": "preserved",
-        "tempo": 0.97,
-        "lowDb": 1,
-        "midDb": 0.8,
+        "tempo": 0.98,
+        "lowDb": 0.8,
+        "midDb": 0.4,
         "highDb": 0,
-        "targetF0": "190–220 Hz (40 yr woman)"
+        "targetF0": "Natural 40 yr woman"
       },
       "acoustic": {
         "pitch": -0.4,
@@ -3692,13 +3692,13 @@
       "sampleDialogue": "రా నాన్నా బుజ్జీ, నీళ్ల సీసా మర్చిపోయావా? ఇదిగో తీసుకో. గది అంతా ఇప్పుడే తుడిచాను, జాగ్రత్తగా నడవమ్మా.",
       "sampleTinglish": "Raa naannaa bujjee, neella seesaa marchipoyaavaa? Idigo theesuko. Gadi anthaa ippude thudichaanu, jaagratthagaa nadavammaa.",
       "ageSculpt": {
-        "pitchRatio": 0.931,
+        "pitchRatio": 0.951,
         "formant": "preserved",
-        "tempo": 0.97,
-        "lowDb": 1,
-        "midDb": 0.8,
+        "tempo": 0.98,
+        "lowDb": 0.8,
+        "midDb": 0.4,
         "highDb": 0,
-        "targetF0": "190–220 Hz (40 yr woman)"
+        "targetF0": "Natural 40 yr woman"
       },
       "acoustic": {
         "pitch": -0.5,
@@ -3740,13 +3740,13 @@
       "sampleDialogue": "రా నాన్నా బుజ్జీ, నీళ్ల సీసా మర్చిపోయావా? ఇదిగో తీసుకో. గది అంతా ఇప్పుడే తుడిచాను, జాగ్రత్తగా నడవమ్మా.",
       "sampleTinglish": "Raa naannaa bujjee, neella seesaa marchipoyaavaa? Idigo theesuko. Gadi anthaa ippude thudichaanu, jaagratthagaa nadavammaa.",
       "ageSculpt": {
-        "pitchRatio": 0.974,
+        "pitchRatio": 0.995,
         "formant": "preserved",
-        "tempo": 0.97,
-        "lowDb": 1,
-        "midDb": 0.8,
+        "tempo": 0.98,
+        "lowDb": 0.8,
+        "midDb": 0.4,
         "highDb": 0,
-        "targetF0": "190–220 Hz (40 yr woman)"
+        "targetF0": "Natural 40 yr woman"
       },
       "acoustic": {
         "pitch": -0.2,
@@ -3788,13 +3788,13 @@
       "sampleDialogue": "రా నాన్నా బుజ్జీ, నీళ్ల సీసా మర్చిపోయావా? ఇదిగో తీసుకో. గది అంతా ఇప్పుడే తుడిచాను, జాగ్రత్తగా నడవమ్మా.",
       "sampleTinglish": "Raa naannaa bujjee, neella seesaa marchipoyaavaa? Idigo theesuko. Gadi anthaa ippude thudichaanu, jaagratthagaa nadavammaa.",
       "ageSculpt": {
-        "pitchRatio": 0.941,
+        "pitchRatio": 0.96,
         "formant": "preserved",
-        "tempo": 0.97,
-        "lowDb": 1,
-        "midDb": 0.8,
+        "tempo": 0.98,
+        "lowDb": 0.8,
+        "midDb": 0.4,
         "highDb": 0,
-        "targetF0": "190–220 Hz (40 yr woman)"
+        "targetF0": "Natural 40 yr woman"
       },
       "acoustic": {
         "pitch": -1.2,
@@ -3836,15 +3836,15 @@
       "sampleDialogue": "అమ్మా, నేను హోమ్‌వర్క్ అయిపోయాను! స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా?",
       "sampleTinglish": "Ammaa, nenu homework ayipoyaanu! Snehithulatho cheruvu gattu daggara cricket aadukovadaaniki vellanaa?",
       "ageSculpt": {
-        "pitchRatio": 1.35,
-        "vocalTractScale": 1.34,
-        "highpassHz": 240,
+        "pitchRatio": 1.19,
+        "vocalTractScale": 1.19,
+        "highpassHz": 155,
         "formant": "child",
-        "tempo": 1.08,
-        "lowDb": -5.5,
-        "midDb": 2,
-        "highDb": 3.2,
-        "targetF0": "295–355 Hz (8–10 yr boy)"
+        "tempo": 1.05,
+        "lowDb": -3,
+        "midDb": 1,
+        "highDb": 1.8,
+        "targetF0": "245–290 Hz (8–10 yr boy)"
       },
       "acoustic": {
         "pitch": 6.8,
@@ -3886,15 +3886,15 @@
       "sampleDialogue": "అమ్మా, నేను హోమ్‌వర్క్ అయిపోయాను! స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా?",
       "sampleTinglish": "Ammaa, nenu homework ayipoyaanu! Snehithulatho cheruvu gattu daggara cricket aadukovadaaniki vellanaa?",
       "ageSculpt": {
-        "pitchRatio": 1.391,
-        "vocalTractScale": 1.34,
-        "highpassHz": 240,
+        "pitchRatio": 1.226,
+        "vocalTractScale": 1.19,
+        "highpassHz": 155,
         "formant": "child",
-        "tempo": 1.08,
-        "lowDb": -5.5,
-        "midDb": 2,
-        "highDb": 3.2,
-        "targetF0": "295–355 Hz (8–10 yr boy)"
+        "tempo": 1.05,
+        "lowDb": -3,
+        "midDb": 1,
+        "highDb": 1.8,
+        "targetF0": "245–290 Hz (8–10 yr boy)"
       },
       "acoustic": {
         "pitch": 6.1,
@@ -3936,15 +3936,15 @@
       "sampleDialogue": "అమ్మా, నేను హోమ్‌వర్క్ అయిపోయాను! స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా?",
       "sampleTinglish": "Ammaa, nenu homework ayipoyaanu! Snehithulatho cheruvu gattu daggara cricket aadukovadaaniki vellanaa?",
       "ageSculpt": {
-        "pitchRatio": 1.31,
-        "vocalTractScale": 1.34,
-        "highpassHz": 240,
+        "pitchRatio": 1.154,
+        "vocalTractScale": 1.19,
+        "highpassHz": 155,
         "formant": "child",
-        "tempo": 1.08,
-        "lowDb": -5.5,
-        "midDb": 2,
-        "highDb": 3.2,
-        "targetF0": "295–355 Hz (8–10 yr boy)"
+        "tempo": 1.05,
+        "lowDb": -3,
+        "midDb": 1,
+        "highDb": 1.8,
+        "targetF0": "245–290 Hz (8–10 yr boy)"
       },
       "acoustic": {
         "pitch": 7.4,
@@ -3986,15 +3986,15 @@
       "sampleDialogue": "అమ్మా, నేను హోమ్‌వర్క్ అయిపోయాను! స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా?",
       "sampleTinglish": "Ammaa, nenu homework ayipoyaanu! Snehithulatho cheruvu gattu daggara cricket aadukovadaaniki vellanaa?",
       "ageSculpt": {
-        "pitchRatio": 1.37,
-        "vocalTractScale": 1.34,
-        "highpassHz": 240,
+        "pitchRatio": 1.208,
+        "vocalTractScale": 1.19,
+        "highpassHz": 155,
         "formant": "child",
-        "tempo": 1.08,
-        "lowDb": -5.5,
-        "midDb": 2,
-        "highDb": 3.2,
-        "targetF0": "295–355 Hz (8–10 yr boy)"
+        "tempo": 1.05,
+        "lowDb": -3,
+        "midDb": 1,
+        "highDb": 1.8,
+        "targetF0": "245–290 Hz (8–10 yr boy)"
       },
       "acoustic": {
         "pitch": 5.5,
@@ -4036,15 +4036,15 @@
       "sampleDialogue": "అమ్మా, నేను హోమ్‌వర్క్ అయిపోయాను! స్నేహితులతో చెరువు గట్టు దగ్గర క్రికెట్ ఆడుకోవడానికి వెళ్లనా?",
       "sampleTinglish": "Ammaa, nenu homework ayipoyaanu! Snehithulatho cheruvu gattu daggara cricket aadukovadaaniki vellanaa?",
       "ageSculpt": {
-        "pitchRatio": 1.323,
-        "vocalTractScale": 1.34,
-        "highpassHz": 240,
+        "pitchRatio": 1.166,
+        "vocalTractScale": 1.19,
+        "highpassHz": 155,
         "formant": "child",
-        "tempo": 1.08,
-        "lowDb": -5.5,
-        "midDb": 2,
-        "highDb": 3.2,
-        "targetF0": "295–355 Hz (8–10 yr boy)"
+        "tempo": 1.05,
+        "lowDb": -3,
+        "midDb": 1,
+        "highDb": 1.8,
+        "targetF0": "245–290 Hz (8–10 yr boy)"
       },
       "acoustic": {
         "pitch": 5,
@@ -4086,13 +4086,15 @@
       "sampleDialogue": "అరేయ్, బస్సు మిస్ అవుతుందేమో! త్వరగా రా మచ్చా, ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
       "sampleTinglish": "Arey, bus miss avuthundemo! Thvaragaa raa machchaa, eeroju oori kabaddi match finals choodaali.",
       "ageSculpt": {
-        "pitchRatio": 1.14,
+        "pitchRatio": 1.08,
+        "vocalTractScale": 1.06,
+        "highpassHz": 0,
         "formant": "preserved",
-        "tempo": 1.03,
-        "lowDb": -1.5,
-        "midDb": 0.8,
-        "highDb": 1.2,
-        "targetF0": "150–190 Hz (teen boy)"
+        "tempo": 1.02,
+        "lowDb": -0.8,
+        "midDb": 0.5,
+        "highDb": 0.8,
+        "targetF0": "140–175 Hz (teen boy)"
       },
       "acoustic": {
         "pitch": 2.6,
@@ -4134,13 +4136,15 @@
       "sampleDialogue": "అరేయ్, బస్సు మిస్ అవుతుందేమో! త్వరగా రా మచ్చా, ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
       "sampleTinglish": "Arey, bus miss avuthundemo! Thvaragaa raa machchaa, eeroju oori kabaddi match finals choodaali.",
       "ageSculpt": {
-        "pitchRatio": 1.174,
+        "pitchRatio": 1.112,
+        "vocalTractScale": 1.06,
+        "highpassHz": 0,
         "formant": "preserved",
-        "tempo": 1.03,
-        "lowDb": -1.5,
-        "midDb": 0.8,
-        "highDb": 1.2,
-        "targetF0": "150–190 Hz (teen boy)"
+        "tempo": 1.02,
+        "lowDb": -0.8,
+        "midDb": 0.5,
+        "highDb": 0.8,
+        "targetF0": "140–175 Hz (teen boy)"
       },
       "acoustic": {
         "pitch": 2,
@@ -4182,13 +4186,15 @@
       "sampleDialogue": "అరేయ్, బస్సు మిస్ అవుతుందేమో! త్వరగా రా మచ్చా, ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
       "sampleTinglish": "Arey, bus miss avuthundemo! Thvaragaa raa machchaa, eeroju oori kabaddi match finals choodaali.",
       "ageSculpt": {
-        "pitchRatio": 1.106,
+        "pitchRatio": 1.048,
+        "vocalTractScale": 1.06,
+        "highpassHz": 0,
         "formant": "preserved",
-        "tempo": 1.03,
-        "lowDb": -1.5,
-        "midDb": 0.8,
-        "highDb": 1.2,
-        "targetF0": "150–190 Hz (teen boy)"
+        "tempo": 1.02,
+        "lowDb": -0.8,
+        "midDb": 0.5,
+        "highDb": 0.8,
+        "targetF0": "140–175 Hz (teen boy)"
       },
       "acoustic": {
         "pitch": 3.1,
@@ -4230,13 +4236,15 @@
       "sampleDialogue": "అరేయ్, బస్సు మిస్ అవుతుందేమో! త్వరగా రా మచ్చా, ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
       "sampleTinglish": "Arey, bus miss avuthundemo! Thvaragaa raa machchaa, eeroju oori kabaddi match finals choodaali.",
       "ageSculpt": {
-        "pitchRatio": 1.157,
+        "pitchRatio": 1.096,
+        "vocalTractScale": 1.06,
+        "highpassHz": 0,
         "formant": "preserved",
-        "tempo": 1.03,
-        "lowDb": -1.5,
-        "midDb": 0.8,
-        "highDb": 1.2,
-        "targetF0": "150–190 Hz (teen boy)"
+        "tempo": 1.02,
+        "lowDb": -0.8,
+        "midDb": 0.5,
+        "highDb": 0.8,
+        "targetF0": "140–175 Hz (teen boy)"
       },
       "acoustic": {
         "pitch": 1.5,
@@ -4278,13 +4286,15 @@
       "sampleDialogue": "అరేయ్, బస్సు మిస్ అవుతుందేమో! త్వరగా రా మచ్చా, ఈరోజు ఊరి కబడ్డీ మ్యాచ్ ఫైనల్స్ చూడాలి.",
       "sampleTinglish": "Arey, bus miss avuthundemo! Thvaragaa raa machchaa, eeroju oori kabaddi match finals choodaali.",
       "ageSculpt": {
-        "pitchRatio": 1.117,
+        "pitchRatio": 1.058,
+        "vocalTractScale": 1.06,
+        "highpassHz": 0,
         "formant": "preserved",
-        "tempo": 1.03,
-        "lowDb": -1.5,
-        "midDb": 0.8,
-        "highDb": 1.2,
-        "targetF0": "150–190 Hz (teen boy)"
+        "tempo": 1.02,
+        "lowDb": -0.8,
+        "midDb": 0.5,
+        "highDb": 0.8,
+        "targetF0": "140–175 Hz (teen boy)"
       },
       "acoustic": {
         "pitch": 2.2,
@@ -4326,13 +4336,13 @@
       "sampleDialogue": "సర్, ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను. ఒక్కసారి చూసి, మీ సలహా చెప్పగలరా?",
       "sampleTinglish": "Sir, ee project report raathranthaa koorchuni poorthi chesaanu. Okkasaari choosi, mee salaha cheppagalaraa?",
       "ageSculpt": {
-        "pitchRatio": 1.03,
+        "pitchRatio": 1.01,
         "formant": "preserved",
-        "tempo": 1.02,
+        "tempo": 1.01,
         "lowDb": 0,
-        "midDb": 0.6,
-        "highDb": 0.5,
-        "targetF0": "125–155 Hz (college male)"
+        "midDb": 0.4,
+        "highDb": 0.3,
+        "targetF0": "Natural college male"
       },
       "acoustic": {
         "pitch": 0.9,
@@ -4374,13 +4384,13 @@
       "sampleDialogue": "సర్, ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను. ఒక్కసారి చూసి, మీ సలహా చెప్పగలరా?",
       "sampleTinglish": "Sir, ee project report raathranthaa koorchuni poorthi chesaanu. Okkasaari choosi, mee salaha cheppagalaraa?",
       "ageSculpt": {
-        "pitchRatio": 1.061,
+        "pitchRatio": 1.04,
         "formant": "preserved",
-        "tempo": 1.02,
+        "tempo": 1.01,
         "lowDb": 0,
-        "midDb": 0.6,
-        "highDb": 0.5,
-        "targetF0": "125–155 Hz (college male)"
+        "midDb": 0.4,
+        "highDb": 0.3,
+        "targetF0": "Natural college male"
       },
       "acoustic": {
         "pitch": 1.4,
@@ -4422,13 +4432,13 @@
       "sampleDialogue": "సర్, ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను. ఒక్కసారి చూసి, మీ సలహా చెప్పగలరా?",
       "sampleTinglish": "Sir, ee project report raathranthaa koorchuni poorthi chesaanu. Okkasaari choosi, mee salaha cheppagalaraa?",
       "ageSculpt": {
-        "pitchRatio": 0.999,
+        "pitchRatio": 0.98,
         "formant": "preserved",
-        "tempo": 1.02,
+        "tempo": 1.01,
         "lowDb": 0,
-        "midDb": 0.6,
-        "highDb": 0.5,
-        "targetF0": "125–155 Hz (college male)"
+        "midDb": 0.4,
+        "highDb": 0.3,
+        "targetF0": "Natural college male"
       },
       "acoustic": {
         "pitch": 0.3,
@@ -4470,13 +4480,13 @@
       "sampleDialogue": "సర్, ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను. ఒక్కసారి చూసి, మీ సలహా చెప్పగలరా?",
       "sampleTinglish": "Sir, ee project report raathranthaa koorchuni poorthi chesaanu. Okkasaari choosi, mee salaha cheppagalaraa?",
       "ageSculpt": {
-        "pitchRatio": 1.045,
+        "pitchRatio": 1.025,
         "formant": "preserved",
-        "tempo": 1.02,
+        "tempo": 1.01,
         "lowDb": 0,
-        "midDb": 0.6,
-        "highDb": 0.5,
-        "targetF0": "125–155 Hz (college male)"
+        "midDb": 0.4,
+        "highDb": 0.3,
+        "targetF0": "Natural college male"
       },
       "acoustic": {
         "pitch": 1.1,
@@ -4518,13 +4528,13 @@
       "sampleDialogue": "సర్, ఈ ప్రాజెక్ట్ రిపోర్ట్ రాత్రంతా కూర్చుని పూర్తి చేశాను. ఒక్కసారి చూసి, మీ సలహా చెప్పగలరా?",
       "sampleTinglish": "Sir, ee project report raathranthaa koorchuni poorthi chesaanu. Okkasaari choosi, mee salaha cheppagalaraa?",
       "ageSculpt": {
-        "pitchRatio": 1.009,
+        "pitchRatio": 0.99,
         "formant": "preserved",
-        "tempo": 1.02,
+        "tempo": 1.01,
         "lowDb": 0,
-        "midDb": 0.6,
-        "highDb": 0.5,
-        "targetF0": "125–155 Hz (college male)"
+        "midDb": 0.4,
+        "highDb": 0.3,
+        "targetF0": "Natural college male"
       },
       "acoustic": {
         "pitch": -0.5,
@@ -4566,13 +4576,13 @@
       "sampleDialogue": "అయ్యా, ఉత్తరం వచ్చింది, ఇక్కడ సంతకం పెట్టండి! అలాగే, రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
       "sampleTinglish": "Ayyaa, uttharam vachindi, ikkada santhakam pettandi! Alaage, repu market daggara thaajaa kooragaayalu vasthaayata.",
       "ageSculpt": {
-        "pitchRatio": 0.97,
+        "pitchRatio": 0.98,
         "formant": "preserved",
         "tempo": 0.98,
-        "lowDb": 0.8,
-        "midDb": 0.8,
+        "lowDb": 0.6,
+        "midDb": 0.4,
         "highDb": 0,
-        "targetF0": "110–145 Hz (adult villager)"
+        "targetF0": "Natural adult villager"
       },
       "acoustic": {
         "pitch": -0.6,
@@ -4614,13 +4624,13 @@
       "sampleDialogue": "అయ్యా, ఉత్తరం వచ్చింది, ఇక్కడ సంతకం పెట్టండి! అలాగే, రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
       "sampleTinglish": "Ayyaa, uttharam vachindi, ikkada santhakam pettandi! Alaage, repu market daggara thaajaa kooragaayalu vasthaayata.",
       "ageSculpt": {
-        "pitchRatio": 0.999,
+        "pitchRatio": 1.009,
         "formant": "preserved",
         "tempo": 0.98,
-        "lowDb": 0.8,
-        "midDb": 0.8,
+        "lowDb": 0.6,
+        "midDb": 0.4,
         "highDb": 0,
-        "targetF0": "110–145 Hz (adult villager)"
+        "targetF0": "Natural adult villager"
       },
       "acoustic": {
         "pitch": -1.8,
@@ -4662,13 +4672,13 @@
       "sampleDialogue": "అయ్యా, ఉత్తరం వచ్చింది, ఇక్కడ సంతకం పెట్టండి! అలాగే, రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
       "sampleTinglish": "Ayyaa, uttharam vachindi, ikkada santhakam pettandi! Alaage, repu market daggara thaajaa kooragaayalu vasthaayata.",
       "ageSculpt": {
-        "pitchRatio": 0.941,
+        "pitchRatio": 0.951,
         "formant": "preserved",
         "tempo": 0.98,
-        "lowDb": 0.8,
-        "midDb": 0.8,
+        "lowDb": 0.6,
+        "midDb": 0.4,
         "highDb": 0,
-        "targetF0": "110–145 Hz (adult villager)"
+        "targetF0": "Natural adult villager"
       },
       "acoustic": {
         "pitch": -1.5,
@@ -4710,13 +4720,13 @@
       "sampleDialogue": "అయ్యా, ఉత్తరం వచ్చింది, ఇక్కడ సంతకం పెట్టండి! అలాగే, రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
       "sampleTinglish": "Ayyaa, uttharam vachindi, ikkada santhakam pettandi! Alaage, repu market daggara thaajaa kooragaayalu vasthaayata.",
       "ageSculpt": {
-        "pitchRatio": 0.985,
+        "pitchRatio": 0.995,
         "formant": "preserved",
         "tempo": 0.98,
-        "lowDb": 0.8,
-        "midDb": 0.8,
+        "lowDb": 0.6,
+        "midDb": 0.4,
         "highDb": 0,
-        "targetF0": "110–145 Hz (adult villager)"
+        "targetF0": "Natural adult villager"
       },
       "acoustic": {
         "pitch": -0.9,
@@ -4758,13 +4768,13 @@
       "sampleDialogue": "అయ్యా, ఉత్తరం వచ్చింది, ఇక్కడ సంతకం పెట్టండి! అలాగే, రేపు మార్కెట్ దగ్గర తాజా కూరగాయలు వస్తాయట.",
       "sampleTinglish": "Ayyaa, uttharam vachindi, ikkada santhakam pettandi! Alaage, repu market daggara thaajaa kooragaayalu vasthaayata.",
       "ageSculpt": {
-        "pitchRatio": 0.951,
+        "pitchRatio": 0.96,
         "formant": "preserved",
         "tempo": 0.98,
-        "lowDb": 0.8,
-        "midDb": 0.8,
+        "lowDb": 0.6,
+        "midDb": 0.4,
         "highDb": 0,
-        "targetF0": "110–145 Hz (adult villager)"
+        "targetF0": "Natural adult villager"
       },
       "acoustic": {
         "pitch": -1.4,
@@ -4806,13 +4816,13 @@
       "sampleDialogue": "అబ్బాయ్, మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా... ఊరంతా ఒకే కుటుంబంలా, ప్రేమగా బతికేవాళ్లం రా.",
       "sampleTinglish": "Abbaayi, maa kaalamlo inni sadupaayaalu lekapoyinaa... ooranthaa oke kutumbamlaa, premagaa bathikevaallam raa.",
       "ageSculpt": {
-        "pitchRatio": 0.82,
+        "pitchRatio": 0.9,
         "formant": "preserved",
-        "tempo": 0.85,
-        "lowDb": 3.4,
-        "midDb": 0.8,
-        "highDb": -2.4,
-        "targetF0": "80–108 Hz (70+ elder)"
+        "tempo": 0.88,
+        "lowDb": 2.6,
+        "midDb": 0.6,
+        "highDb": -1.6,
+        "targetF0": "Natural 70+ elder"
       },
       "acoustic": {
         "pitch": -3.8,
@@ -4854,13 +4864,13 @@
       "sampleDialogue": "అబ్బాయ్, మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా... ఊరంతా ఒకే కుటుంబంలా, ప్రేమగా బతికేవాళ్లం రా.",
       "sampleTinglish": "Abbaayi, maa kaalamlo inni sadupaayaalu lekapoyinaa... ooranthaa oke kutumbamlaa, premagaa bathikevaallam raa.",
       "ageSculpt": {
-        "pitchRatio": 0.845,
+        "pitchRatio": 0.927,
         "formant": "preserved",
-        "tempo": 0.85,
-        "lowDb": 3.4,
-        "midDb": 0.8,
-        "highDb": -2.4,
-        "targetF0": "80–108 Hz (70+ elder)"
+        "tempo": 0.88,
+        "lowDb": 2.6,
+        "midDb": 0.6,
+        "highDb": -1.6,
+        "targetF0": "Natural 70+ elder"
       },
       "acoustic": {
         "pitch": -4.2,
@@ -4902,13 +4912,13 @@
       "sampleDialogue": "అబ్బాయ్, మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా... ఊరంతా ఒకే కుటుంబంలా, ప్రేమగా బతికేవాళ్లం రా.",
       "sampleTinglish": "Abbaayi, maa kaalamlo inni sadupaayaalu lekapoyinaa... ooranthaa oke kutumbamlaa, premagaa bathikevaallam raa.",
       "ageSculpt": {
-        "pitchRatio": 0.795,
+        "pitchRatio": 0.873,
         "formant": "preserved",
-        "tempo": 0.85,
-        "lowDb": 3.4,
-        "midDb": 0.8,
-        "highDb": -2.4,
-        "targetF0": "80–108 Hz (70+ elder)"
+        "tempo": 0.88,
+        "lowDb": 2.6,
+        "midDb": 0.6,
+        "highDb": -1.6,
+        "targetF0": "Natural 70+ elder"
       },
       "acoustic": {
         "pitch": -3.5,
@@ -4950,13 +4960,13 @@
       "sampleDialogue": "అబ్బాయ్, మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా... ఊరంతా ఒకే కుటుంబంలా, ప్రేమగా బతికేవాళ్లం రా.",
       "sampleTinglish": "Abbaayi, maa kaalamlo inni sadupaayaalu lekapoyinaa... ooranthaa oke kutumbamlaa, premagaa bathikevaallam raa.",
       "ageSculpt": {
-        "pitchRatio": 0.832,
+        "pitchRatio": 0.913,
         "formant": "preserved",
-        "tempo": 0.85,
-        "lowDb": 3.4,
-        "midDb": 0.8,
-        "highDb": -2.4,
-        "targetF0": "80–108 Hz (70+ elder)"
+        "tempo": 0.88,
+        "lowDb": 2.6,
+        "midDb": 0.6,
+        "highDb": -1.6,
+        "targetF0": "Natural 70+ elder"
       },
       "acoustic": {
         "pitch": -3.2,
@@ -4998,13 +5008,13 @@
       "sampleDialogue": "అబ్బాయ్, మా కాలంలో ఇన్ని సదుపాయాలు లేకపోయినా... ఊరంతా ఒకే కుటుంబంలా, ప్రేమగా బతికేవాళ్లం రా.",
       "sampleTinglish": "Abbaayi, maa kaalamlo inni sadupaayaalu lekapoyinaa... ooranthaa oke kutumbamlaa, premagaa bathikevaallam raa.",
       "ageSculpt": {
-        "pitchRatio": 0.804,
+        "pitchRatio": 0.882,
         "formant": "preserved",
-        "tempo": 0.85,
-        "lowDb": 3.4,
-        "midDb": 0.8,
-        "highDb": -2.4,
-        "targetF0": "80–108 Hz (70+ elder)"
+        "tempo": 0.88,
+        "lowDb": 2.6,
+        "midDb": 0.6,
+        "highDb": -1.6,
+        "targetF0": "Natural 70+ elder"
       },
       "acoustic": {
         "pitch": -4.6,
@@ -5046,13 +5056,13 @@
       "sampleDialogue": "ఓయమ్మా బుజ్జీ, కడుపు నిండా తిన్నావా లేదా? ఒంట్లో శక్తి ఉండాలంటే, వేళకి ఇంత అన్నం తినాలి తల్లీ.",
       "sampleTinglish": "Oyammaa bujjee, kadupu nindaa thinnaavaa ledaa? Ontlo shakthi undaalaante, velaki intha annam thinaali thallee.",
       "ageSculpt": {
-        "pitchRatio": 0.85,
+        "pitchRatio": 0.92,
         "formant": "preserved",
-        "tempo": 0.86,
-        "lowDb": 2.8,
-        "midDb": 0.8,
-        "highDb": -2.2,
-        "targetF0": "160–190 Hz (70+ elder)"
+        "tempo": 0.89,
+        "lowDb": 2.2,
+        "midDb": 0.6,
+        "highDb": -1.4,
+        "targetF0": "Natural 70+ elder"
       },
       "acoustic": {
         "pitch": -2.8,
@@ -5094,13 +5104,13 @@
       "sampleDialogue": "ఓయమ్మా బుజ్జీ, కడుపు నిండా తిన్నావా లేదా? ఒంట్లో శక్తి ఉండాలంటే, వేళకి ఇంత అన్నం తినాలి తల్లీ.",
       "sampleTinglish": "Oyammaa bujjee, kadupu nindaa thinnaavaa ledaa? Ontlo shakthi undaalaante, velaki intha annam thinaali thallee.",
       "ageSculpt": {
-        "pitchRatio": 0.875,
+        "pitchRatio": 0.948,
         "formant": "preserved",
-        "tempo": 0.86,
-        "lowDb": 2.8,
-        "midDb": 0.8,
-        "highDb": -2.2,
-        "targetF0": "160–190 Hz (70+ elder)"
+        "tempo": 0.89,
+        "lowDb": 2.2,
+        "midDb": 0.6,
+        "highDb": -1.4,
+        "targetF0": "Natural 70+ elder"
       },
       "acoustic": {
         "pitch": -2.5,
@@ -5142,13 +5152,13 @@
       "sampleDialogue": "ఓయమ్మా బుజ్జీ, కడుపు నిండా తిన్నావా లేదా? ఒంట్లో శక్తి ఉండాలంటే, వేళకి ఇంత అన్నం తినాలి తల్లీ.",
       "sampleTinglish": "Oyammaa bujjee, kadupu nindaa thinnaavaa ledaa? Ontlo shakthi undaalaante, velaki intha annam thinaali thallee.",
       "ageSculpt": {
-        "pitchRatio": 0.825,
+        "pitchRatio": 0.892,
         "formant": "preserved",
-        "tempo": 0.86,
-        "lowDb": 2.8,
-        "midDb": 0.8,
-        "highDb": -2.2,
-        "targetF0": "160–190 Hz (70+ elder)"
+        "tempo": 0.89,
+        "lowDb": 2.2,
+        "midDb": 0.6,
+        "highDb": -1.4,
+        "targetF0": "Natural 70+ elder"
       },
       "acoustic": {
         "pitch": -2.2,
@@ -5190,13 +5200,13 @@
       "sampleDialogue": "ఓయమ్మా బుజ్జీ, కడుపు నిండా తిన్నావా లేదా? ఒంట్లో శక్తి ఉండాలంటే, వేళకి ఇంత అన్నం తినాలి తల్లీ.",
       "sampleTinglish": "Oyammaa bujjee, kadupu nindaa thinnaavaa ledaa? Ontlo shakthi undaalaante, velaki intha annam thinaali thallee.",
       "ageSculpt": {
-        "pitchRatio": 0.863,
+        "pitchRatio": 0.934,
         "formant": "preserved",
-        "tempo": 0.86,
-        "lowDb": 2.8,
-        "midDb": 0.8,
-        "highDb": -2.2,
-        "targetF0": "160–190 Hz (70+ elder)"
+        "tempo": 0.89,
+        "lowDb": 2.2,
+        "midDb": 0.6,
+        "highDb": -1.4,
+        "targetF0": "Natural 70+ elder"
       },
       "acoustic": {
         "pitch": -3.2,
@@ -5238,13 +5248,13 @@
       "sampleDialogue": "ఓయమ్మా బుజ్జీ, కడుపు నిండా తిన్నావా లేదా? ఒంట్లో శక్తి ఉండాలంటే, వేళకి ఇంత అన్నం తినాలి తల్లీ.",
       "sampleTinglish": "Oyammaa bujjee, kadupu nindaa thinnaavaa ledaa? Ontlo shakthi undaalaante, velaki intha annam thinaali thallee.",
       "ageSculpt": {
-        "pitchRatio": 0.833,
+        "pitchRatio": 0.902,
         "formant": "preserved",
-        "tempo": 0.86,
-        "lowDb": 2.8,
-        "midDb": 0.8,
-        "highDb": -2.2,
-        "targetF0": "160–190 Hz (70+ elder)"
+        "tempo": 0.89,
+        "lowDb": 2.2,
+        "midDb": 0.6,
+        "highDb": -1.4,
+        "targetF0": "Natural 70+ elder"
       },
       "acoustic": {
         "pitch": -2.6,

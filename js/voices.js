@@ -617,26 +617,28 @@
 
   // Age-authentic studio vocal-tract calibration (applied cleanly via ffmpeg rubberband!)
   // Ensures 8–10 yr Bujji sounds genuinely like a child (NOT a teenager!), 50–60 yr mature, 70+ elder.
+  // Gentle, natural, zero-artifact age calibration (NO metallic robotic shifting!)
+  // True character ages come primarily from native actor selection (Sarvam v3 / Gemini 2.5 / Chirp 3 HD).
   const AGE_SCULPT_MAP = {
-    bujji: { pitchRatio: 1.36, vocalTractScale: 1.35, highpassHz: 260, formant: 'child', tempo: 1.08, lowDb: -6.0, midDb: 2.0, highDb: 3.5, targetF0: '310–375 Hz (8–10 yr kid)' },
-    child_boy: { pitchRatio: 1.35, vocalTractScale: 1.34, highpassHz: 240, formant: 'child', tempo: 1.08, lowDb: -5.5, midDb: 2.0, highDb: 3.2, targetF0: '295–355 Hz (8–10 yr boy)' },
-    student_female_16: { pitchRatio: 1.12, vocalTractScale: 1.09, highpassHz: 170, formant: 'preserved', tempo: 1.02, lowDb: -1.8, midDb: 0.8, highDb: 1.6, targetF0: '240–275 Hz (16 yr teen)' },
-    teen_boy: { pitchRatio: 1.14, formant: 'preserved', tempo: 1.03, lowDb: -1.5, midDb: 0.8, highDb: 1.2, targetF0: '150–190 Hz (teen boy)' },
-    kodalu: { pitchRatio: 1.00, formant: 'preserved', tempo: 1.00, lowDb: 0.0, midDb: 0.5, highDb: 0.5, targetF0: '205–240 Hz (25 yr woman)' },
-    divya_teacher: { pitchRatio: 1.02, formant: 'preserved', tempo: 0.99, lowDb: 0.0, midDb: 0.8, highDb: 0.8, targetF0: '210–245 Hz (22–25 yr teacher)' },
-    koduku: { pitchRatio: 1.00, formant: 'preserved', tempo: 1.00, lowDb: 0.6, midDb: 0.5, highDb: 0.2, targetF0: '115–145 Hz (30 yr man)' },
-    chanti: { pitchRatio: 1.04, formant: 'preserved', tempo: 1.06, lowDb: -0.4, midDb: 1.2, highDb: 1.0, targetF0: '125–160 Hz (young creator)' },
-    student_male: { pitchRatio: 1.03, formant: 'preserved', tempo: 1.02, lowDb: 0.0, midDb: 0.6, highDb: 0.5, targetF0: '125–155 Hz (college male)' },
-    village_extras: { pitchRatio: 0.97, formant: 'preserved', tempo: 0.98, lowDb: 0.8, midDb: 0.8, highDb: 0.0, targetF0: '110–145 Hz (adult villager)' },
-    school_aaya: { pitchRatio: 0.96, formant: 'preserved', tempo: 0.97, lowDb: 1.0, midDb: 0.8, highDb: 0.0, targetF0: '190–220 Hz (40 yr woman)' },
-    pakkinti_aunty: { pitchRatio: 0.96, formant: 'preserved', tempo: 1.03, lowDb: 0.8, midDb: 1.6, highDb: 0.6, targetF0: '190–225 Hz (45 yr woman)' },
-    sarpanch: { pitchRatio: 0.94, formant: 'preserved', tempo: 0.95, lowDb: 2.0, midDb: 1.4, highDb: 0.2, targetF0: '100–130 Hz (45 yr leader)' },
-    amma: { pitchRatio: 0.91, formant: 'preserved', tempo: 0.94, lowDb: 2.0, midDb: 1.0, highDb: -0.6, targetF0: '175–205 Hz (50 yr mother)' },
-    nanna: { pitchRatio: 0.91, formant: 'preserved', tempo: 0.94, lowDb: 2.4, midDb: 1.0, highDb: -0.6, targetF0: '96–125 Hz (55 yr father)' },
-    school_watchman: { pitchRatio: 0.90, formant: 'preserved', tempo: 0.93, lowDb: 2.6, midDb: 1.6, highDb: -0.8, targetF0: '92–120 Hz (50 yr guard)' },
-    tea_stall_babai: { pitchRatio: 0.87, formant: 'preserved', tempo: 0.92, lowDb: 2.8, midDb: 1.6, highDb: -1.2, targetF0: '88–116 Hz (60 yr uncle)' },
-    grandfather: { pitchRatio: 0.82, formant: 'preserved', tempo: 0.85, lowDb: 3.4, midDb: 0.8, highDb: -2.4, targetF0: '80–108 Hz (70+ elder)' },
-    grandmother: { pitchRatio: 0.85, formant: 'preserved', tempo: 0.86, lowDb: 2.8, midDb: 0.8, highDb: -2.2, targetF0: '160–190 Hz (70+ elder)' }
+    bujji: { pitchRatio: 1.18, vocalTractScale: 1.18, highpassHz: 165, formant: 'child', tempo: 1.05, lowDb: -3.0, midDb: 1.0, highDb: 2.0, targetF0: '260–310 Hz (8–10 yr kid)' },
+    child_boy: { pitchRatio: 1.19, vocalTractScale: 1.19, highpassHz: 155, formant: 'child', tempo: 1.05, lowDb: -3.0, midDb: 1.0, highDb: 1.8, targetF0: '245–290 Hz (8–10 yr boy)' },
+    student_female_16: { pitchRatio: 1.07, vocalTractScale: 1.06, highpassHz: 120, formant: 'preserved', tempo: 1.02, lowDb: -1.0, midDb: 0.5, highDb: 1.0, targetF0: '225–255 Hz (16 yr teen)' },
+    teen_boy: { pitchRatio: 1.08, vocalTractScale: 1.06, highpassHz: 0, formant: 'preserved', tempo: 1.02, lowDb: -0.8, midDb: 0.5, highDb: 0.8, targetF0: '140–175 Hz (teen boy)' },
+    kodalu: { pitchRatio: 1.00, formant: 'preserved', tempo: 1.00, lowDb: 0.0, midDb: 0.0, highDb: 0.0, targetF0: 'Natural 25 yr woman' },
+    divya_teacher: { pitchRatio: 1.01, formant: 'preserved', tempo: 0.99, lowDb: 0.0, midDb: 0.4, highDb: 0.4, targetF0: 'Natural 22–25 yr teacher' },
+    koduku: { pitchRatio: 1.00, formant: 'preserved', tempo: 1.00, lowDb: 0.4, midDb: 0.0, highDb: 0.0, targetF0: 'Natural 30 yr man' },
+    chanti: { pitchRatio: 1.02, formant: 'preserved', tempo: 1.04, lowDb: 0.0, midDb: 0.6, highDb: 0.6, targetF0: 'Natural young creator' },
+    student_male: { pitchRatio: 1.01, formant: 'preserved', tempo: 1.01, lowDb: 0.0, midDb: 0.4, highDb: 0.3, targetF0: 'Natural college male' },
+    village_extras: { pitchRatio: 0.98, formant: 'preserved', tempo: 0.98, lowDb: 0.6, midDb: 0.4, highDb: 0.0, targetF0: 'Natural adult villager' },
+    school_aaya: { pitchRatio: 0.98, formant: 'preserved', tempo: 0.98, lowDb: 0.8, midDb: 0.4, highDb: 0.0, targetF0: 'Natural 40 yr woman' },
+    pakkinti_aunty: { pitchRatio: 0.98, formant: 'preserved', tempo: 1.02, lowDb: 0.4, midDb: 0.8, highDb: 0.4, targetF0: 'Natural 45 yr woman' },
+    sarpanch: { pitchRatio: 0.96, formant: 'preserved', tempo: 0.96, lowDb: 1.4, midDb: 0.8, highDb: 0.0, targetF0: 'Natural 45 yr leader' },
+    amma: { pitchRatio: 0.95, formant: 'preserved', tempo: 0.96, lowDb: 1.4, midDb: 0.6, highDb: -0.4, targetF0: 'Natural 50 yr mother' },
+    nanna: { pitchRatio: 0.95, formant: 'preserved', tempo: 0.95, lowDb: 1.8, midDb: 0.6, highDb: -0.4, targetF0: 'Natural 55 yr father' },
+    school_watchman: { pitchRatio: 0.94, formant: 'preserved', tempo: 0.94, lowDb: 2.0, midDb: 1.0, highDb: -0.6, targetF0: 'Natural 50 yr guard' },
+    tea_stall_babai: { pitchRatio: 0.93, formant: 'preserved', tempo: 0.95, lowDb: 2.2, midDb: 1.0, highDb: -0.8, targetF0: 'Natural 60 yr uncle' },
+    grandfather: { pitchRatio: 0.90, formant: 'preserved', tempo: 0.88, lowDb: 2.6, midDb: 0.6, highDb: -1.6, targetF0: 'Natural 70+ elder' },
+    grandmother: { pitchRatio: 0.92, formant: 'preserved', tempo: 0.89, lowDb: 2.2, midDb: 0.6, highDb: -1.4, targetF0: 'Natural 70+ elder' }
   };
 
   const MIK_VOICES = [];
@@ -751,7 +753,7 @@
     const mainCategories = MIK_CATEGORIES.filter((c) => c.groupTier === 'main').length;
     return {
       app: 'MIK voice studio',
-      version: '2.1.0',
+      version: '2.2.0',
       language: 'te-IN',
       style: 'Andhra Telugu Village Studio',
       counts: {

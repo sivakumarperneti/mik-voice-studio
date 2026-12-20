@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
 
 APP_NAME = "MIK voice studio"
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT_DIR / "assets" / "voices.json"
@@ -535,81 +535,69 @@ def apply_ffmpeg_dsp(
     sr = 24000
     sculpt = age_sculpt or {}
     base_pr = float(sculpt.get("pitchRatio", 1.0))
+    # NEVER apply extreme Dalek pitch shifts (like 0.47x / -13 st) — keep human vocal quality clean!
     if gender_shift_from_female:
-        # Google Translate TTS te-IN only has a ~220 Hz female base voice — map male characters into authentic ~100–140 Hz!
-        age_pitch = max(0.44, min(0.68, base_pr * 0.57))
-        formant_mode = "shifted"
+        # Gentle clean warm lowering on single-voice Google preview (true male actors come from Sarvam/Gemini/Edge!)
+        age_pitch = max(0.76, min(0.88, base_pr * 0.85))
+        formant_mode = "preserved"
     else:
-        age_pitch = max(0.76, min(1.42, base_pr))
+        age_pitch = max(0.86, min(1.24, base_pr))
         formant_mode = str(sculpt.get("formant", "preserved"))
-    age_tempo = max(0.80, min(1.18, float(sculpt.get("tempo", 1.0))))
-    low_db = float(sculpt.get("lowDb", 0.0)) + (2.5 if gender_shift_from_female else 0.0)
-    mid_db = float(sculpt.get("midDb", 0.0))
-    high_db = float(sculpt.get("highDb", 0.0))
-    hp_hz = int(sculpt.get("highpassHz", 0) or 0)
+    age_tempo = max(0.86, min(1.12, float(sculpt.get("tempo", 1.0))))
+    low_db = max(-4.0, min(4.0, float(sculpt.get("lowDb", 0.0))))
+    mid_db = max(-3.0, min(3.0, float(sculpt.get("midDb", 0.0))))
+    high_db = max(-3.0, min(3.0, float(sculpt.get("highDb", 0.0))))
+    hp_hz = min(180, int(sculpt.get("highpassHz", 0) or 0))
 
-    # Clear, unmistakable, natural studio modulation deltas (scaled by intensity 0..1)
+    # Clean, natural, non-robotic studio expression curves (subtle pitch + warm EQ + volume + tempo!)
     k = max(0.15, min(1.0, float(intensity)))
     MOD_STUDIO = {
-        "natural":    {"st":  0.0, "tp": 1.00, "vol":  0.0, "low":  0.0, "mid": 0.0, "high":  0.0, "hp":   0, "tr_f": 0.0, "tr_d": 0.0,  "echo": False},
-        "angry":      {"st":  1.1, "tp": 1.12, "vol":  2.5, "low": -1.0, "mid": 4.8, "high":  2.2, "hp": 120, "tr_f": 0.0, "tr_d": 0.0,  "echo": False},
-        "yelling":    {"st":  2.5, "tp": 1.18, "vol":  4.5, "low": -2.5, "mid": 6.0, "high":  3.5, "hp": 180, "tr_f": 0.0, "tr_d": 0.0,  "echo": True},
-        "smiling":    {"st":  1.4, "tp": 1.06, "vol":  1.0, "low": -1.0, "mid": 2.2, "high":  3.8, "hp":   0, "tr_f": 0.0, "tr_d": 0.0,  "echo": False},
-        "weeping":    {"st": -1.1, "tp": 0.86, "vol": -3.5, "low":  1.5, "mid": -1.0, "high": -1.8, "hp":   0, "tr_f": 5.4, "tr_d": 0.30, "echo": False},
-        "whispering": {"st": -0.5, "tp": 0.90, "vol": -7.5, "low": -9.0, "mid": 2.0, "high":  6.0, "hp": 320, "tr_f": 0.0, "tr_d": 0.0,  "echo": False},
-        "sad":        {"st": -1.9, "tp": 0.86, "vol": -3.5, "low":  2.8, "mid": -1.2, "high": -4.2, "hp":   0, "tr_f": 3.2, "tr_d": 0.08, "echo": False},
-        "excited":    {"st":  2.2, "tp": 1.18, "vol":  2.2, "low": -1.2, "mid": 2.8, "high":  4.2, "hp":   0, "tr_f": 0.0, "tr_d": 0.0,  "echo": False},
-        "fearful":    {"st":  1.6, "tp": 1.14, "vol": -2.0, "low": -3.5, "mid": 2.2, "high":  2.4, "hp": 160, "tr_f": 8.4, "tr_d": 0.22, "echo": False},
-        "commanding": {"st": -2.2, "tp": 0.93, "vol":  2.5, "low":  5.0, "mid": 2.4, "high":  0.8, "hp":   0, "tr_f": 0.0, "tr_d": 0.0,  "echo": False},
+        "natural":    {"st":  0.0, "tp": 1.00, "vol":  0.0, "low":  0.0, "mid":  0.0, "high":  0.0, "hp":   0, "tr_f": 0.0, "tr_d": 0.0},
+        "angry":      {"st":  0.7, "tp": 1.09, "vol":  2.2, "low": -0.8, "mid":  2.8, "high":  1.4, "hp":  90, "tr_f": 0.0, "tr_d": 0.0},
+        "yelling":    {"st":  1.5, "tp": 1.13, "vol":  3.8, "low": -1.8, "mid":  3.5, "high":  2.2, "hp": 140, "tr_f": 0.0, "tr_d": 0.0},
+        "smiling":    {"st":  0.9, "tp": 1.04, "vol":  0.8, "low": -0.6, "mid":  1.2, "high":  2.4, "hp":   0, "tr_f": 0.0, "tr_d": 0.0},
+        "weeping":    {"st": -0.7, "tp": 0.89, "vol": -3.0, "low":  1.0, "mid": -0.8, "high": -1.4, "hp":   0, "tr_f": 4.8, "tr_d": 0.14},
+        "whispering": {"st": -0.3, "tp": 0.92, "vol": -7.0, "low": -6.5, "mid":  1.2, "high":  3.8, "hp": 260, "tr_f": 0.0, "tr_d": 0.0},
+        "sad":        {"st": -1.2, "tp": 0.89, "vol": -3.0, "low":  1.8, "mid": -0.8, "high": -2.8, "hp":   0, "tr_f": 0.0, "tr_d": 0.0},
+        "excited":    {"st":  1.3, "tp": 1.13, "vol":  2.0, "low": -0.8, "mid":  1.8, "high":  2.6, "hp":   0, "tr_f": 0.0, "tr_d": 0.0},
+        "fearful":    {"st":  1.0, "tp": 1.10, "vol": -1.8, "low": -2.2, "mid":  1.4, "high":  1.6, "hp": 130, "tr_f": 7.2, "tr_d": 0.10},
+        "commanding": {"st": -1.4, "tp": 0.94, "vol":  2.2, "low":  3.2, "mid":  1.5, "high":  0.5, "hp":   0, "tr_f": 0.0, "tr_d": 0.0},
     }
     md = MOD_STUDIO.get(modulation_id, MOD_STUDIO["natural"])
     mod_pitch = math.pow(2.0, (md["st"] * k) / 12.0)
     mod_tempo = 1.0 + (md["tp"] - 1.0) * k
-    final_tempo = max(0.72, min(1.38, age_tempo * mod_tempo))
+    final_tempo = max(0.82, min(1.22, age_tempo * mod_tempo))
     total_low = low_db + md["low"] * k
     total_mid = mid_db + md["mid"] * k
     total_high = high_db + md["high"] * k
     final_hp = max(hp_hz, int(md["hp"] * k) if md["hp"] else 0)
     vol_db = md["vol"] * k
 
+    # PURE HUMAN PASS-THROUGH: if modulation is natural and pitch/tempo are near 1.0, touch NOTHING except loudnorm!
     af_parts: List[str] = ["aresample=24000"]
+    final_pitch = max(0.75, min(1.26, age_pitch * mod_pitch))
 
-    if formant_mode == "child" and not gender_shift_from_female:
-        # TRUE 8-10 yr child vocal tract scaling + modulation pitch!
-        vt_scale = float(sculpt.get("vocalTractScale", 1.35))
-        scale = max(1.18, min(1.42, vt_scale))
-        comp_tempo = max(0.65, min(1.25, final_tempo / scale))
-        af_parts.append(f"asetrate={int(sr * scale)},aresample={sr},atempo={comp_tempo:.3f}")
-        if abs(mod_pitch - 1.0) > 0.015:
-            af_parts.append(f"rubberband=pitch={mod_pitch:.3f}:tempo=1.000:formant=preserved:pitchq=quality:window=short")
-        if final_hp > 80:
-            af_parts.append(f"highpass=f={final_hp}")
-        af_parts.append("equalizer=f=3200:width_type=o:width=1.4:g=3.0")
-        af_parts.append("equalizer=f=5200:width_type=o:width=1.5:g=2.2")
-    else:
-        final_pitch = max(0.42, min(1.55, age_pitch * mod_pitch))
-        if abs(final_pitch - 1.0) > 0.015 or abs(final_tempo - 1.0) > 0.015:
-            rb_formant = "shifted" if formant_mode == "shifted" else "preserved"
-            af_parts.append(f"rubberband=pitch={final_pitch:.3f}:tempo={final_tempo:.3f}:formant={rb_formant}:pitchq=quality:window=short")
-        if final_hp > 80:
-            af_parts.append(f"highpass=f={final_hp}")
+    # Speech-grade rubberband settings: window=long + smoothing=on + transients=smooth + detector=soft + phase=laminar
+    # (Eliminates the metallic robotic buzz caused by window=short!)
+    if abs(final_pitch - 1.0) > 0.025 or abs(final_tempo - 1.0) > 0.025:
+        rb_formant = "shifted" if (formant_mode == "child" and not gender_shift_from_female) else "preserved"
+        af_parts.append(
+            f"rubberband=pitch={final_pitch:.3f}:tempo={final_tempo:.3f}"
+            f":formant={rb_formant}:pitchq=quality:window=long:smoothing=on:transients=smooth:detector=soft:phase=laminar"
+        )
 
-    if abs(total_low) > 0.3:
-        af_parts.append(f"equalizer=f=210:width_type=o:width=1.3:g={max(-14, min(12, total_low)):.1f}")
-    if abs(total_mid) > 0.3:
-        af_parts.append(f"equalizer=f=1650:width_type=o:width=1.4:g={max(-10, min(12, total_mid)):.1f}")
-    if abs(total_high) > 0.3:
-        af_parts.append(f"equalizer=f=4000:width_type=o:width=1.4:g={max(-10, min(12, total_high)):.1f}")
+    if final_hp > 60:
+        af_parts.append(f"highpass=f={final_hp}")
+    if abs(total_low) > 0.4:
+        af_parts.append(f"equalizer=f=200:width_type=o:width=1.4:g={max(-10, min(8, total_low)):.1f}")
+    if abs(total_mid) > 0.4:
+        af_parts.append(f"equalizer=f=1700:width_type=o:width=1.5:g={max(-6, min(6, total_mid)):.1f}")
+    if abs(total_high) > 0.4:
+        af_parts.append(f"equalizer=f=4200:width_type=o:width=1.5:g={max(-6, min(6, total_high)):.1f}")
 
     if md["tr_d"] > 0.02 and md["tr_f"] > 0.5:
-        depth = min(0.55, md["tr_d"] * k)
-        af_parts.append(f"tremolo=f={md['tr_f']:.2f}:d={depth:.2f}")
+        af_parts.append(f"tremolo=f={md['tr_f']:.2f}:d={min(0.28, md['tr_d'] * k):.2f}")
 
-    if md["echo"] and k > 0.4:
-        af_parts.append("aecho=0.8:0.65:42:0.18")
-
-    # Apply broadcast loudness FIRST, THEN apply intentional modulation volume offset (so Whisper stays truly soft & Yelling truly loud!)
-    af_parts.append("acompressor=threshold=-20dB:ratio=3:attack=6:release=140")
     af_parts.append("loudnorm=I=-16:TP=-1.5:LRA=11")
     if abs(vol_db) > 0.3:
         af_parts.append(f"volume={vol_db:.1f}dB")

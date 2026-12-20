@@ -250,16 +250,16 @@
     const modId = options.modulationId || 'natural';
     // Unmistakable, natural Web Audio modulation deltas (used whenever server hasn't already run ffmpeg!)
     const MOD_WEB = {
-      natural:    { st:  0.0, rate: 1.00, vol: 1.00, low:  0.0, mid: 0.0, high:  0.0, hp:   0, trF: 0.0, trD: 0.0,  breath: 0.0 },
-      angry:      { st:  1.1, rate: 1.10, vol: 1.28, low: -1.5, mid: 5.0, high:  2.4, hp: 120, trF: 0.0, trD: 0.0,  breath: 0.0 },
-      yelling:    { st:  2.4, rate: 1.15, vol: 1.48, low: -3.0, mid: 6.5, high:  3.8, hp: 180, trF: 0.0, trD: 0.0,  breath: 0.04 },
-      smiling:    { st:  1.4, rate: 1.05, vol: 1.12, low: -1.0, mid: 2.2, high:  4.0, hp:   0, trF: 0.0, trD: 0.0,  breath: 0.0 },
-      weeping:    { st: -1.1, rate: 0.87, vol: 0.72, low:  1.8, mid: -1.0, high: -1.8, hp:   0, trF: 5.4, trD: 0.30, breath: 0.24 },
-      whispering: { st: -0.5, rate: 0.90, vol: 0.44, low: -9.5, mid: 2.0, high:  6.0, hp: 320, trF: 0.0, trD: 0.0,  breath: 0.46 },
-      sad:        { st: -1.8, rate: 0.87, vol: 0.72, low:  3.0, mid: -1.2, high: -4.2, hp:   0, trF: 3.2, trD: 0.08, breath: 0.08 },
-      excited:    { st:  2.1, rate: 1.16, vol: 1.26, low: -1.2, mid: 3.0, high:  4.2, hp:   0, trF: 0.0, trD: 0.0,  breath: 0.0 },
-      fearful:    { st:  1.6, rate: 1.13, vol: 0.84, low: -3.5, mid: 2.4, high:  2.5, hp: 160, trF: 8.4, trD: 0.22, breath: 0.16 },
-      commanding: { st: -2.1, rate: 0.93, vol: 1.28, low:  5.2, mid: 2.5, high:  0.8, hp:   0, trF: 0.0, trD: 0.0,  breath: 0.0 }
+      natural:    { st:  0.0, rate: 1.00, vol: 1.00, low:  0.0, mid:  0.0, high:  0.0, hp:   0, trF: 0.0, trD: 0.0,  breath: 0.0 },
+      angry:      { st:  0.7, rate: 1.08, vol: 1.24, low: -0.8, mid:  2.8, high:  1.4, hp:  90, trF: 0.0, trD: 0.0,  breath: 0.0 },
+      yelling:    { st:  1.5, rate: 1.12, vol: 1.38, low: -1.8, mid:  3.6, high:  2.2, hp: 140, trF: 0.0, trD: 0.0,  breath: 0.0 },
+      smiling:    { st:  0.9, rate: 1.04, vol: 1.08, low: -0.6, mid:  1.2, high:  2.4, hp:   0, trF: 0.0, trD: 0.0,  breath: 0.0 },
+      weeping:    { st: -0.7, rate: 0.89, vol: 0.76, low:  1.0, mid: -0.8, high: -1.4, hp:   0, trF: 4.8, trD: 0.14, breath: 0.0 },
+      whispering: { st: -0.3, rate: 0.92, vol: 0.48, low: -6.5, mid:  1.2, high:  3.8, hp: 260, trF: 0.0, trD: 0.0,  breath: 0.16 },
+      sad:        { st: -1.2, rate: 0.89, vol: 0.76, low:  1.8, mid: -0.8, high: -2.8, hp:   0, trF: 0.0, trD: 0.0,  breath: 0.0 },
+      excited:    { st:  1.3, rate: 1.12, vol: 1.20, low: -0.8, mid:  1.8, high:  2.6, hp:   0, trF: 0.0, trD: 0.0,  breath: 0.0 },
+      fearful:    { st:  1.0, rate: 1.10, vol: 0.85, low: -2.2, mid:  1.4, high:  1.6, hp: 130, trF: 7.2, trD: 0.10, breath: 0.0 },
+      commanding: { st: -1.4, rate: 0.94, vol: 1.24, low:  3.2, mid:  1.5, high:  0.5, hp:   0, trF: 0.0, trD: 0.0,  breath: 0.0 }
     };
     const m = MOD_WEB[modId] || MOD_WEB.natural;
     const effSt = options.useModTable ? (m.st * k) : (dsp.pitchSemitones || 0);
