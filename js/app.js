@@ -1,0 +1,908 @@
+/**
+ * MIK Voice Studio — Interactive Studio Console Controller
+ */
+
+(function () {
+  'use strict';
+
+  const V = window.MIK_VOICE_DATA;
+  const P = window.MIK_PROSODY;
+  const A = window.MIK_AUDIO;
+  const I = window.MIK_INTEGRATION;
+
+  const state = {
+    view: 'console',
+    voiceId: V.MIK_VOICES[0].id,
+    modulationId: 'natural',
+    dialectId: 'coastal_andhra',
+    intensity: 0.85,
+    flowMode: true,
+    overrides: {
+      pitchOffset: 0,
+      rateScale: 1.0,
+      warmthOffset: 0,
+      brightnessOffset: 0,
+      breathOffset: 0,
+      pauseMs: 60
+    },
+    filter: 'all',
+    search: '',
+    collapsedCats: new Set(),
+    allCollapsed: false,
+    quickCodeLang: 'js',
+    hubCodeLang: 'js',
+    lastBlob: null,
+    lastBuffer: null,
+    lastFilename: '',
+    history: [],
+    scene: [],
+    sceneGapMs: 70,
+    sceneBlob: null,
+    isPlaying: false,
+    animFrame: null
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => t.classList.add('hidden'), 2400);
+  }
+
+  function currentVoice() {
+    return V.getVoiceById(state.voiceId);
+  }
+  function currentMod() {
+    return V.getModulationById(state.modulationId);
+  }
+  function currentDialect() {
+    return V.getDialectById(state.dialectId);
+  }
+  function currentDsp() {
+    return V.computeEffectiveDsp(currentVoice(), currentMod(), state.intensity, {
+      pitchOffset: state.overrides.pitchOffset,
+      rateScale: state.overrides.rateScale,
+      warmthOffset: state.overrides.warmthOffset,
+      brightnessOffset: state.overrides.brightnessOffset,
+      breathOffset: state.overrides.breathOffset / 100,
+      pauseMs: state.flowMode ? state.overrides.pauseMs : Math.max(220, state.overrides.pauseMs)
+    });
+  }
+
+  function initials(name) {
+    const parts = String(name || 'M').trim().split(/\s+/);
+    return (parts[0][0] + (parts[1] ? parts[1][0] : (parts[0][1] || ''))).toUpperCase();
+  }
+
+  function switchView(viewId) {
+    state.view = viewId;
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.view === viewId);
+    });
+    document.querySelectorAll('.view').forEach((el) => {
+      el.classList.toggle('active', el.id === `view-${viewId}`);
+    });
+    if (viewId === 'integration') renderIntegrationHub();
+    if (viewId === 'providers') renderProvidersDiagnostics();
+    if (viewId === 'scene') renderSceneLines();
+  }
+
+  function renderVoiceTree() {
+    const tree = $('voiceTree');
+    const q = state.search.trim().toLowerCase();
+    const f = state.filter;
+    let visibleVoices = 0;
+    const html = [];
+
+    V.MIK_CATEGORIES.forEach((cat) => {
+      const voices = V.MIK_VOICES.filter((v) => {
+        if (v.categoryId !== cat.id) return false;
+        if (f === 'male' && v.gender !== 'male') return false;
+        if (f === 'female' && v.gender !== 'female') return false;
+        if (['child', 'youth', 'student', 'adult', 'middle', 'elder'].includes(f) && v.ageGroup !== f) return false;
+        if (q) {
+          const hay = `${v.name} ${v.teluguName} ${v.id} ${v.persona} ${cat.label} ${cat.teluguLabel}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+      if (!voices.length) return;
+      visibleVoices += voices.length;
+      const collapsed = state.collapsedCats.has(cat.id) && !q;
+      html.push(`
+        <div class="cat-group ${collapsed ? 'collapsed' : ''}" data-cat="${cat.id}">
+          <button class="cat-header" type="button" data-toggle-cat="${cat.id}">
+            <div class="cat-title-wrap">
+              <div class="cat-name"><span class="cat-dot" style="background:${cat.accent}"></span>${cat.label}</div>
+              <div class="cat-sub">${cat.teluguLabel} · ${cat.ageRange}</div>
+            </div>
+            <span class="cat-meta">${voices.length}</span>
+          </button>
+          <div class="cat-items">
+            ${voices.map((v) => `
+              <button class="voice-item ${v.id === state.voiceId ? 'active' : ''}" type="button" data-voice-id="${v.id}">
+                <div class="voice-item-main">
+                  <div class="voice-item-name">${v.name} <span class="voice-item-te">${v.teluguName}</span></div>
+                  <div class="voice-item-persona">${v.persona}</div>
+                </div>
+                <span class="voice-item-badge">${v.gender === 'male' ? '♂' : '♀'}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `);
+    });
+
+    tree.innerHTML = html.join('') || '<div class="empty-inline" style="padding:12px;">No voices match your filter.</div>';
+    $('voiceCountLabel').textContent = `${visibleVoices} voices · ${V.MIK_CATEGORIES.length} groups`;
+  }
+
+  function renderModulationGrid() {
+    const grid = $('modulationGrid');
+    grid.innerHTML = V.MIK_MODULATIONS.map((m) => `
+      <button
+        type="button"
+        class="mod-pad ${m.id === state.modulationId ? 'active' : ''}"
+        style="--mod-color:${m.color}"
+        data-mod-id="${m.id}"
+      >
+        <div class="mod-pad-top"><span>${m.label}</span><span class="mod-dot"></span></div>
+        <div class="mod-pad-te">${m.teluguLabel}</div>
+      </button>
+    `).join('');
+    $('activeModDesc').textContent = currentMod().description;
+  }
+
+  function renderDialectsAndPhrases() {
+    const sel = $('dialectSelect');
+    sel.innerHTML = V.MIK_DIALECTS.map((d) =>
+      `<option value="${d.id}" ${d.id === state.dialectId ? 'selected' : ''}>${d.label} (${d.teluguLabel})</option>`
+    ).join('');
+
+    const bar = $('phraseBar');
+    bar.innerHTML = `<button id="loadSampleBtn" type="button" class="chip chip-accent">Load Character Line</button>` +
+      P.QUICK_PHRASES.map((p, idx) =>
+        `<button type="button" class="chip" data-phrase-idx="${idx}">${p.label}</button>`
+      ).join('');
+  }
+
+  function renderActiveVoiceBanner() {
+    const v = currentVoice();
+    const av = $('activeAvatar');
+    av.textContent = initials(v.name);
+    av.style.background = `linear-gradient(135deg, ${v.accent}, #f5a623)`;
+    $('activeVoiceName').textContent = v.name;
+    $('activeVoiceTelugu').textContent = v.teluguName;
+    $('activeVoiceAge').textContent = v.ageRange;
+    $('activeVoiceGender').textContent = v.gender === 'male' ? 'Male' : 'Female';
+    $('activeVoiceCategory').textContent = `${v.categoryLabel} (${v.categoryTelugu})`;
+    $('activeVoicePersona').textContent = v.persona;
+    $('activeVoiceId').textContent = v.id;
+  }
+
+  function updateFlowAndCode() {
+    const text = $('scriptInput').value.trim() || currentVoice().sampleDialogue;
+    const dsp = currentDsp();
+    const flowText = P.normalizeTeluguFlow(text, { flowMode: state.flowMode, pauseMs: dsp.pauseMs });
+    $('flowPreviewText').textContent = flowText || '—';
+
+    const est = P.estimateDurationSeconds(flowText, dsp.rate);
+    $('durationBadge').textContent = `Est. ${est.toFixed(1)}s`;
+
+    $('dspReadout').innerHTML = `
+      <div class="readout-chip"><span>Pitch</span><strong>${dsp.pitchSemitones >= 0 ? '+' : ''}${dsp.pitchSemitones} st</strong></div>
+      <div class="readout-chip"><span>Rate</span><strong>${dsp.rate}×</strong></div>
+      <div class="readout-chip"><span>Energy</span><strong>${Math.round(dsp.volume * 100)}%</strong></div>
+      <div class="readout-chip"><span>Flow Gap</span><strong>${dsp.pauseMs} ms</strong></div>
+      <div class="readout-chip"><span>EQ L/M/H</span><strong>${Math.round(dsp.lowGain)}/${Math.round(dsp.midGain)}/${Math.round(dsp.highGain)}</strong></div>
+      <div class="readout-chip"><span>Tremolo</span><strong>${Math.round(dsp.tremoloDepth * 100)}%</strong></div>
+    `;
+
+    const cfg = A.loadConfig();
+    const snippets = I.buildSnippets({
+      text,
+      voice: currentVoice(),
+      modulation: currentMod(),
+      dialect: currentDialect(),
+      flowMode: state.flowMode,
+      pauseMs: dsp.pauseMs,
+      intensity: state.intensity,
+      baseUrl: cfg.localUrl
+    });
+
+    if (state.quickCodeLang === 'ssml') {
+      $('quickCodeBlock').textContent = P.buildSSML(
+        text, currentVoice(), currentMod(), currentDialect(), dsp,
+        { flowMode: state.flowMode, intensity: state.intensity }
+      );
+    } else {
+      $('quickCodeBlock').textContent = snippets[state.quickCodeLang] || snippets.js;
+    }
+
+    if ($('hubCodeBlock')) {
+      $('hubCodeBlock').textContent = snippets[state.hubCodeLang] || snippets.js;
+    }
+    drawWaveformIdle();
+  }
+
+  function drawWaveformIdle() {
+    if (state.isPlaying) return;
+    const canvas = $('waveformCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const mod = currentMod();
+    const bars = 88;
+    const gap = w / bars;
+    const seed = state.voiceId.length * 7 + state.modulationId.length * 13;
+
+    for (let i = 0; i < bars; i++) {
+      const env = Math.sin((i / bars) * Math.PI);
+      const wave = 0.25 + 0.75 * Math.abs(Math.sin(i * 0.37 + seed) * Math.cos(i * 0.14 + seed * 0.4));
+      const bh = Math.max(4, env * wave * (h * 0.62) * (0.6 + state.intensity * 0.4));
+      ctx.fillStyle = mod.color + '66';
+      ctx.beginPath();
+      ctx.roundRect(i * gap + gap * 0.2, (h - bh) / 2, Math.max(2, gap * 0.56), bh, 3);
+      ctx.fill();
+    }
+  }
+
+  function startWaveformAnim(isSimulated) {
+    state.isPlaying = true;
+    const canvas = $('waveformCanvas');
+    const ctx = canvas.getContext('2d');
+    const mod = currentMod();
+    let t = 0;
+
+    function tick() {
+      if (!state.isPlaying) {
+        drawWaveformIdle();
+        return;
+      }
+      t += 0.18;
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const freq = A.getAnalyserData();
+      const bars = 88;
+      const gap = w / bars;
+
+      for (let i = 0; i < bars; i++) {
+        let amp;
+        if (freq && !isSimulated) {
+          const idx = Math.min(freq.length - 1, Math.floor((i / bars) * freq.length * 0.7));
+          amp = 0.08 + (freq[idx] / 255) * 0.92;
+        } else {
+          const env = Math.sin((i / bars) * Math.PI);
+          amp = 0.12 + env * (0.35 + 0.65 * Math.abs(Math.sin(t + i * 0.28) * Math.cos(t * 0.65 - i * 0.12)));
+        }
+        const bh = Math.max(4, amp * (h * 0.78));
+        ctx.fillStyle = i % 3 === 0 ? '#2dd4bf' : mod.color;
+        ctx.beginPath();
+        ctx.roundRect(i * gap + gap * 0.2, (h - bh) / 2, Math.max(2, gap * 0.56), bh, 3);
+        ctx.fill();
+      }
+      state.animFrame = requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  function stopPlayback() {
+    A.stopAll();
+    state.isPlaying = false;
+    if (state.animFrame) cancelAnimationFrame(state.animFrame);
+    $('stopBtn').disabled = true;
+    $('statusText').textContent = 'Ready';
+    drawWaveformIdle();
+  }
+
+  async function updateEngineBadge() {
+    const res = await A.probeLocalServer();
+    const resolved = A.resolveProvider();
+    const pill = $('engineBadge');
+    const txt = $('engineBadgeText');
+    const labels = {
+      local: `Local API (${res.info?.defaultEngine || 'online'})`,
+      sarvam: 'Sarvam AI Bulbul',
+      gemini: 'Gemini 2.5 TTS',
+      azure: 'Azure Neural te-IN',
+      google: 'Google Cloud te-IN',
+      elevenlabs: 'ElevenLabs v2',
+      browser: 'Browser Speech (te-IN)'
+    };
+    txt.textContent = labels[resolved] || resolved;
+    pill.classList.toggle('online', resolved !== 'browser' || A.listBrowserTeluguVoices().length > 0);
+  }
+
+  async function handleSynthesize() {
+    const rawText = $('scriptInput').value.trim() || currentVoice().sampleDialogue;
+    const voice = currentVoice();
+    const mod = currentMod();
+    const dialect = currentDialect();
+    const dsp = currentDsp();
+
+    stopPlayback();
+    $('synthBtn').disabled = true;
+    $('stopBtn').disabled = false;
+    $('providerNotice').classList.add('hidden');
+    $('statusText').textContent = `Synthesizing ${voice.name} · ${mod.label}...`;
+
+    try {
+      const result = await A.synthesize({
+        text: rawText,
+        voice,
+        modulation: mod,
+        dialect,
+        dsp,
+        intensity: state.intensity,
+        flowMode: state.flowMode,
+        overrides: state.overrides
+      }, {
+        onEnd: () => {
+          state.isPlaying = false;
+          $('stopBtn').disabled = true;
+          $('synthBtn').disabled = false;
+          $('statusText').textContent = `Done · ${voice.name} (${mod.label})`;
+        }
+      });
+
+      if (result.isLiveSpeech) {
+        startWaveformAnim(true);
+        if (!result.hasTeluguVoice) {
+          const notice = $('providerNotice');
+          notice.innerHTML = `No native <code>te-IN</code> voice was detected in this browser. For authentic Andhra Telugu studio audio &amp; WAV export, launch the <strong>Linux MIK App</strong> (with <code>edge-tts</code>) or add a <strong>Sarvam AI / Gemini</strong> key in <strong>Providers</strong>.`;
+          notice.classList.remove('hidden');
+        }
+        $('statusText').textContent = `Speaking via ${result.engine}`;
+        pushHistory({ voice, mod, text: rawText, engine: result.engine, blob: null });
+      } else {
+        state.lastBlob = result.blob;
+        state.lastBuffer = result.buffer;
+        state.lastFilename = `${voice.id}_${mod.id}.wav`;
+        $('downloadWavBtn').disabled = false;
+        $('durationBadge').textContent = `${result.buffer.duration.toFixed(2)}s`;
+        $('statusText').textContent = `Playing · ${result.engine}`;
+        startWaveformAnim(false);
+        A.playAudioBuffer(result.buffer, () => {
+          state.isPlaying = false;
+          $('stopBtn').disabled = true;
+          $('statusText').textContent = `Ready · ${result.engine}`;
+          drawWaveformIdle();
+        });
+        pushHistory({ voice, mod, text: rawText, engine: result.engine, blob: result.blob });
+      }
+    } catch (err) {
+      state.isPlaying = false;
+      $('stopBtn').disabled = true;
+      $('statusText').textContent = 'Synthesis failed';
+      const notice = $('providerNotice');
+      notice.textContent = err.message || String(err);
+      notice.classList.remove('hidden');
+      showToast('Synthesis error — check Providers');
+    } finally {
+      $('synthBtn').disabled = false;
+    }
+  }
+
+  function pushHistory(entry) {
+    state.history.unshift({
+      id: Date.now() + Math.random(),
+      voiceId: entry.voice.id,
+      voiceName: entry.voice.name,
+      modId: entry.mod.id,
+      modLabel: entry.mod.label,
+      modColor: entry.mod.color,
+      text: entry.text,
+      engine: entry.engine,
+      blob: entry.blob
+    });
+    state.history = state.history.slice(0, 8);
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const el = $('historyList');
+    if (!state.history.length) {
+      el.innerHTML = '<div class="empty-inline">Synthesize a dialogue to save quick-replay takes here.</div>';
+      return;
+    }
+    el.innerHTML = state.history.map((h, i) => `
+      <div class="history-item">
+        <div class="history-meta">
+          <div class="history-title">
+            <span class="mod-dot" style="background:${h.modColor}"></span>
+            <span>${h.voiceName} · ${h.modLabel}</span>
+            <span class="mono-xs">${h.engine}</span>
+          </div>
+          <div class="history-text">${escapeHtml(h.text)}</div>
+        </div>
+        <div style="display:flex;gap:5px;">
+          <button type="button" class="btn btn-ghost btn-xs" data-replay-idx="${i}">Load</button>
+          ${h.blob ? `<button type="button" class="btn btn-ghost btn-xs" data-dl-idx="${i}">WAV</button>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // Scene Script
+  function loadDemoScene() {
+    state.scene = [
+      { voiceId: 'child_boy_01_chintu', modulationId: 'excited', text: 'తాతయ్యా ఈరోజు స్కూల్లో నాకు ఫస్ట్ ప్రైజ్ వచ్చింది చూడండి!' },
+      { voiceId: 'grandfather_01_ramaiah', modulationId: 'smiling', text: 'అబ్బా భలే చేశావ్ రా నాన్నా నిజంగా నాకు చాలా సంతోషంగా ఉంది!' },
+      { voiceId: 'married_woman_01_padma', modulationId: 'natural', text: 'అందరూ చేతులు కడుక్కోండి వేడివేడిగా భోజనం సిద్ధంగా ఉంది.' },
+      { voiceId: 'middle_man_authority_01_krishna_murthy', modulationId: 'commanding', text: 'సరే పదండి సాయంత్రం లోపల ఊరికి బయల్దేరాలి అందరూ తయారవ్వండి.' }
+    ];
+    renderSceneLines();
+  }
+
+  function renderSceneLines() {
+    const wrap = $('sceneLines');
+    if (!state.scene.length) {
+      wrap.innerHTML = '<div class="empty-inline" style="padding:16px;">No dialogue lines yet. Click <strong>Load Family Demo</strong> or <strong>+ Add Line</strong>.</div>';
+      return;
+    }
+    const voiceOpts = V.MIK_VOICES.map((v) =>
+      `<option value="${v.id}">${v.name} (${v.categoryLabel})</option>`
+    ).join('');
+    const modOpts = V.MIK_MODULATIONS.map((m) =>
+      `<option value="${m.id}">${m.label} (${m.teluguLabel})</option>`
+    ).join('');
+
+    wrap.innerHTML = state.scene.map((line, i) => `
+      <div class="scene-line" data-line-idx="${i}">
+        <span class="scene-idx">${String(i + 1).padStart(2, '0')}</span>
+        <select class="select-sm scene-voice" data-idx="${i}">${voiceOpts}</select>
+        <select class="select-sm scene-mod" data-idx="${i}">${modOpts}</select>
+        <input class="input scene-text" type="text" data-idx="${i}" value="${escapeHtml(line.text)}" placeholder="తెలుగు డైలాగ్..." />
+        <div class="scene-line-btns">
+          <button type="button" class="btn btn-ghost btn-xs" data-scene-play="${i}" title="Preview line">▶</button>
+          <button type="button" class="btn btn-ghost btn-xs" data-scene-del="${i}" title="Remove line">✕</button>
+        </div>
+      </div>
+    `).join('');
+
+    wrap.querySelectorAll('.scene-voice').forEach((sel) => { sel.value = state.scene[sel.dataset.idx].voiceId; });
+    wrap.querySelectorAll('.scene-mod').forEach((sel) => { sel.value = state.scene[sel.dataset.idx].modulationId; });
+  }
+
+  async function renderFullScene() {
+    if (!state.scene.length) return showToast('Add at least one dialogue line');
+    const status = $('sceneStatus');
+    status.textContent = `Rendering ${state.scene.length} lines...`;
+    $('renderSceneBtn').disabled = true;
+
+    const buffers = [];
+    let liveFallbackUsed = false;
+
+    try {
+      for (let i = 0; i < state.scene.length; i++) {
+        const line = state.scene[i];
+        const voice = V.getVoiceById(line.voiceId);
+        const mod = V.getModulationById(line.modulationId);
+        const dsp = V.computeEffectiveDsp(voice, mod, 0.85, { pauseMs: state.sceneGapMs });
+        status.textContent = `Line ${i + 1}/${state.scene.length}: ${voice.name} (${mod.label})...`;
+        const res = await A.synthesize({
+          text: line.text,
+          voice,
+          modulation: mod,
+          dialect: currentDialect(),
+          dsp,
+          intensity: 0.85,
+          flowMode: true,
+          overrides: {}
+        });
+        if (res.isLiveSpeech) {
+          liveFallbackUsed = true;
+        } else {
+          buffers.push({ buffer: res.buffer, gapMs: state.sceneGapMs });
+        }
+      }
+
+      if (buffers.length) {
+        const stitched = A.stitchBuffers(buffers);
+        state.sceneBlob = A.audioBufferToWavBlob(stitched);
+        $('downloadSceneBtn').disabled = false;
+        A.playAudioBuffer(stitched);
+        status.textContent = `Scene rendered (${stitched.duration.toFixed(2)}s seamless WAV)`;
+        showToast('Full scene rendered & playing!');
+      } else if (liveFallbackUsed) {
+        status.textContent = 'Played via browser speech (connect Local Server or API key for stitched WAV export).';
+      }
+    } catch (err) {
+      status.textContent = `Error: ${err.message}`;
+      showToast('Scene render failed');
+    } finally {
+      $('renderSceneBtn').disabled = false;
+    }
+  }
+
+  // Integration Hub
+  function renderIntegrationHub() {
+    const cfg = A.loadConfig();
+    $('apiBaseLabel').textContent = cfg.localUrl;
+    $('castSummaryGrid').innerHTML = V.MIK_CATEGORIES.map((c) => {
+      const count = V.MIK_VOICES.filter((v) => v.categoryId === c.id).length;
+      return `<div class="cast-card"><span>${c.label}</span><strong>${count} × 10</strong></div>`;
+    }).join('');
+    updateFlowAndCode();
+  }
+
+  // Providers
+  function populateProviderForm() {
+    const cfg = A.loadConfig();
+    $('cfgProvider').value = cfg.provider;
+    $('cfgLocalUrl').value = cfg.localUrl;
+    $('cfgSarvamKey').value = cfg.sarvamKey;
+    $('cfgGeminiKey').value = cfg.geminiKey;
+    $('cfgAzureKey').value = cfg.azureKey;
+    $('cfgAzureRegion').value = cfg.azureRegion;
+    $('cfgGoogleKey').value = cfg.googleKey;
+    $('cfgElevenKey').value = cfg.elevenKey;
+  }
+
+  async function renderProvidersDiagnostics() {
+    populateProviderForm();
+    const probe = await A.probeLocalServer();
+    const cfg = A.loadConfig();
+    const teVoices = A.listBrowserTeluguVoices();
+    const rows = [
+      ['Local MIK REST Server', probe.online ? `<span class="ok">Online (${probe.info?.defaultEngine || 'ready'})</span>` : `<span class="warn">Offline</span>`],
+      ['Total Studio Cast', `<span class="ok">${V.MIK_VOICES.length} voices · ${V.MIK_MODULATIONS.length} modulations</span>`],
+      ['Sarvam AI Bulbul Key', cfg.sarvamKey ? `<span class="ok">Configured</span>` : `<span class="muted-xs">Not set</span>`],
+      ['Gemini 2.5 TTS Key', cfg.geminiKey ? `<span class="ok">Configured</span>` : `<span class="muted-xs">Not set</span>`],
+      ['Azure Neural Key', cfg.azureKey ? `<span class="ok">Configured</span>` : `<span class="muted-xs">Not set</span>`],
+      ['Google Cloud TTS Key', cfg.googleKey ? `<span class="ok">Configured</span>` : `<span class="muted-xs">Not set</span>`],
+      ['ElevenLabs Key', cfg.elevenKey ? `<span class="ok">Configured</span>` : `<span class="muted-xs">Not set</span>`],
+      ['Browser te-IN Voices', teVoices.length ? `<span class="ok">${teVoices.length} installed</span>` : `<span class="warn">None detected</span>`]
+    ];
+    $('diagList').innerHTML = rows.map(([k, v]) => `<div class="diag-row"><span>${k}</span>${v}</div>`).join('');
+  }
+
+  function bindEvents() {
+    // Nav tabs
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+    $('engineBadge').addEventListener('click', () => switchView('providers'));
+
+    // Theme
+    $('themeToggle').addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      $('themeIcon').textContent = next === 'dark' ? '☀' : '☾';
+      localStorage.setItem('mik_theme', next);
+    });
+
+    // Export manifest
+    const doExportManifest = () => {
+      I.downloadJson(V.exportManifest(), 'mik-voice-manifest.json');
+      showToast('Exported 80-voice manifest JSON');
+    };
+    $('exportManifestBtn').addEventListener('click', doExportManifest);
+    $('downloadManifestBtn2').addEventListener('click', doExportManifest);
+
+    // Search & filters
+    $('voiceSearch').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderVoiceTree();
+    });
+    $('ageFilterChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-filter]');
+      if (!chip) return;
+      state.filter = chip.dataset.filter;
+      document.querySelectorAll('#ageFilterChips .chip').forEach((c) => c.classList.toggle('active', c === chip));
+      renderVoiceTree();
+    });
+    $('toggleAllGroupsBtn').addEventListener('click', () => {
+      state.allCollapsed = !state.allCollapsed;
+      if (state.allCollapsed) {
+        V.MIK_CATEGORIES.forEach((c) => state.collapsedCats.add(c.id));
+        $('toggleAllGroupsBtn').textContent = 'Expand';
+      } else {
+        state.collapsedCats.clear();
+        $('toggleAllGroupsBtn').textContent = 'Collapse';
+      }
+      renderVoiceTree();
+    });
+
+    $('voiceTree').addEventListener('click', (e) => {
+      const catBtn = e.target.closest('[data-toggle-cat]');
+      if (catBtn) {
+        const id = catBtn.dataset.toggleCat;
+        if (state.collapsedCats.has(id)) state.collapsedCats.delete(id);
+        else state.collapsedCats.add(id);
+        renderVoiceTree();
+        return;
+      }
+      const vBtn = e.target.closest('[data-voice-id]');
+      if (vBtn) {
+        state.voiceId = vBtn.dataset.voiceId;
+        renderVoiceTree();
+        renderActiveVoiceBanner();
+        updateFlowAndCode();
+      }
+    });
+
+    // Copy voice ID
+    $('copyVoiceIdBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(state.voiceId);
+      showToast(`Copied: ${state.voiceId}`);
+    });
+
+    // Modulations
+    $('modulationGrid').addEventListener('click', (e) => {
+      const pad = e.target.closest('[data-mod-id]');
+      if (!pad) return;
+      state.modulationId = pad.dataset.modId;
+      renderModulationGrid();
+      updateFlowAndCode();
+    });
+    $('modIntensity').addEventListener('input', (e) => {
+      state.intensity = Number(e.target.value) / 100;
+      $('modIntensityVal').textContent = `${e.target.value}%`;
+      updateFlowAndCode();
+    });
+
+    // Composer
+    $('dialectSelect').addEventListener('change', (e) => {
+      state.dialectId = e.target.value;
+      updateFlowAndCode();
+    });
+    $('flowModeToggle').addEventListener('change', (e) => {
+      state.flowMode = e.target.checked;
+      updateFlowAndCode();
+    });
+    $('scriptInput').addEventListener('input', updateFlowAndCode);
+    $('phraseBar').addEventListener('click', (e) => {
+      if (e.target.id === 'loadSampleBtn') {
+        $('scriptInput').value = currentVoice().sampleDialogue;
+        updateFlowAndCode();
+        return;
+      }
+      const pBtn = e.target.closest('[data-phrase-idx]');
+      if (pBtn) {
+        $('scriptInput').value = P.QUICK_PHRASES[Number(pBtn.dataset.phraseIdx)].text;
+        updateFlowAndCode();
+      }
+    });
+
+    // Transport
+    $('synthBtn').addEventListener('click', handleSynthesize);
+    $('stopBtn').addEventListener('click', stopPlayback);
+    $('downloadWavBtn').addEventListener('click', () => {
+      if (!state.lastBlob) return;
+      I.downloadBlob(state.lastBlob, state.lastFilename || 'mik_voice.wav');
+      showToast('Downloaded WAV');
+    });
+    $('copyCurlBtn').addEventListener('click', () => {
+      const cfg = A.loadConfig();
+      const s = I.buildSnippets({
+        text: $('scriptInput').value.trim() || currentVoice().sampleDialogue,
+        voice: currentVoice(),
+        modulation: currentMod(),
+        dialect: currentDialect(),
+        flowMode: state.flowMode,
+        pauseMs: currentDsp().pauseMs,
+        intensity: state.intensity,
+        baseUrl: cfg.localUrl
+      });
+      navigator.clipboard?.writeText(s.curl);
+      showToast('Copied cURL command');
+    });
+    $('addToSceneBtn').addEventListener('click', () => {
+      state.scene.push({
+        voiceId: state.voiceId,
+        modulationId: state.modulationId,
+        text: $('scriptInput').value.trim() || currentVoice().sampleDialogue
+      });
+      showToast('Added line to Scene Script');
+    });
+
+    // Fine-tune sliders
+    const sliderBindings = [
+      ['pitchOffset', 'pitchOffset', (v) => `${v >= 0 ? '+' : ''}${Number(v).toFixed(1)} st`],
+      ['rateScale', 'rateScale', (v) => `${Number(v).toFixed(2)}×`],
+      ['warmthOffset', 'warmthOffset', (v) => `${v >= 0 ? '+' : ''}${v} dB`],
+      ['brightnessOffset', 'brightnessOffset', (v) => `${v >= 0 ? '+' : ''}${v} dB`],
+      ['breathOffset', 'breathOffset', (v) => `${v}%`],
+      ['pauseMs', 'pauseMs', (v) => `${v} ms`]
+    ];
+    sliderBindings.forEach(([id, key, fmt]) => {
+      $(id).addEventListener('input', (e) => {
+        state.overrides[key] = Number(e.target.value);
+        $(`${id}Val`).textContent = fmt(e.target.value);
+        updateFlowAndCode();
+      });
+    });
+    $('resetDspBtn').addEventListener('click', () => {
+      state.overrides = { pitchOffset: 0, rateScale: 1.0, warmthOffset: 0, brightnessOffset: 0, breathOffset: 0, pauseMs: 60 };
+      sliderBindings.forEach(([id, key, fmt]) => {
+        $(id).value = state.overrides[key];
+        $(`${id}Val`).textContent = fmt(state.overrides[key]);
+      });
+      updateFlowAndCode();
+      showToast('DSP tuning reset');
+    });
+
+    // Code tabs
+    $('quickCodeTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-lang]');
+      if (!btn) return;
+      state.quickCodeLang = btn.dataset.lang;
+      document.querySelectorAll('#quickCodeTabs .mini-tab').forEach((b) => b.classList.toggle('active', b === btn));
+      updateFlowAndCode();
+    });
+    $('copyQuickCodeBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText($('quickCodeBlock').textContent);
+      showToast('Copied integration snippet');
+    });
+    $('hubCodeTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-lang]');
+      if (!btn) return;
+      state.hubCodeLang = btn.dataset.lang;
+      document.querySelectorAll('#hubCodeTabs .mini-tab').forEach((b) => b.classList.toggle('active', b === btn));
+      updateFlowAndCode();
+    });
+    $('copyHubCodeBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText($('hubCodeBlock').textContent);
+      showToast('Copied integration code');
+    });
+
+    // History
+    $('historyList').addEventListener('click', (e) => {
+      const rBtn = e.target.closest('[data-replay-idx]');
+      if (rBtn) {
+        const h = state.history[Number(rBtn.dataset.replayIdx)];
+        state.voiceId = h.voiceId;
+        state.modulationId = h.modId;
+        $('scriptInput').value = h.text;
+        renderVoiceTree();
+        renderActiveVoiceBanner();
+        renderModulationGrid();
+        updateFlowAndCode();
+        handleSynthesize();
+        return;
+      }
+      const dBtn = e.target.closest('[data-dl-idx]');
+      if (dBtn) {
+        const h = state.history[Number(dBtn.dataset.dlIdx)];
+        if (h.blob) I.downloadBlob(h.blob, `${h.voiceId}_${h.modId}.wav`);
+      }
+    });
+    $('clearHistoryBtn').addEventListener('click', () => {
+      state.history = [];
+      renderHistory();
+    });
+
+    // Scene Script
+    $('loadDemoSceneBtn').addEventListener('click', loadDemoScene);
+    $('addSceneLineBtn').addEventListener('click', () => {
+      state.scene.push({ voiceId: state.voiceId, modulationId: state.modulationId, text: currentVoice().sampleDialogue });
+      renderSceneLines();
+    });
+    $('sceneGapSlider').addEventListener('input', (e) => {
+      state.sceneGapMs = Number(e.target.value);
+      $('sceneGapVal').textContent = `${state.sceneGapMs} ms`;
+    });
+    $('renderSceneBtn').addEventListener('click', renderFullScene);
+    $('downloadSceneBtn').addEventListener('click', () => {
+      if (state.sceneBlob) I.downloadBlob(state.sceneBlob, 'mik_scene_dialogue.wav');
+    });
+    $('sceneLines').addEventListener('change', (e) => {
+      const idx = e.target.dataset.idx;
+      if (idx === undefined) return;
+      if (e.target.classList.contains('scene-voice')) state.scene[idx].voiceId = e.target.value;
+      if (e.target.classList.contains('scene-mod')) state.scene[idx].modulationId = e.target.value;
+    });
+    $('sceneLines').addEventListener('input', (e) => {
+      if (e.target.classList.contains('scene-text')) state.scene[e.target.dataset.idx].text = e.target.value;
+    });
+    $('sceneLines').addEventListener('click', async (e) => {
+      const del = e.target.closest('[data-scene-del]');
+      if (del) {
+        state.scene.splice(Number(del.dataset.sceneDel), 1);
+        renderSceneLines();
+        return;
+      }
+      const play = e.target.closest('[data-scene-play]');
+      if (play) {
+        const line = state.scene[Number(play.dataset.scenePlay)];
+        state.voiceId = line.voiceId;
+        state.modulationId = line.modulationId;
+        $('scriptInput').value = line.text;
+        await handleSynthesize();
+      }
+    });
+
+    // API Ping & Providers
+    $('pingApiBtn').addEventListener('click', async () => {
+      const box = $('apiPingResult');
+      box.textContent = 'Pinging local MIK REST server...';
+      const res = await A.probeLocalServer();
+      if (res.online) {
+        box.innerHTML = `<span class="ok">● Online</span> — ${escapeHtml(JSON.stringify(res.info))}`;
+      } else {
+        box.innerHTML = `<span class="warn">● Offline</span> — Start the MIK Linux Desktop app or run <code>python3 linux/server.py</code>`;
+      }
+      updateEngineBadge();
+    });
+
+    $('saveProvidersBtn').addEventListener('click', async () => {
+      A.saveConfig({
+        provider: $('cfgProvider').value,
+        localUrl: $('cfgLocalUrl').value.trim() || 'http://127.0.0.1:8787',
+        sarvamKey: $('cfgSarvamKey').value.trim(),
+        geminiKey: $('cfgGeminiKey').value.trim(),
+        azureKey: $('cfgAzureKey').value.trim(),
+        azureRegion: $('cfgAzureRegion').value.trim() || 'centralindia',
+        googleKey: $('cfgGoogleKey').value.trim(),
+        elevenKey: $('cfgElevenKey').value.trim()
+      });
+      await updateEngineBadge();
+      await renderProvidersDiagnostics();
+      updateFlowAndCode();
+      showToast('Provider settings saved locally');
+    });
+  }
+
+  function applyQueryParams() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'embed') document.body.classList.add('embed-mode');
+    const vParam = params.get('voice');
+    if (vParam && V.MIK_VOICES.some((v) => v.id === vParam)) state.voiceId = vParam;
+    const mParam = params.get('mod');
+    if (mParam && V.MIK_MODULATIONS.some((m) => m.id === mParam)) state.modulationId = mParam;
+    const savedTheme = localStorage.getItem('mik_theme');
+    if (savedTheme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+      $('themeIcon').textContent = '☾';
+    }
+  }
+
+  function init() {
+    applyQueryParams();
+    renderVoiceTree();
+    renderActiveVoiceBanner();
+    renderModulationGrid();
+    renderDialectsAndPhrases();
+    $('scriptInput').value = currentVoice().sampleDialogue;
+    loadDemoScene();
+    bindEvents();
+    updateFlowAndCode();
+    updateEngineBadge();
+
+    // Refresh browser speech voices when loaded async
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => updateEngineBadge();
+    }
+
+    // PostMessage bridge for embedding in external studio apps
+    I.initPostMessageBridge({
+      onSynth: async (msg) => {
+        if (msg.voiceId) state.voiceId = msg.voiceId;
+        if (msg.modulation) state.modulationId = msg.modulation;
+        if (typeof msg.flowMode === 'boolean') state.flowMode = msg.flowMode;
+        if (msg.text) $('scriptInput').value = msg.text;
+        renderVoiceTree();
+        renderActiveVoiceBanner();
+        renderModulationGrid();
+        updateFlowAndCode();
+        await handleSynthesize();
+        return { voiceId: state.voiceId, modulation: state.modulationId, filename: state.lastFilename };
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

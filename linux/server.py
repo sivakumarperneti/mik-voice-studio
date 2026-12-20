@@ -1,0 +1,514 @@
+#!/usr/bin/env python3
+"""
+MIK voice studio — Local Linux REST API & Web Server
+Serves the web application AND exposes a CORS-enabled studio TTS REST API with:
+- Canonical 80 Andhra Telugu voices × 10 expressive modulations
+- Multi-provider synthesis (Sarvam AI, Gemini TTS, Azure Neural, Google Cloud,
+  ElevenLabs, free edge-tts te-IN Neural, espeak-ng offline fallback)
+- Real ffmpeg DSP pitch/formant/EQ/tremolo/compression + zero-pause flow trimming
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+import math
+import mimetypes
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import parse_qs, urlparse
+
+APP_NAME = "MIK voice studio"
+VERSION = "1.0.0"
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+MANIFEST_PATH = ROOT_DIR / "assets" / "voices.json"
+
+
+def load_manifest() -> Dict[str, Any]:
+    with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+MANIFEST = load_manifest()
+VOICES_BY_ID = {v["id"]: v for v in MANIFEST["voices"]}
+MODS_BY_ID = {m["id"]: m for m in MANIFEST["modulations"]}
+DIALECTS_BY_ID = {d["id"]: d for d in MANIFEST["dialects"]}
+
+
+def detect_capabilities() -> Dict[str, Any]:
+    has_ffmpeg = bool(shutil.which("ffmpeg"))
+    has_edge_cli = bool(shutil.which("edge-tts"))
+    has_espeak = bool(shutil.which("espeak-ng"))
+    has_edge_py = False
+    try:
+        import edge_tts  # noqa: F401
+        has_edge_py = True
+    except Exception:
+        has_edge_py = False
+
+    default_engine = "none"
+    if os.environ.get("SARVAM_API_KEY"):
+        default_engine = "sarvam"
+    elif os.environ.get("GEMINI_API_KEY"):
+        default_engine = "gemini"
+    elif os.environ.get("AZURE_SPEECH_KEY"):
+        default_engine = "azure"
+    elif os.environ.get("GOOGLE_TTS_API_KEY"):
+        default_engine = "google"
+    elif os.environ.get("ELEVENLABS_API_KEY"):
+        default_engine = "elevenlabs"
+    elif has_edge_py or has_edge_cli:
+        default_engine = "edge-tts"
+    elif has_espeak:
+        default_engine = "espeak-ng"
+
+    return {
+        "ffmpeg": has_ffmpeg,
+        "edgeTts": has_edge_py or has_edge_cli,
+        "espeakNg": has_espeak,
+        "defaultEngine": default_engine,
+    }
+
+
+def normalize_telugu_flow(text: str, flow_mode: bool = True, pause_ms: int = 60) -> str:
+    t = str(text or "").strip()
+    if not t:
+        return ""
+    repls = [
+        (r"\bDr\.\s*", "డాక్టర్ "),
+        (r"\bMr\.\s*", "శ్రీ "),
+        (r"\bMrs\.\s*", "శ్రీమతి "),
+        (r"\bMs\.\s*", "కుమారి "),
+        (r"\bNo\.\s*", "నంబర్ "),
+        (r"\bRs\.?\s*", "రూపాయలు "),
+        (r"₹\s*", "రూపాయలు "),
+    ]
+    for pat, rep in repls:
+        t = re.sub(pat, rep, t, flags=re.IGNORECASE)
+    t = re.sub(r"\.{2,}|…+", " " if flow_mode else ", ", t)
+    t = re.sub(r"[–—]+|-{2,}", " ", t)
+    t = re.sub(r"[\r\n]+", " " if flow_mode else ". ", t)
+    if flow_mode and pause_ms <= 60:
+        t = re.sub(r"[,;:|]", " ", t)
+        t = re.sub(r"\.(?=\s+\S)", " ", t)
+    elif flow_mode and pause_ms <= 180:
+        t = re.sub(r"[,;:|]", " ", t)
+    t = re.sub(r"([!?।.]){2,}", r"\1", t)
+    t = re.sub(r"\u200B", "", t)
+    t = re.sub(r"[ \t]{2,}", " ", t).strip()
+    return t
+
+
+def compute_dsp(voice: Dict[str, Any], mod: Dict[str, Any], intensity: float = 0.85, overrides: Optional[Dict[str, Any]] = None) -> Dict[str, float]:
+    base = voice.get("acoustic", {})
+    md = mod.get("dsp", {})
+    ov = overrides or {}
+    k = max(0.0, min(1.0, float(intensity)))
+
+    pitch_st = float(base.get("pitch", 0)) + float(md.get("pitch", 0)) * k + float(ov.get("pitchOffset", 0))
+    rate = max(0.62, min(1.55, float(base.get("rate", 1.0)) * (1 + (float(md.get("rate", 1.0)) - 1) * k) * float(ov.get("rateScale", 1.0))))
+    vol = max(0.35, min(1.55, float(base.get("volume", 1.0)) * (1 + (float(md.get("volume", 1.0)) - 1) * k)))
+    low_g = float(base.get("lowGain", 0)) + float(md.get("lowGain", 0)) * k + float(ov.get("warmthOffset", 0))
+    mid_g = float(base.get("midGain", 0)) + float(md.get("midGain", 0)) * k
+    high_g = float(base.get("highGain", 0)) + float(md.get("highGain", 0)) * k + float(ov.get("brightnessOffset", 0))
+    trem_freq = float(md.get("tremoloFreq", 0)) or (4.4 if float(base.get("tremolo", 0)) > 0 else 0.0)
+    trem_depth = min(0.45, float(base.get("tremolo", 0)) + float(md.get("tremoloDepth", 0)) * k)
+    pause_ms = float(ov["pauseMs"]) if "pauseMs" in ov and ov["pauseMs"] is not None else float(md.get("pauseFactor", 0.12)) * 1000.0
+
+    return {
+        "pitchSemitones": round(pitch_st, 2),
+        "pitchRatio": round(math.pow(2.0, pitch_st / 12.0), 4),
+        "rate": round(rate, 3),
+        "volume": round(vol, 3),
+        "lowGain": round(low_g, 2),
+        "midGain": round(mid_g, 2),
+        "highGain": round(high_g, 2),
+        "tremoloFreq": round(trem_freq, 2),
+        "tremoloDepth": round(trem_depth, 3),
+        "pauseMs": max(0.0, pause_ms),
+    }
+
+
+def _http_json(url: str, payload: Dict[str, Any], headers: Dict[str, str], timeout: int = 45) -> Tuple[bytes, Dict[str, str]]:
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **headers}, method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read(), dict(resp.headers.items())
+
+
+def _synth_edge(text: str, voice: Dict[str, Any], dsp: Dict[str, float], out_path: Path) -> bool:
+    edge_voice = voice.get("providerHints", {}).get("edge", "te-IN-MohanNeural")
+    rate_pct = f"{'+' if dsp['rate'] >= 1 else ''}{int(round((dsp['rate'] - 1) * 100))}%"
+    pitch_hz = f"{'+' if dsp['pitchSemitones'] >= 0 else ''}{int(round(dsp['pitchSemitones'] * 6))}Hz"
+
+    # Prefer Python module when installed
+    try:
+        import asyncio
+        import edge_tts
+
+        async def _run():
+            comm = edge_tts.Communicate(text=text, voice=edge_voice, rate=rate_pct, pitch=pitch_hz)
+            await comm.save(str(out_path))
+
+        asyncio.run(_run())
+        return out_path.exists() and out_path.stat().st_size > 200
+    except Exception:
+        pass
+
+    cli = shutil.which("edge-tts")
+    if cli:
+        cmd = [cli, "--voice", edge_voice, f"--rate={rate_pct}", f"--pitch={pitch_hz}", "--text", text, "--write-media", str(out_path)]
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
+        return res.returncode == 0 and out_path.exists() and out_path.stat().st_size > 200
+    return False
+
+
+def _synth_sarvam(text: str, voice: Dict[str, Any], dsp: Dict[str, float], api_key: str, out_path: Path) -> None:
+    speaker = voice.get("providerHints", {}).get("sarvam", "meera")
+    body = {
+        "inputs": [text],
+        "target_language_code": "te-IN",
+        "speaker": speaker,
+        "pitch": max(-0.75, min(0.75, dsp["pitchSemitones"] / 12.0)),
+        "pace": max(0.5, min(2.0, dsp["rate"])),
+        "loudness": max(0.5, min(2.0, dsp["volume"])),
+        "speech_sample_rate": 24000,
+        "enable_preprocessing": True,
+        "model": "bulbul:v2",
+    }
+    raw, _ = _http_json("https://api.sarvam.ai/text-to-speech", body, {"api-subscription-key": api_key})
+    parsed = json.loads(raw.decode("utf-8"))
+    out_path.write_bytes(base64.b64decode(parsed["audios"][0]))
+
+
+def _synth_gemini(text: str, voice: Dict[str, Any], mod: Dict[str, Any], dialect: Dict[str, Any], flow_mode: bool, pause_ms: float, api_key: str, out_path: Path) -> None:
+    flow_line = (
+        "Deliver in continuous seamless dialogue flow with zero awkward pauses."
+        if flow_mode
+        else f"Use natural pauses around {int(pause_ms)}ms between sentences."
+    )
+    prompt = (
+        f"Character: {voice['name']} ({voice['teluguName']}), {voice['categoryLabel']}, {voice['ageRange']}, {voice['gender']}.\n"
+        f"Dialect: {dialect.get('promptCue', 'authentic Andhra Telugu')}.\n"
+        f"Expression ({mod['label']}): {mod.get('promptCue', '')}.\n"
+        f"{flow_line}\n"
+        f'Speak ONLY this Telugu dialogue verbatim:\n"{text}"'
+    )
+    vname = "Kore" if voice["gender"] == "female" else "Puck"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={api_key}"
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": vname}}},
+        },
+    }
+    raw, _ = _http_json(url, body, {}, timeout=60)
+    data = json.loads(raw.decode("utf-8"))
+    b64 = data["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
+    pcm = base64.b64decode(b64)
+    # Wrap raw 24kHz 16-bit mono PCM into WAV
+    import wave
+    with wave.open(str(out_path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(24000)
+        wf.writeframes(pcm)
+
+
+def _synth_espeak(text: str, voice: Dict[str, Any], dsp: Dict[str, float], out_path: Path) -> bool:
+    bin_path = shutil.which("espeak-ng")
+    if not bin_path:
+        return False
+    wpm = int(max(95, min(280, 155 * dsp["rate"])))
+    pitch = int(max(10, min(95, (58 if voice["gender"] == "female" else 42) + dsp["pitchSemitones"] * 4)))
+    res = subprocess.run([bin_path, "-v", "te", "-s", str(wpm), "-p", str(pitch), "-w", str(out_path), text], capture_output=True, timeout=30)
+    return res.returncode == 0 and out_path.exists() and out_path.stat().st_size > 200
+
+
+def apply_ffmpeg_dsp(in_path: Path, out_path: Path, dsp: Dict[str, float], flow_mode: bool = True, skip_pitch: bool = False) -> None:
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        shutil.copyfile(in_path, out_path)
+        return
+
+    sr = 24000
+    filters: List[str] = []
+
+    if not skip_pitch and abs(dsp["pitchSemitones"]) > 0.25:
+        ratio = max(0.75, min(1.38, math.pow(2.0, dsp["pitchSemitones"] * 0.48 / 12.0)))
+        comp_tempo = max(0.5, min(2.0, 1.0 / ratio))
+        filters.append(f"asetrate={int(sr * ratio)}")
+        filters.append(f"aresample={sr}")
+        filters.append(f"atempo={comp_tempo:.3f}")
+    else:
+        filters.append(f"aresample={sr}")
+
+    if abs(dsp["lowGain"]) > 0.2:
+        filters.append(f"bass=g={dsp['lowGain']:.1f}:f=220")
+    if abs(dsp["midGain"]) > 0.2:
+        filters.append(f"equalizer=f=1550:width_type=o:width=1.4:g={dsp['midGain']:.1f}")
+    if abs(dsp["highGain"]) > 0.2:
+        filters.append(f"treble=g={dsp['highGain']:.1f}:f=3900")
+    if dsp["tremoloDepth"] > 0.03 and dsp["tremoloFreq"] > 0.5:
+        filters.append(f"tremolo=f={dsp['tremoloFreq']:.2f}:d={min(0.6, dsp['tremoloDepth']):.2f}")
+
+    filters.append("acompressor=threshold=-20dB:ratio=3:attack=6:release=140")
+    if abs(dsp["volume"] - 1.0) > 0.03:
+        filters.append(f"volume={dsp['volume']:.2f}")
+
+    if flow_mode:
+        stop_dur = max(0.03, min(0.5, dsp["pauseMs"] / 1000.0))
+        filters.append(
+            f"silenceremove=start_periods=1:start_threshold=-40dB:stop_periods=-1:stop_duration={stop_dur:.3f}:stop_threshold=-38dB"
+        )
+
+    cmd = [ffmpeg, "-y", "-i", str(in_path), "-ar", str(sr), "-ac", "1", "-af", ",".join(filters), str(out_path)]
+    res = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
+    if res.returncode != 0 or not out_path.exists() or out_path.stat().st_size < 200:
+        # Fallback clean conversion
+        subprocess.run([ffmpeg, "-y", "-i", str(in_path), "-ar", str(sr), "-ac", "1", str(out_path)], capture_output=True, timeout=30)
+
+
+def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, Any]]:
+    raw_text = str(payload.get("text") or "").strip()
+    if not raw_text:
+        raise ValueError("Missing required field: text")
+
+    voice_id = str(payload.get("voiceId") or MANIFEST["voices"][0]["id"])
+    mod_id = str(payload.get("modulation") or "natural")
+    dialect_id = str(payload.get("dialect") or "coastal_andhra")
+    intensity = float(payload.get("intensity", 0.85))
+    flow_mode = bool(payload.get("flowMode", True))
+    overrides = payload.get("overrides") or {}
+    if "pauseMs" in payload and payload["pauseMs"] is not None:
+        overrides = {**overrides, "pauseMs": payload["pauseMs"]}
+
+    voice = VOICES_BY_ID.get(voice_id, MANIFEST["voices"][0])
+    mod = MODS_BY_ID.get(mod_id, MANIFEST["modulations"][0])
+    dialect = DIALECTS_BY_ID.get(dialect_id, MANIFEST["dialects"][0])
+    dsp = compute_dsp(voice, mod, intensity, overrides)
+    text = normalize_telugu_flow(raw_text, flow_mode=flow_mode, pause_ms=int(dsp["pauseMs"]))
+
+    keys = payload.get("apiKeys") or {}
+    sarvam_key = keys.get("sarvam") or os.environ.get("SARVAM_API_KEY", "")
+    gemini_key = keys.get("gemini") or os.environ.get("GEMINI_API_KEY", "")
+    requested = str(payload.get("provider") or "auto")
+
+    with tempfile.TemporaryDirectory(prefix="mik_tts_") as tmpdir:
+        tmp = Path(tmpdir)
+        raw_audio = tmp / "raw_audio"
+        out_wav = tmp / "out.wav"
+        engine_used = None
+        skip_pitch = False
+
+        if requested in ("auto", "sarvam") and sarvam_key:
+            raw_audio = tmp / "raw.wav"
+            _synth_sarvam(text, voice, dsp, sarvam_key, raw_audio)
+            engine_used = "sarvam-bulbul-v2"
+            skip_pitch = True
+        elif requested in ("auto", "gemini") and gemini_key:
+            raw_audio = tmp / "raw.wav"
+            _synth_gemini(text, voice, mod, dialect, flow_mode, dsp["pauseMs"], gemini_key, raw_audio)
+            engine_used = "gemini-2.5-flash-tts"
+            skip_pitch = True
+        elif requested in ("auto", "edge-tts"):
+            raw_audio = tmp / "raw.mp3"
+            if _synth_edge(text, voice, dsp, raw_audio):
+                engine_used = f"edge-tts:{voice['providerHints']['edge']}"
+
+        if not engine_used:
+            raw_audio = tmp / "raw.wav"
+            if _synth_espeak(text, voice, dsp, raw_audio):
+                engine_used = "espeak-ng:te"
+
+        if not engine_used:
+            raise RuntimeError(
+                "No server-side Telugu TTS engine available yet. Install 'edge-tts' (pip install edge-tts), "
+                "'espeak-ng', or configure a Sarvam AI / Gemini API key in Providers."
+            )
+
+        apply_ffmpeg_dsp(raw_audio, out_wav, dsp, flow_mode=flow_mode, skip_pitch=skip_pitch)
+        return out_wav.read_bytes(), engine_used, dsp
+
+
+class MikHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(ROOT_DIR), **kwargs)
+
+    def _cors(self) -> None:
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        self.send_header("Access-Control-Expose-Headers", "X-MIK-Engine, X-MIK-Voice, X-MIK-Modulation")
+
+    def _send_json(self, code: int, obj: Any) -> None:
+        body = json.dumps(obj, ensure_ascii=False, indent=2).encode("utf-8")
+        self.send_response(code)
+        self._cors()
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, fmt: str, *args: Any) -> None:
+        if os.environ.get("MIK_DEBUG"):
+            super().log_message(fmt, *args)
+
+    def do_OPTIONS(self) -> None:
+        self.send_response(204)
+        self._cors()
+        self.end_headers()
+
+    def do_GET(self) -> None:
+        parsed = urlparse(self.path)
+        if parsed.path == "/api/health":
+            caps = detect_capabilities()
+            self._send_json(200, {
+                "status": "ok",
+                "app": APP_NAME,
+                "version": VERSION,
+                "counts": MANIFEST["counts"],
+                **caps,
+            })
+            return
+
+        if parsed.path == "/api/voices":
+            qs = parse_qs(parsed.query)
+            voices = MANIFEST["voices"]
+            if "category" in qs:
+                voices = [v for v in voices if v["categoryId"] == qs["category"][0]]
+            if "gender" in qs:
+                voices = [v for v in voices if v["gender"] == qs["gender"][0]]
+            if "ageGroup" in qs:
+                voices = [v for v in voices if v["ageGroup"] == qs["ageGroup"][0]]
+            self._send_json(200, {"count": len(voices), "voices": voices})
+            return
+
+        if parsed.path == "/api/modulations":
+            self._send_json(200, {"count": len(MANIFEST["modulations"]), "modulations": MANIFEST["modulations"]})
+            return
+
+        if parsed.path == "/api/manifest":
+            self._send_json(200, MANIFEST)
+            return
+
+        return super().do_GET()
+
+    def do_POST(self) -> None:
+        parsed = urlparse(self.path)
+        length = int(self.headers.get("Content-Length", 0))
+        raw_body = self.rfile.read(length) if length > 0 else b"{}"
+        try:
+            payload = json.loads(raw_body.decode("utf-8"))
+        except Exception as e:
+            self._send_json(400, {"error": f"Invalid JSON: {e}"})
+            return
+
+        if parsed.path == "/api/synthesize":
+            try:
+                wav_bytes, engine, dsp = synthesize_request(payload)
+                self.send_response(200)
+                self._cors()
+                self.send_header("Content-Type", "audio/wav")
+                self.send_header("Content-Length", str(len(wav_bytes)))
+                self.send_header("X-MIK-Engine", engine)
+                self.send_header("X-MIK-Voice", str(payload.get("voiceId", "")))
+                self.send_header("X-MIK-Modulation", str(payload.get("modulation", "natural")))
+                self.end_headers()
+                self.wfile.write(wav_bytes)
+            except Exception as e:
+                self._send_json(503, {"error": str(e)})
+            return
+
+        if parsed.path == "/api/batch":
+            lines = payload.get("lines") or []
+            if not isinstance(lines, list) or not lines:
+                self._send_json(400, {"error": "Provide non-empty 'lines' array."})
+                return
+            gap_ms = max(0, int(payload.get("gapMs", 70)))
+            ffmpeg = shutil.which("ffmpeg")
+            if not ffmpeg:
+                self._send_json(503, {"error": "ffmpeg is required for batch scene stitching."})
+                return
+            try:
+                with tempfile.TemporaryDirectory(prefix="mik_batch_") as tmpdir:
+                    tmp = Path(tmpdir)
+                    wav_files: List[Path] = []
+                    engines: List[str] = []
+                    gap_wav = tmp / "gap.wav"
+                    if gap_ms > 0:
+                        subprocess.run(
+                            [ffmpeg, "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{gap_ms / 1000.0:.3f}", str(gap_wav)],
+                            capture_output=True,
+                            timeout=15,
+                        )
+                    for idx, line in enumerate(lines):
+                        wb, eng, _ = synthesize_request({**payload, **line})
+                        p = tmp / f"line_{idx:03d}.wav"
+                        p.write_bytes(wb)
+                        wav_files.append(p)
+                        engines.append(eng)
+                    concat_txt = tmp / "list.txt"
+                    entries: List[str] = []
+                    for i, wf in enumerate(wav_files):
+                        entries.append(f"file '{wf}'")
+                        if gap_ms > 0 and i < len(wav_files) - 1:
+                            entries.append(f"file '{gap_wav}'")
+                    concat_txt.write_text("\n".join(entries), encoding="utf-8")
+                    out_wav = tmp / "scene.wav"
+                    subprocess.run([ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(out_wav)], capture_output=True, timeout=60)
+                    data = out_wav.read_bytes()
+                    self.send_response(200)
+                    self._cors()
+                    self.send_header("Content-Type", "audio/wav")
+                    self.send_header("Content-Length", str(len(data)))
+                    self.send_header("X-MIK-Engine", ",".join(sorted(set(engines))))
+                    self.end_headers()
+                    self.wfile.write(data)
+            except Exception as e:
+                self._send_json(503, {"error": str(e)})
+            return
+
+        self._send_json(404, {"error": f"Unknown endpoint: {parsed.path}"})
+
+
+def run_server(host: str = "127.0.0.1", port: int = 8787) -> Tuple[ThreadingHTTPServer, int]:
+    mimetypes.add_type("application/javascript", ".js")
+    mimetypes.add_type("image/svg+xml", ".svg")
+    for candidate in range(port, port + 15):
+        try:
+            server = ThreadingHTTPServer((host, candidate), MikHandler)
+            return server, candidate
+        except OSError:
+            continue
+    raise RuntimeError(f"Could not bind MIK Voice Studio server near port {port}.")
+
+
+def main() -> None:
+    port = int(os.environ.get("MIK_PORT", "8787"))
+    host = os.environ.get("MIK_HOST", "127.0.0.1")
+    server, bound_port = run_server(host, port)
+    caps = detect_capabilities()
+    print(f"{APP_NAME} v{VERSION} listening at http://{host}:{bound_port}")
+    print(f"Voices: {MANIFEST['counts']['voices']} | Modulations: {MANIFEST['counts']['modulationsPerVoice']} | Engine: {caps['defaultEngine']} | ffmpeg: {caps['ffmpeg']}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nShutting down MIK voice studio server.")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

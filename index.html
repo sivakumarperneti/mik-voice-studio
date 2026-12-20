@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIK voice studio — Andhra Telugu Character TTS &amp; Integration Console</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="studio-shell">
+    <!-- Top Broadcast Transport Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/icon.svg" alt="MIK voice studio" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-title">MIK <span>voice studio</span></div>
+          <div class="brand-sub">Andhra Telugu Character TTS · 80 Voices · 10 Modulations</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Studio views">
+        <button class="nav-tab active" data-view="console">Console</button>
+        <button class="nav-tab" data-view="scene">Scene Script</button>
+        <button class="nav-tab" data-view="integration">Integration Hub</button>
+        <button class="nav-tab" data-view="providers">Providers</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="engineBadge" class="engine-pill" title="Click to configure TTS engine">
+          <span class="dot"></span>
+          <span id="engineBadgeText">Checking engine...</span>
+        </button>
+        <button id="themeToggle" class="icon-btn" title="Toggle Light / Dark Studio Theme" aria-label="Toggle theme">
+          <span id="themeIcon">☀</span>
+        </button>
+        <button id="exportManifestBtn" class="btn btn-ghost btn-sm" title="Download full 80-voice JSON manifest">
+          Export JSON
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: VOICE CONSOLE -->
+    <main id="view-console" class="view active">
+      <div class="console-grid">
+        <!-- Left Rail: Character Bank (16 Categories × 5 Voices = 80) -->
+        <aside class="panel rail-left">
+          <div class="panel-head">
+            <div>
+              <h2>Character Bank</h2>
+              <span class="muted-xs" id="voiceCountLabel">80 voices · 16 groups</span>
+            </div>
+            <button id="toggleAllGroupsBtn" class="link-btn" title="Expand or collapse all groups">Collapse</button>
+          </div>
+          <div class="search-box">
+            <input id="voiceSearch" type="search" placeholder="Search name, Telugu, role..." autocomplete="off" />
+          </div>
+          <div class="filter-chips" id="ageFilterChips">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="child">Child</button>
+            <button class="chip" data-filter="youth">Teen</button>
+            <button class="chip" data-filter="student">Student</button>
+            <button class="chip" data-filter="adult">Married</button>
+            <button class="chip" data-filter="middle">Middle</button>
+            <button class="chip" data-filter="elder">70+ Elder</button>
+            <button class="chip" data-filter="male">♂ M</button>
+            <button class="chip" data-filter="female">♀ F</button>
+          </div>
+          <div id="voiceTree" class="voice-tree"></div>
+        </aside>
+
+        <!-- Center Stage: Active Voice + 10 Modulations + Telugu Composer + Transport -->
+        <section class="center-stage">
+          <!-- Selected Character Identity Banner -->
+          <div class="panel identity-card">
+            <div class="identity-avatar" id="activeAvatar">CH</div>
+            <div class="identity-info">
+              <div class="identity-top">
+                <h1 id="activeVoiceName">Chintu</h1>
+                <span class="te-name" id="activeVoiceTelugu">చింటు</span>
+                <span class="tag" id="activeVoiceAge">8–10 yrs</span>
+                <span class="tag tag-soft" id="activeVoiceGender">Male</span>
+              </div>
+              <div class="identity-meta">
+                <span id="activeVoiceCategory">Child Boy</span>
+                <span class="sep">·</span>
+                <span id="activeVoicePersona">Bright mischievous 8-year-old</span>
+              </div>
+            </div>
+            <div class="identity-id">
+              <code id="activeVoiceId">child_boy_01_chintu</code>
+              <button id="copyVoiceIdBtn" class="btn btn-ghost btn-xs">Copy ID</button>
+            </div>
+          </div>
+
+          <!-- 10-Modulation Expression Matrix -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Voice Modulation <span class="badge-count">10 / voice</span></h2>
+                <span class="muted-xs" id="activeModDesc">Smooth everyday Andhra speech with seamless dialogue flow.</span>
+              </div>
+              <div class="inline-control">
+                <label for="modIntensity">Intensity <strong id="modIntensityVal">85%</strong></label>
+                <input id="modIntensity" type="range" min="15" max="100" value="85" />
+              </div>
+            </div>
+            <div id="modulationGrid" class="mod-grid"></div>
+          </div>
+
+          <!-- Andhra Telugu Dialogue Composer -->
+          <div class="panel composer-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Andhra Telugu Dialogue Script</h2>
+                <span class="muted-xs">Natural cadence, zero awkward pauses</span>
+              </div>
+              <div class="composer-tools">
+                <select id="dialectSelect" class="select-sm" aria-label="Andhra dialect flavor"></select>
+                <label class="switch-label" title="Remove awkward mid-sentence pauses and trim dead air">
+                  <input id="flowModeToggle" type="checkbox" checked />
+                  <span class="switch-track"></span>
+                  <span>Flow Mode</span>
+                </label>
+              </div>
+            </div>
+
+            <textarea
+              id="scriptInput"
+              class="script-input"
+              rows="4"
+              placeholder="ఇక్కడ తెలుగు డైలాగ్ టైప్ చేయండి... (Type natural Andhra Telugu dialogue here)"
+            ></textarea>
+
+            <div class="phrase-bar" id="phraseBar">
+              <button id="loadSampleBtn" class="chip chip-accent">Load Character Line</button>
+            </div>
+
+            <div class="flow-preview">
+              <span class="flow-label">FLOW OUTPUT:</span>
+              <span id="flowPreviewText" class="flow-text"></span>
+            </div>
+          </div>
+
+          <!-- Waveform Visualizer & Transport -->
+          <div class="panel transport-panel">
+            <div class="waveform-wrap">
+              <canvas id="waveformCanvas" width="900" height="108"></canvas>
+              <div class="waveform-overlay">
+                <span id="statusText" class="status-text">Ready to synthesize</span>
+                <span id="durationBadge" class="mono-xs">Est. 0.0s</span>
+              </div>
+            </div>
+            <div class="transport-bar">
+              <div class="transport-primary">
+                <button id="synthBtn" class="btn btn-primary btn-lg">
+                  <span>▶</span> Synthesize &amp; Speak
+                </button>
+                <button id="stopBtn" class="btn btn-ghost" disabled>■ Stop</button>
+              </div>
+              <div class="transport-secondary">
+                <button id="downloadWavBtn" class="btn btn-ghost" disabled>↓ Download WAV</button>
+                <button id="copyCurlBtn" class="btn btn-ghost">Copy cURL</button>
+                <button id="addToSceneBtn" class="btn btn-ghost">+ Add to Scene</button>
+              </div>
+            </div>
+            <div id="providerNotice" class="provider-notice hidden"></div>
+          </div>
+
+          <!-- Recent Takes -->
+          <div class="panel history-panel">
+            <div class="panel-head">
+              <h2>Recent Studio Takes</h2>
+              <button id="clearHistoryBtn" class="link-btn">Clear</button>
+            </div>
+            <div id="historyList" class="history-list">
+              <div class="empty-inline">Synthesize a dialogue to save quick-replay takes here.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Inspector: Acoustic Tuning & Quick Integration -->
+        <aside class="panel rail-right">
+          <div class="panel-head">
+            <h2>Fine-Tune &amp; API</h2>
+            <button id="resetDspBtn" class="link-btn">Reset</button>
+          </div>
+
+          <div class="dsp-sliders">
+            <div class="slider-row">
+              <div class="slider-meta"><span>Pitch Shift</span><strong id="pitchOffsetVal">0.0 st</strong></div>
+              <input id="pitchOffset" type="range" min="-6" max="6" step="0.5" value="0" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-meta"><span>Speaking Speed</span><strong id="rateScaleVal">1.00×</strong></div>
+              <input id="rateScale" type="range" min="0.7" max="1.4" step="0.02" value="1" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-meta"><span>Warmth / Bass</span><strong id="warmthOffsetVal">0 dB</strong></div>
+              <input id="warmthOffset" type="range" min="-6" max="6" step="0.5" value="0" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-meta"><span>Clarity / Air</span><strong id="brightnessOffsetVal">0 dB</strong></div>
+              <input id="brightnessOffset" type="range" min="-6" max="6" step="0.5" value="0" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-meta"><span>Breath Texture</span><strong id="breathOffsetVal">0%</strong></div>
+              <input id="breathOffset" type="range" min="0" max="40" step="2" value="0" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-meta"><span>Pause Gap (Flow)</span><strong id="pauseMsVal">60 ms</strong></div>
+              <input id="pauseMs" type="range" min="0" max="500" step="10" value="60" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="mini-head"><span>Effective DSP Readout</span></div>
+          <div id="dspReadout" class="dsp-readout"></div>
+
+          <div class="divider"></div>
+
+          <div class="mini-head">
+            <span>Quick Studio Call</span>
+            <div class="mini-tabs" id="quickCodeTabs">
+              <button class="mini-tab active" data-lang="js">JS</button>
+              <button class="mini-tab" data-lang="py">PY</button>
+              <button class="mini-tab" data-lang="curl">cURL</button>
+              <button class="mini-tab" data-lang="ssml">SSML</button>
+            </div>
+          </div>
+          <pre class="code-box"><code id="quickCodeBlock"></code></pre>
+          <button id="copyQuickCodeBtn" class="btn btn-ghost btn-sm full-w">Copy Snippet</button>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 2: SCENE SCRIPT SEQUENCER -->
+    <main id="view-scene" class="view">
+      <div class="panel scene-shell">
+        <div class="panel-head">
+          <div>
+            <h2>Multi-Character Scene Script</h2>
+            <span class="muted-xs">Build continuous Andhra Telugu dialogues across any age/gender cast and export as one seamless WAV.</span>
+          </div>
+          <div class="scene-actions">
+            <button id="loadDemoSceneBtn" class="btn btn-ghost btn-sm">Load Family Demo</button>
+            <button id="addSceneLineBtn" class="btn btn-ghost btn-sm">+ Add Line</button>
+            <button id="renderSceneBtn" class="btn btn-primary btn-sm">▶ Render Full Scene</button>
+            <button id="downloadSceneBtn" class="btn btn-ghost btn-sm" disabled>↓ Export Scene WAV</button>
+          </div>
+        </div>
+        <div class="scene-options">
+          <label>Default inter-line gap: <strong id="sceneGapVal">70 ms</strong></label>
+          <input id="sceneGapSlider" type="range" min="0" max="600" step="10" value="70" />
+          <span class="muted-xs" id="sceneStatus"></span>
+        </div>
+        <div id="sceneLines" class="scene-lines"></div>
+      </div>
+    </main>
+
+    <!-- VIEW 3: INTEGRATION HUB -->
+    <main id="view-integration" class="view">
+      <div class="integration-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Studio REST API &amp; Architecture</h2>
+              <span class="muted-xs">Connect any web app, video editor, game engine, or Python script to MIK voice studio.</span>
+            </div>
+            <button id="pingApiBtn" class="btn btn-primary btn-sm">Test Local API</button>
+          </div>
+          <div id="apiPingResult" class="api-status-box">Local server URL: <code id="apiBaseLabel">http://127.0.0.1:8787</code></div>
+
+          <div class="endpoint-list">
+            <div class="endpoint"><span class="method get">GET</span><code>/api/health</code><span>Engine status, ffmpeg &amp; installed TTS backends</span></div>
+            <div class="endpoint"><span class="method get">GET</span><code>/api/voices</code><span>All 80 voices (filter: ?category=&amp;gender=&amp;ageGroup=)</span></div>
+            <div class="endpoint"><span class="method get">GET</span><code>/api/modulations</code><span>All 10 modulation definitions &amp; DSP parameters</span></div>
+            <div class="endpoint"><span class="method post">POST</span><code>/api/synthesize</code><span>Generate Andhra Telugu WAV with modulation &amp; zero-pause flow</span></div>
+            <div class="endpoint"><span class="method post">POST</span><code>/api/batch</code><span>Synthesize &amp; stitch multi-character scene into one seamless WAV</span></div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="mini-head"><span>Studio Cast Summary</span></div>
+          <div id="castSummaryGrid" class="cast-summary"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Integration Snippets</h2>
+              <span class="muted-xs">Auto-synced with active character, modulation &amp; dialogue.</span>
+            </div>
+            <div class="mini-tabs" id="hubCodeTabs">
+              <button class="mini-tab active" data-lang="js">JS Fetch</button>
+              <button class="mini-tab" data-lang="py">Python</button>
+              <button class="mini-tab" data-lang="curl">cURL</button>
+              <button class="mini-tab" data-lang="embed">Embed</button>
+              <button class="mini-tab" data-lang="json">JSON</button>
+            </div>
+          </div>
+          <pre class="code-box code-tall"><code id="hubCodeBlock"></code></pre>
+          <div class="row-gap">
+            <button id="copyHubCodeBtn" class="btn btn-primary btn-sm">Copy Code</button>
+            <button id="downloadManifestBtn2" class="btn btn-ghost btn-sm">Download voices.json</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 4: PROVIDERS & SETTINGS -->
+    <main id="view-providers" class="view">
+      <div class="providers-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>TTS Engine Selection</h2>
+              <span class="muted-xs">Keys are stored strictly in your browser localStorage — never uploaded or committed.</span>
+            </div>
+            <button id="saveProvidersBtn" class="btn btn-primary btn-sm">Save &amp; Probe</button>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>Active Engine Mode</span>
+              <select id="cfgProvider" class="input">
+                <option value="auto">Auto (Local Server → Cloud Key → Browser)</option>
+                <option value="local">Local MIK Linux Server (REST + ffmpeg DSP)</option>
+                <option value="sarvam">Sarvam AI Bulbul v2 (Authentic Telugu)</option>
+                <option value="gemini">Google Gemini 2.5 Flash TTS (Style Prompted)</option>
+                <option value="azure">Azure Neural Speech (te-IN-Mohan/Shruti)</option>
+                <option value="google">Google Cloud TTS (te-IN WaveNet)</option>
+                <option value="elevenlabs">ElevenLabs Multilingual v2</option>
+                <option value="browser">Browser Web Speech API (Zero-Key Preview)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Local MIK Server URL</span>
+              <input id="cfgLocalUrl" class="input" type="url" placeholder="http://127.0.0.1:8787" />
+            </label>
+            <label class="field">
+              <span>Sarvam AI API Key (recommended for Andhra Telugu)</span>
+              <input id="cfgSarvamKey" class="input" type="password" placeholder="Optional — api-subscription-key" />
+            </label>
+            <label class="field">
+              <span>Google Gemini API Key (best for 10 expressive styles)</span>
+              <input id="cfgGeminiKey" class="input" type="password" placeholder="Optional — AIza..." />
+            </label>
+            <label class="field">
+              <span>Azure Speech Key &amp; Region</span>
+              <div class="dual-input">
+                <input id="cfgAzureKey" class="input" type="password" placeholder="Optional — Azure key" />
+                <input id="cfgAzureRegion" class="input" type="text" placeholder="centralindia" />
+              </div>
+            </label>
+            <label class="field">
+              <span>Google Cloud TTS API Key</span>
+              <input id="cfgGoogleKey" class="input" type="password" placeholder="Optional — AIza..." />
+            </label>
+            <label class="field">
+              <span>ElevenLabs API Key</span>
+              <input id="cfgElevenKey" class="input" type="password" placeholder="Optional — xi-api-key" />
+            </label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>System Diagnostics</h2>
+          </div>
+          <div id="diagList" class="diag-list"></div>
+          <div class="divider"></div>
+          <h3>Linux Desktop App &amp; Local Server</h3>
+          <p class="muted-sm">
+            Install the generated <code>mik-voice-studio_1.0.0_all.deb</code> package on Ubuntu/Debian/Mint to launch the native app with built-in REST API on <code>127.0.0.1:8787</code> and automatic <code>ffmpeg</code> DSP modulation &amp; zero-pause flow trimming.
+          </p>
+          <pre class="code-box"><code>sudo dpkg -i mik-voice-studio_1.0.0_all.deb
+# Optional for free neural Andhra Telugu voices on Linux:
+pip install edge-tts</code></pre>
+        </div>
+      </div>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/voices.js"></script>
+  <script src="js/telugu-prosody.js"></script>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/integration.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
