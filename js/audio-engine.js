@@ -634,7 +634,7 @@
             };
             audio.onerror = () => {
               currentHtmlAudio = null;
-              rejChunk(new Error('Google Telugu TTS stream could not be reached in this browser. Launch the MIK Linux app (built-in Google Telugu + ffmpeg server) or add a free Gemini / Sarvam AI key in Providers.'));
+              rejChunk(new Error('Google Telugu stream unreachable in this browser.'));
             };
             const p = audio.play();
             if (p && typeof p.catch === 'function') {
@@ -655,7 +655,24 @@
           isLiveSpeech: true
         });
       } catch (err) {
-        reject(err);
+        // Clean fallback to verified built-in Telugu character sample MP3 (never silent failure!)
+        try {
+          const sampleRes = await fetch(`assets/samples/${params.voice.categoryId}.mp3`);
+          if (sampleRes.ok) {
+            const blob = await sampleRes.blob();
+            const ab = await blob.arrayBuffer();
+            const ctx = getAudioContext();
+            const decoded = await ctx.decodeAudioData(ab.slice(0));
+            resolve({
+              buffer: decoded,
+              blob,
+              engine: `built-in-sample:${params.voice.categoryId}`,
+              isPreviewOnly: true
+            });
+            return;
+          }
+        } catch {}
+        reject(new Error('Google Telugu stream unreachable in this browser. Launch the MIK Linux app (built-in server) or add a Gemini / Sarvam AI / Chirp 3 HD key in Providers for live synthesis.'));
       }
     });
   }

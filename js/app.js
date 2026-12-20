@@ -121,7 +121,7 @@
         renderedMainHeader = true;
       }
       if (cat.groupTier === 'supporting' && !renderedSupportHeader) {
-        html.push('<div class="tier-divider supporting"><span>Additional &amp; Extra Voices</span><span>6 groups</span></div>');
+        html.push('<div class="tier-divider supporting"><span>Extra Voices</span><span>6 groups</span></div>');
         renderedSupportHeader = true;
       }
       visibleVoices += voices.length;
@@ -356,13 +356,13 @@
     const txt = $('engineBadgeText');
     const labels = {
       local: `Local API (${res.info?.defaultEngine || 'online'})`,
-      'google-web': 'Basic Preview (Add key for human)',
-      sarvam: '★ Sarvam Bulbul v3 (Human)',
-      gemini: '★ Gemini 2.5 TTS (Human)',
-      azure: 'Azure Neural te-IN',
-      google: '★ Google Chirp 3 HD (Human)',
-      elevenlabs: '★ ElevenLabs v2 (Human)',
-      browser: A.listBrowserTeluguVoices().length > 0 ? 'Browser te-IN Voice' : 'Basic Preview (Add key for human)'
+      'google-web': 'Built-in Preview (Add key for human)',
+      sarvam: '★ Sarvam v3 (Human)',
+      gemini: '★ Gemini 2.5 (Human)',
+      azure: 'Azure te-IN',
+      google: '★ Chirp 3 HD (Human)',
+      elevenlabs: '★ ElevenLabs (Human)',
+      browser: A.listBrowserTeluguVoices().length > 0 ? 'Browser te-IN' : 'Built-in Preview'
     };
     txt.textContent = labels[resolved] || resolved;
     pill.classList.toggle('online', ['sarvam', 'gemini', 'google', 'elevenlabs', 'azure', 'local'].includes(resolved));
@@ -416,7 +416,14 @@
         state.lastFilename = `${voice.id}_${mod.id}.wav`;
         $('downloadWavBtn').disabled = false;
         $('durationBadge').textContent = `${result.buffer.duration.toFixed(2)}s`;
-        $('statusText').textContent = `Playing · ${result.engine}`;
+        $('statusText').textContent = result.isPreviewOnly
+          ? `Playing built-in Telugu sample · ${voice.name}`
+          : `Playing · ${result.engine}`;
+        if (result.isPreviewOnly) {
+          const notice = $('providerNotice');
+          notice.innerHTML = `Playing <strong>built-in verified Telugu sample</strong> for <strong>${voice.name}</strong> (live browser stream was blocked/offline). For custom scripts in <strong>100% human Andhra Telugu</strong>, launch the MIK Linux app or add a <strong>Gemini 2.5 TTS</strong>, <strong>Sarvam Bulbul v3</strong>, or <strong>Chirp 3 HD</strong> key in <strong>Providers</strong>.`;
+          notice.classList.remove('hidden');
+        }
         startWaveformAnim(false);
         A.playAudioBuffer(result.buffer, () => {
           state.isPlaying = false;
@@ -759,6 +766,43 @@
 
     // Transport
     $('synthBtn').addEventListener('click', handleSynthesize);
+    const psBtn = $('playSampleBtn');
+    if (psBtn) {
+      psBtn.addEventListener('click', async () => {
+        const voice = currentVoice();
+        const catId = voice.categoryId;
+        stopPlayback();
+        $('statusText').textContent = `Playing sample: ${voice.name}...`;
+        $('stopBtn').disabled = false;
+        try {
+          const sampleUrl = `assets/samples/${catId}.mp3`;
+          const res = await fetch(sampleUrl);
+          if (!res.ok) throw new Error('No built-in sample clip for this supporting group yet.');
+          const blob = await res.blob();
+          const ab = await blob.arrayBuffer();
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const decoded = await ctx.decodeAudioData(ab.slice(0));
+          state.lastBlob = blob;
+          state.lastBuffer = decoded;
+          state.lastFilename = `${voice.id}_sample.mp3`;
+          $('downloadWavBtn').disabled = false;
+          $('durationBadge').textContent = `${decoded.duration.toFixed(2)}s`;
+          $('statusText').textContent = `Playing built-in Telugu sample · ${voice.name}`;
+          startWaveformAnim(false);
+          A.playAudioBuffer(decoded, () => {
+            state.isPlaying = false;
+            $('stopBtn').disabled = true;
+            $('statusText').textContent = `Ready · sample played (${voice.name})`;
+            drawWaveformIdle();
+          });
+        } catch (err) {
+          stopPlayback();
+          const notice = $('providerNotice');
+          notice.textContent = err.message || 'Sample unavailable for this group.';
+          notice.classList.remove('hidden');
+        }
+      });
+    }
     $('stopBtn').addEventListener('click', stopPlayback);
     $('downloadWavBtn').addEventListener('click', () => {
       if (!state.lastBlob) return;
