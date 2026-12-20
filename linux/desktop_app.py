@@ -44,6 +44,18 @@ def launch_gtk(url: str, icon_path: Path) -> bool:
     settings.set_enable_javascript(True)
     settings.set_enable_webaudio(True)
     settings.set_enable_media_stream(True)
+    try:
+        settings.set_media_playback_requires_user_gesture(False)
+    except Exception:
+        pass
+    try:
+        settings.set_enable_mediasource(True)
+    except Exception:
+        pass
+    try:
+        settings.set_enable_media(True)
+    except Exception:
+        pass
     settings.set_enable_developer_extras(bool(os.environ.get("MIK_DEBUG")))
 
     view = WebKit2.WebView.new_with_settings(settings)

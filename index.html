@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1.3.3" />
+  <link rel="stylesheet" href="styles.css?v=1.3.4" />
 </head>
 <body>
   <div id="app" class="studio-shell">
@@ -177,6 +177,7 @@
                 <span id="durationBadge" class="mono-xs">Est. 0.0s</span>
               </div>
             </div>
+            <audio id="nativeAudioPlayer" class="native-player hidden" controls preload="auto"></audio>
             <div class="transport-bar">
               <div class="transport-primary">
                 <button id="synthBtn" class="btn btn-primary btn-lg">
@@ -403,9 +404,9 @@
           <div class="divider"></div>
           <h3>Linux Desktop App &amp; Local Server</h3>
           <p class="muted-sm">
-            Install the generated <code>mik-voice-studio_1.3.3_all.deb</code> package on Ubuntu/Debian/Mint to launch the native app with built-in REST API on <code>127.0.0.1:8787</code>, <strong>Sarvam Bulbul v3</strong>, <strong>Gemini 2.5 TTS (30 voices)</strong>, and <strong>Google Cloud Chirp 3 HD</strong>.
+            Install the generated <code>mik-voice-studio_1.3.4_all.deb</code> package on Ubuntu/Debian/Mint to launch the native app with built-in REST API on <code>127.0.0.1:8787</code>, <strong>Sarvam Bulbul v3</strong>, <strong>Gemini 2.5 TTS (30 voices)</strong>, and <strong>Google Cloud Chirp 3 HD</strong>.
           </p>
-          <pre class="code-box"><code>sudo dpkg -i mik-voice-studio_1.3.3_all.deb
+          <pre class="code-box"><code>sudo dpkg -i mik-voice-studio_1.3.4_all.deb
 # Optional for free neural Andhra Telugu voices on Linux:
 pip install edge-tts</code></pre>
         </div>
@@ -416,11 +417,11 @@ pip install edge-tts</code></pre>
     <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="js/voices.js?v=1.3.3"></script>
-  <script src="js/telugu-lexicon.js?v=1.3.3"></script>
-  <script src="js/telugu-prosody.js?v=1.3.3"></script>
-  <script src="js/audio-engine.js?v=1.3.3"></script>
-  <script src="js/integration.js?v=1.3.3"></script>
-  <script src="js/app.js?v=1.3.3"></script>
+  <script src="js/voices.js?v=1.3.4"></script>
+  <script src="js/telugu-lexicon.js?v=1.3.4"></script>
+  <script src="js/telugu-prosody.js?v=1.3.4"></script>
+  <script src="js/audio-engine.js?v=1.3.4"></script>
+  <script src="js/integration.js?v=1.3.4"></script>
+  <script src="js/app.js?v=1.3.4"></script>
 </body>
 </html>

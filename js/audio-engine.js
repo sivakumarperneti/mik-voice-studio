@@ -778,12 +778,96 @@
     });
   }
 
+  let currentBlobUrl = null;
+
+  /**
+   * Unlocks Web Audio immediately inside a synchronous user click gesture.
+   */
+  function unlockAudio() {
+    try {
+      const ctx = getAudioContext();
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      // Tiny silent buffer prime for WebKit2 / Safari
+      const buf = ctx.createBuffer(1, 1, 22050);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch {}
+  }
+
+  /**
+   * Plays audio reliably using HTML5 <audio> (best cross-browser & Bluetooth/PipeWire support)
+   * with WebKit2/Chrome native fallback through Local MIK Server (/api/play) if needed.
+   */
+  function playBlobReliable(blob, onEnded, onError) {
+    stopAll();
+    const player = document.getElementById('nativeAudioPlayer') || new Audio();
+    if (currentBlobUrl) {
+      try { URL.revokeObjectURL(currentBlobUrl); } catch {}
+    }
+    const url = URL.createObjectURL(blob);
+    currentBlobUrl = url;
+    player.src = url;
+    player.volume = 1.0;
+    player.classList?.remove('hidden');
+    currentHtmlAudio = player;
+    player.onended = () => {
+      if (currentHtmlAudio === player) currentHtmlAudio = null;
+      if (onEnded) onEnded();
+    };
+    player.onerror = () => {
+      if (currentHtmlAudio === player) currentHtmlAudio = null;
+      if (onError) onError(new Error('Browser audio element failed to decode/play audio.'));
+    };
+    const p = player.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch((err) => {
+        // Fallback: if local MIK server is online, play directly through PipeWire/PulseAudio speakers!
+        if (localServerOnline) {
+          playViaLocalServer(blob).then((ok) => {
+            if (ok) {
+              if (onEnded) setTimeout(onEnded, 500);
+            } else if (onError) {
+              onError(err);
+            }
+          });
+        } else if (onError) {
+          onError(err);
+        }
+      });
+    }
+    return player;
+  }
+
+  async function playViaLocalServer(blob) {
+    try {
+      const cfg = loadConfig();
+      const baseUrl = (cfg.localUrl || 'http://127.0.0.1:8787').replace(/\/+$/, '');
+      const buf = await blob.arrayBuffer();
+      const res = await fetch(`${baseUrl}/api/play`, {
+        method: 'POST',
+        headers: { 'Content-Type': blob.type || 'audio/wav' },
+        body: buf
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  }
+
   /**
    * Plays an AudioBuffer through a live AnalyserNode for the console waveform meter.
+   * Always resumes AudioContext first so WebKit2 / Chrome never silently drop audio.
    */
   function playAudioBuffer(buffer, onEnded) {
     stopAll();
     const ctx = getAudioContext();
+    if (ctx.state !== 'running') {
+      ctx.resume().catch(() => {});
+    }
     const src = ctx.createBufferSource();
     src.buffer = buffer;
     const analyser = ctx.createAnalyser();
@@ -808,7 +892,7 @@
     if (currentHtmlAudio) {
       try {
         currentHtmlAudio.pause();
-        currentHtmlAudio.src = '';
+        currentHtmlAudio.currentTime = 0;
       } catch {}
       currentHtmlAudio = null;
     }
@@ -816,6 +900,11 @@
       try { currentSource.stop(); } catch {}
       currentSource = null;
       currentAnalyser = null;
+    }
+    if (localServerOnline) {
+      const cfg = loadConfig();
+      const baseUrl = (cfg.localUrl || 'http://127.0.0.1:8787').replace(/\/+$/, '');
+      fetch(`${baseUrl}/api/stop-audio`, { method: 'POST' }).catch(() => {});
     }
     if ('speechSynthesis' in global) {
       try { global.speechSynthesis.cancel(); } catch {}
@@ -896,6 +985,9 @@
     getLocalInfo: () => localServerInfo,
     resolveProvider,
     synthesize,
+    unlockAudio,
+    playBlobReliable,
+    playViaLocalServer,
     playAudioBuffer,
     stopAll,
     getAnalyserData,

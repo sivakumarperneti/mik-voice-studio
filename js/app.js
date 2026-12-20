@@ -375,6 +375,7 @@
     const dialect = currentDialect();
     const dsp = currentDsp();
 
+    A.unlockAudio();
     stopPlayback();
     $('synthBtn').disabled = true;
     $('stopBtn').disabled = false;
@@ -424,13 +425,27 @@
           notice.innerHTML = `Playing <strong>built-in verified Telugu sample</strong> for <strong>${voice.name}</strong> (live browser stream was blocked/offline). For custom scripts in <strong>100% human Andhra Telugu</strong>, launch the MIK Linux app or add a <strong>Gemini 2.5 TTS</strong>, <strong>Sarvam Bulbul v3</strong>, or <strong>Chirp 3 HD</strong> key in <strong>Providers</strong>.`;
           notice.classList.remove('hidden');
         }
-        startWaveformAnim(false);
-        A.playAudioBuffer(result.buffer, () => {
-          state.isPlaying = false;
-          $('stopBtn').disabled = true;
-          $('statusText').textContent = `Ready · ${result.engine}`;
-          drawWaveformIdle();
-        });
+        startWaveformAnim(true);
+        A.playBlobReliable(
+          result.blob,
+          () => {
+            state.isPlaying = false;
+            $('stopBtn').disabled = true;
+            $('statusText').textContent = `Ready · ${result.engine}`;
+            drawWaveformIdle();
+          },
+          (playErr) => {
+            // Secondary fallback: play via native Linux speakers if local server online
+            if (A.isLocalOnline()) {
+              A.playViaLocalServer(result.blob).then((ok) => {
+                if (ok) $('statusText').textContent = `Playing via Linux speakers · ${result.engine}`;
+                else $('statusText').textContent = `Click ▶ on audio bar below (${playErr.message})`;
+              });
+            } else {
+              $('statusText').textContent = `Click ▶ on audio bar below (${playErr.message})`;
+            }
+          }
+        );
         pushHistory({ voice, mod, text: rawText, engine: result.engine, blob: result.blob });
       }
     } catch (err) {
@@ -573,7 +588,7 @@
         const stitched = A.stitchBuffers(buffers);
         state.sceneBlob = A.audioBufferToWavBlob(stitched);
         $('downloadSceneBtn').disabled = false;
-        A.playAudioBuffer(stitched);
+        A.playBlobReliable(state.sceneBlob);
         status.textContent = `Scene rendered (${stitched.duration.toFixed(2)}s seamless WAV)`;
         showToast('Full scene rendered & playing!');
       } else if (liveFallbackUsed) {
@@ -772,6 +787,7 @@
       psBtn.addEventListener('click', async () => {
         const voice = currentVoice();
         const catId = voice.categoryId;
+        A.unlockAudio();
         stopPlayback();
         $('statusText').textContent = `Playing sample: ${voice.name}...`;
         $('stopBtn').disabled = false;
@@ -780,22 +796,26 @@
           const res = await fetch(sampleUrl);
           if (!res.ok) throw new Error('No built-in sample clip for this supporting group yet.');
           const blob = await res.blob();
-          const ab = await blob.arrayBuffer();
-          const ctx = new (window.AudioContext || window.webkitAudioContext)();
-          const decoded = await ctx.decodeAudioData(ab.slice(0));
           state.lastBlob = blob;
-          state.lastBuffer = decoded;
           state.lastFilename = `${voice.id}_sample.mp3`;
           $('downloadWavBtn').disabled = false;
-          $('durationBadge').textContent = `${decoded.duration.toFixed(2)}s`;
           $('statusText').textContent = `Playing built-in Telugu sample · ${voice.name}`;
-          startWaveformAnim(false);
-          A.playAudioBuffer(decoded, () => {
-            state.isPlaying = false;
-            $('stopBtn').disabled = true;
-            $('statusText').textContent = `Ready · sample played (${voice.name})`;
-            drawWaveformIdle();
-          });
+          startWaveformAnim(true);
+          const el = A.playBlobReliable(
+            blob,
+            () => {
+              state.isPlaying = false;
+              $('stopBtn').disabled = true;
+              $('statusText').textContent = `Ready · sample played (${voice.name})`;
+              drawWaveformIdle();
+            },
+            () => {
+              if (A.isLocalOnline()) A.playViaLocalServer(blob);
+            }
+          );
+          el.addEventListener('loadedmetadata', () => {
+            if (isFinite(el.duration)) $('durationBadge').textContent = `${el.duration.toFixed(2)}s`;
+          }, { once: true });
         } catch (err) {
           stopPlayback();
           const notice = $('providerNotice');
@@ -1010,7 +1030,10 @@
             humanMode: true,
             overrides: {}
           });
-          if (res.buffer) {
+          if (res.blob) {
+            A.playBlobReliable(res.blob);
+            box.innerHTML = `<span class="ok">✓ WORKING!</span> Engine: <code>${escapeHtml(res.engine)}</code> (${res.buffer ? res.buffer.duration.toFixed(2) + 's ' : ''}audio returned &amp; playing — also loaded in Console audio bar!)`;
+          } else if (res.buffer) {
             A.playAudioBuffer(res.buffer);
             box.innerHTML = `<span class="ok">✓ WORKING!</span> Engine: <code>${escapeHtml(res.engine)}</code> (${res.buffer.duration.toFixed(2)}s audio returned &amp; played)`;
           } else {

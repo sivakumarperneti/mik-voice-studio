@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
 
 APP_NAME = "MIK voice studio"
-VERSION = "1.3.3"
+VERSION = "1.3.4"
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT_DIR / "assets" / "voices.json"
@@ -560,6 +560,55 @@ def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, A
         return out_wav.read_bytes(), engine_used, dsp
 
 
+_PLAY_PROC: Optional[subprocess.Popen] = None
+
+
+def _stop_native_audio() -> None:
+    global _PLAY_PROC
+    if _PLAY_PROC is not None:
+        try:
+            _PLAY_PROC.terminate()
+            _PLAY_PROC.wait(timeout=1.5)
+        except Exception:
+            try:
+                _PLAY_PROC.kill()
+            except Exception:
+                pass
+        _PLAY_PROC = None
+
+
+def _play_native_audio(audio_bytes: bytes, content_type: str = "audio/wav") -> str:
+    global _PLAY_PROC
+    _stop_native_audio()
+    ext = ".mp3" if "mpeg" in content_type or "mp3" in content_type else ".wav"
+    fd, tmp_path = tempfile.mkstemp(prefix="mik_play_", suffix=ext)
+    os.close(fd)
+    Path(tmp_path).write_bytes(audio_bytes)
+
+    # Convert MP3 to WAV for paplay/pw-play if needed
+    play_file = tmp_path
+    if ext == ".mp3" and shutil.which("ffmpeg") and not shutil.which("ffplay"):
+        wav_path = tmp_path.replace(".mp3", ".wav")
+        subprocess.run(["ffmpeg", "-y", "-i", tmp_path, "-ar", "24000", "-ac", "1", wav_path], capture_output=True, timeout=15)
+        if Path(wav_path).exists():
+            play_file = wav_path
+
+    if shutil.which("pw-play"):
+        cmd = ["pw-play", play_file]
+        used = "pw-play"
+    elif shutil.which("paplay"):
+        cmd = ["paplay", play_file]
+        used = "paplay"
+    elif shutil.which("ffplay"):
+        cmd = ["ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet", play_file]
+        used = "ffplay"
+    else:
+        raise RuntimeError("No Linux audio player (pw-play / paplay / ffplay) found.")
+
+    _PLAY_PROC = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return used
+
+
 class MikHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT_DIR), **kwargs)
@@ -628,6 +677,24 @@ class MikHandler(SimpleHTTPRequestHandler):
         parsed = urlparse(self.path)
         length = int(self.headers.get("Content-Length", 0))
         raw_body = self.rfile.read(length) if length > 0 else b"{}"
+
+        if parsed.path == "/api/stop-audio":
+            _stop_native_audio()
+            self._send_json(200, {"status": "stopped"})
+            return
+
+        if parsed.path == "/api/play":
+            if not raw_body or len(raw_body) < 100:
+                self._send_json(400, {"error": "Empty audio payload."})
+                return
+            try:
+                ctype = self.headers.get("Content-Type", "audio/wav")
+                player = _play_native_audio(raw_body, ctype)
+                self._send_json(200, {"status": "playing", "player": player, "bytes": len(raw_body)})
+            except Exception as e:
+                self._send_json(500, {"error": str(e)})
+            return
+
         try:
             payload = json.loads(raw_body.decode("utf-8"))
         except Exception as e:
