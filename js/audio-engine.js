@@ -396,9 +396,10 @@
    */
   async function synthSarvam(params) {
     const cfg = loadConfig();
-    if (!cfg.sarvamKey) throw new Error('Sarvam AI API key not configured.');
+    const cleanKey = (cfg.sarvamKey || '').trim();
+    if (!cleanKey) throw new Error('Sarvam AI API key not configured.');
 
-    // Always prefer Local MIK Server proxy for Sarvam (bypasses browser CORS cleanly!)
+    // Always prefer Local MIK Server proxy for Sarvam (surfaces exact HTTP 400/403/429 errors without browser CORS masking!)
     if (!localServerOnline) {
       await probeLocalServer(cfg.localUrl);
     }
@@ -411,15 +412,10 @@
       natural: 0.6, smiling: 0.72, excited: 0.85, angry: 0.8, yelling: 0.9,
       weeping: 0.78, sad: 0.55, whispering: 0.5, fearful: 0.8, commanding: 0.5
     };
-    let res;
-    try {
-      res = await fetch('https://api.sarvam.ai/text-to-speech', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'api-subscription-key': cfg.sarvamKey
-        },
-        body: JSON.stringify({
+    const attempts = [
+      {
+        model: 'bulbul:v3',
+        body: {
           text: params.processedText,
           target_language_code: 'te-IN',
           speaker,
@@ -427,29 +423,66 @@
           temperature: tempMap[params.modulation.id] || 0.65,
           speech_sample_rate: 24000,
           model: 'bulbul:v3'
-        })
-      });
-    } catch (netErr) {
-      throw new Error(
-        'Sarvam AI blocks direct browser requests (CORS) from GitHub Pages. ' +
-        'To use your Sarvam AI key with zero errors: run the MIK Linux app (`mik-voice-studio` or `python3 linux/server.py` on 127.0.0.1:8787) — this site will automatically route Sarvam through it! ' +
-        'Or use a Google Gemini API key directly in the browser.'
-      );
-    }
-    if (!res.ok) {
+        }
+      },
+      {
+        model: 'bulbul:v3',
+        body: { text: params.processedText, target_language_code: 'te-IN', speaker, model: 'bulbul:v3' }
+      },
+      {
+        model: 'bulbul:v2',
+        body: {
+          inputs: [params.processedText],
+          target_language_code: 'te-IN',
+          speaker: params.voice.gender === 'female' ? 'anushka' : 'abhilash',
+          model: 'bulbul:v2'
+        }
+      }
+    ];
+
+    let lastErr = null;
+    for (let i = 0; i < attempts.length; i++) {
+      const att = attempts[i];
+      let res;
+      try {
+        res = await fetch('https://api.sarvam.ai/text-to-speech', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'api-subscription-key': cleanKey
+          },
+          body: JSON.stringify(att.body)
+        });
+      } catch {
+        // Sarvam's OPTIONS allows CORS, but Sarvam OMITS CORS headers on HTTP 400/403/429 error responses!
+        throw new Error(
+          'Sarvam AI rejected the request or masked its error behind CORS (common causes: invalid/expired API key, zero credits, or account limit). ' +
+          'Run `mik-voice-server` on Linux and click "Test Key" in Providers to see Sarvam\'s exact error message!'
+        );
+      }
+      if (res.ok) {
+        const data = await res.json();
+        const audioB64 = data.audios && data.audios[0];
+        if (!audioB64) throw new Error('Sarvam AI returned no audio payload.');
+        const ab = base64ToArrayBuffer(audioB64);
+        const ctx = getAudioContext();
+        const decoded = await ctx.decodeAudioData(ab.slice(0));
+        const finalBuf = params.humanMode !== false
+          ? decoded
+          : await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode, skipPitchShift: true });
+        return { buffer: finalBuf, blob: audioBufferToWavBlob(finalBuf), engine: `sarvam-${att.model}:${att.body.speaker}` };
+      }
       const errBody = await res.text().catch(() => '');
-      throw new Error(`Sarvam AI error (${res.status}): ${errBody || res.statusText}`);
+      try {
+        const parsed = JSON.parse(errBody);
+        const msg = parsed?.error?.message || parsed?.detail || errBody;
+        lastErr = new Error(`Sarvam AI HTTP ${res.status}: ${msg}`);
+      } catch {
+        lastErr = new Error(`Sarvam AI HTTP ${res.status}: ${errBody || res.statusText}`);
+      }
+      if (res.status !== 400 && res.status !== 422) throw lastErr;
     }
-    const data = await res.json();
-    const audioB64 = data.audios && data.audios[0];
-    if (!audioB64) throw new Error('Sarvam AI returned no audio payload.');
-    const ab = base64ToArrayBuffer(audioB64);
-    const ctx = getAudioContext();
-    const decoded = await ctx.decodeAudioData(ab.slice(0));
-    const finalBuf = params.humanMode !== false
-      ? decoded
-      : await applyDspModulation(decoded, params.dsp, { flowMode: params.flowMode, skipPitchShift: true });
-    return { buffer: finalBuf, blob: audioBufferToWavBlob(finalBuf), engine: `sarvam-bulbul-v3:${speaker}` };
+    throw lastErr || new Error('Sarvam AI synthesis failed.');
   }
 
   /**

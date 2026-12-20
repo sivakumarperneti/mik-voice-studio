@@ -979,6 +979,54 @@
       updateFlowAndCode();
       showToast('Provider settings saved locally');
     });
+
+    const tpBtn = $('testProviderBtn');
+    if (tpBtn) {
+      tpBtn.addEventListener('click', async () => {
+        const box = $('providerTestResult');
+        box.classList.remove('hidden');
+        box.textContent = 'Saving and testing active TTS provider with "నమస్కారం"...';
+        tpBtn.disabled = true;
+        A.saveConfig({
+          provider: $('cfgProvider').value,
+          localUrl: $('cfgLocalUrl').value.trim() || 'http://127.0.0.1:8787',
+          sarvamKey: $('cfgSarvamKey').value.trim(),
+          geminiKey: $('cfgGeminiKey').value.trim(),
+          azureKey: $('cfgAzureKey').value.trim(),
+          azureRegion: $('cfgAzureRegion').value.trim() || 'centralindia',
+          googleKey: $('cfgGoogleKey').value.trim(),
+          elevenKey: $('cfgElevenKey').value.trim()
+        });
+        await A.probeLocalServer();
+        try {
+          const res = await A.synthesize({
+            text: 'నమస్కారం',
+            voice: currentVoice(),
+            modulation: V.getModulationById('natural'),
+            dialect: currentDialect(),
+            dsp: currentDsp(),
+            intensity: 0.8,
+            flowMode: true,
+            humanMode: true,
+            overrides: {}
+          });
+          if (res.buffer) {
+            A.playAudioBuffer(res.buffer);
+            box.innerHTML = `<span class="ok">✓ WORKING!</span> Engine: <code>${escapeHtml(res.engine)}</code> (${res.buffer.duration.toFixed(2)}s audio returned &amp; played)`;
+          } else {
+            box.innerHTML = `<span class="ok">✓ Responded via</span> <code>${escapeHtml(res.engine)}</code>`;
+          }
+          showToast('Provider test succeeded!');
+        } catch (err) {
+          box.innerHTML = `<span class="warn">✗ Error:</span> ${escapeHtml(err.message || String(err))}`;
+          showToast('Provider test failed — see exact reason');
+        } finally {
+          tpBtn.disabled = false;
+          updateEngineBadge();
+          renderProvidersDiagnostics();
+        }
+      });
+    }
   }
 
   function applyQueryParams() {

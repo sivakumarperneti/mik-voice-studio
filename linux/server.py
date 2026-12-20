@@ -29,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
 
 APP_NAME = "MIK voice studio"
-VERSION = "1.3.2"
+VERSION = "1.3.3"
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT_DIR / "assets" / "voices.json"
@@ -298,29 +298,69 @@ def _synth_edge(text: str, voice: Dict[str, Any], dsp: Dict[str, float], out_pat
     return False
 
 
+def _format_sarvam_error(code: int, raw: str) -> str:
+    try:
+        parsed = json.loads(raw)
+        err = parsed.get("error") or parsed
+        if isinstance(err, dict):
+            msg = err.get("message") or err.get("detail") or raw
+            ecode = err.get("code") or ""
+            return f"Sarvam AI HTTP {code}{' (' + ecode + ')' if ecode else ''}: {msg}"
+    except Exception:
+        pass
+    return f"Sarvam AI HTTP {code}: {raw}"
+
+
 def _synth_sarvam(text: str, voice: Dict[str, Any], mod: Dict[str, Any], dsp: Dict[str, float], api_key: str, out_path: Path) -> str:
+    clean_key = str(api_key or "").strip()
     speaker = voice.get("providerHints", {}).get("sarvam", "shruti" if voice["gender"] == "female" else "shubh")
     temp_map = {
         "natural": 0.6, "smiling": 0.72, "excited": 0.85, "angry": 0.8, "yelling": 0.9,
         "weeping": 0.78, "sad": 0.55, "whispering": 0.5, "fearful": 0.8, "commanding": 0.5,
     }
-    body = {
-        "text": text,
-        "target_language_code": "te-IN",
-        "speaker": speaker,
-        "pace": max(0.75, min(1.25, dsp["rate"])),
-        "temperature": temp_map.get(mod["id"], 0.65),
-        "speech_sample_rate": 24000,
-        "model": "bulbul:v3",
-    }
-    try:
-        raw, _ = _http_json("https://api.sarvam.ai/text-to-speech", body, {"api-subscription-key": api_key})
-    except urllib.error.HTTPError as e:
-        detail = e.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Sarvam AI HTTP {e.code}: {detail}") from e
-    parsed = json.loads(raw.decode("utf-8"))
-    out_path.write_bytes(base64.b64decode(parsed["audios"][0]))
-    return f"sarvam-bulbul-v3:{speaker}"
+    attempts = [
+        ("bulbul:v3", {
+            "text": text,
+            "target_language_code": "te-IN",
+            "speaker": speaker,
+            "pace": max(0.75, min(1.25, dsp["rate"])),
+            "temperature": temp_map.get(mod["id"], 0.65),
+            "speech_sample_rate": 24000,
+            "model": "bulbul:v3",
+        }),
+        ("bulbul:v3", {
+            "text": text,
+            "target_language_code": "te-IN",
+            "speaker": speaker,
+            "model": "bulbul:v3",
+        }),
+        ("bulbul:v2", {
+            "inputs": [text],
+            "target_language_code": "te-IN",
+            "speaker": "anushka" if voice["gender"] == "female" else "abhilash",
+            "model": "bulbul:v2",
+        }),
+    ]
+    last_err = "Sarvam AI request failed."
+    for model_name, body in attempts:
+        try:
+            raw, _ = _http_json("https://api.sarvam.ai/text-to-speech", body, {"api-subscription-key": clean_key})
+            parsed = json.loads(raw.decode("utf-8"))
+            audios = parsed.get("audios") or []
+            if not audios:
+                raise RuntimeError(f"Sarvam AI returned no audio data: {raw.decode('utf-8', 'replace')[:200]}")
+            out_path.write_bytes(base64.b64decode(audios[0]))
+            return f"sarvam-{model_name}:{body['speaker']}"
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", errors="replace")
+            last_err = _format_sarvam_error(e.code, detail)
+            # Do NOT retry auth/quota errors — report exact reason immediately!
+            if e.code in (401, 403, 402, 429):
+                raise RuntimeError(last_err) from e
+            # Retry minimal/legacy schema only for 400/422 validation errors
+            if e.code not in (400, 422):
+                raise RuntimeError(last_err) from e
+    raise RuntimeError(last_err)
 
 
 def _synth_gemini(text: str, voice: Dict[str, Any], mod: Dict[str, Any], dialect: Dict[str, Any], flow_mode: bool, pause_ms: float, api_key: str, out_path: Path) -> str:
