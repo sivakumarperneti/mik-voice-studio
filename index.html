@@ -140,6 +140,22 @@
               <button id="loadSampleBtn" class="chip chip-accent">Load Character Line</button>
             </div>
 
+            <!-- Telugu Language, Script & Literature Lab -->
+            <div class="telugu-lab">
+              <div class="telugu-lab-left">
+                <span class="lab-badge" id="teAksharaBadge">అక్షరాలు: 0</span>
+                <span class="lab-badge" id="teGunintamBadge">గుణింతాలు: 0</span>
+                <span class="lab-badge" id="teOttuBadge">ఒత్తులు: 0</span>
+                <span class="lab-badge lab-purity" id="tePurityBadge">Telugu: 100%</span>
+              </div>
+              <div class="telugu-lab-right">
+                <button id="convertTenglishBtn" type="button" class="btn btn-ghost btn-xs" title="Convert Tenglish/English loanwords &amp; numbers into proper Telugu script">Tenglish → తెలుగు</button>
+                <select id="literatureSelect" class="select-xs" aria-label="Telugu literature and village presets">
+                  <option value="">📚 Literature &amp; Padyalu...</option>
+                </select>
+              </div>
+            </div>
+
             <div class="flow-preview">
               <span class="flow-label">FLOW OUTPUT:</span>
               <span id="flowPreviewText" class="flow-text"></span>
@@ -328,14 +344,15 @@
             <label class="field">
               <span>Active Engine Mode</span>
               <select id="cfgProvider" class="input">
-                <option value="auto">Auto (Local Server → Cloud Key → Browser)</option>
-                <option value="local">Local MIK Linux Server (REST + ffmpeg DSP)</option>
-                <option value="sarvam">Sarvam AI Bulbul v2 (Authentic Telugu)</option>
+                <option value="auto">Auto (Local Server → Cloud Key → Browser te-IN → Google Telugu TTS)</option>
+                <option value="google-web">Google Telugu TTS (Free Instant Proper Telugu Stream)</option>
+                <option value="local">Local MIK Linux Server (Google Telugu / edge-tts + ffmpeg DSP)</option>
+                <option value="sarvam">Sarvam AI Bulbul v2 (Authentic Andhra Telugu)</option>
                 <option value="gemini">Google Gemini 2.5 Flash TTS (Style Prompted)</option>
                 <option value="azure">Azure Neural Speech (te-IN-Mohan/Shruti)</option>
                 <option value="google">Google Cloud TTS (te-IN WaveNet)</option>
                 <option value="elevenlabs">ElevenLabs Multilingual v2</option>
-                <option value="browser">Browser Web Speech API (Zero-Key Preview)</option>
+                <option value="browser">Browser te-IN Voice (Strictly requires installed Telugu voice)</option>
               </select>
             </label>
             <label class="field">
@@ -376,9 +393,9 @@
           <div class="divider"></div>
           <h3>Linux Desktop App &amp; Local Server</h3>
           <p class="muted-sm">
-            Install the generated <code>mik-voice-studio_1.1.0_all.deb</code> package on Ubuntu/Debian/Mint to launch the native app with built-in REST API on <code>127.0.0.1:8787</code> and automatic <code>ffmpeg</code> DSP modulation &amp; zero-pause flow trimming.
+            Install the generated <code>mik-voice-studio_1.2.0_all.deb</code> package on Ubuntu/Debian/Mint to launch the native app with built-in REST API on <code>127.0.0.1:8787</code>, <strong>Google Telugu TTS</strong>, and automatic <code>ffmpeg</code> DSP modulation &amp; zero-pause flow trimming.
           </p>
-          <pre class="code-box"><code>sudo dpkg -i mik-voice-studio_1.1.0_all.deb
+          <pre class="code-box"><code>sudo dpkg -i mik-voice-studio_1.2.0_all.deb
 # Optional for free neural Andhra Telugu voices on Linux:
 pip install edge-tts</code></pre>
         </div>
@@ -390,6 +407,7 @@ pip install edge-tts</code></pre>
   </div>
 
   <script src="js/voices.js"></script>
+  <script src="js/telugu-lexicon.js"></script>
   <script src="js/telugu-prosody.js"></script>
   <script src="js/audio-engine.js"></script>
   <script src="js/integration.js"></script>

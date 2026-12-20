@@ -633,6 +633,47 @@ body.embed-mode .console-grid { grid-template-columns: 260px 1fr; }
   margin-top: 9px;
 }
 
+.telugu-lab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+.telugu-lab-left, .telugu-lab-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lab-badge {
+  font-family: var(--font-te);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.lab-purity.good { color: var(--teal); background: var(--teal-soft); }
+.lab-purity.warn { color: var(--amber); background: var(--amber-soft); }
+.select-xs {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 7px;
+  font: inherit;
+  font-size: 11px;
+  outline: none;
+  max-width: 210px;
+}
+
 .flow-preview {
   margin-top: 10px;
   padding: 8px 11px;

@@ -1,0 +1,379 @@
+/**
+ * MIK Voice Studio — Telugu Language, Script, Grammar & Literature Engine
+ * Provides deep Telugu script understanding (అచ్చులు, హల్లులు, గుణింతాలు, ఒత్తులు),
+ * Telugu number-to-words conversion (0–crores, ₹, time), loanword & Tenglish-to-Telugu
+ * conversion, ZWJ/sandhi cleanup, and curated Andhra literature & village samples.
+ */
+
+(function (global) {
+  'use strict';
+
+  // Telugu Unicode ranges & phonetic classes
+  const INDEPENDENT_VOWELS = new Set(['అ','ఆ','ఇ','ఈ','ఉ','ఊ','ఋ','ౠ','ఌ','ౡ','ఎ','ఏ','ఐ','ఒ','ఓ','ఔ']);
+  const VOWEL_SIGNS = new Set(['ా','ి','ీ','ు','ూ','ృ','ౄ','ె','ే','ై','ొ','ో','ౌ']);
+  const VIRAMA = '్';
+  const YOGAVAHA = new Set(['ం','ః','ఁ']);
+  const CONSONANTS = new Set([
+    'క','ఖ','గ','ఘ','ఙ',
+    'చ','ఛ','జ','ఝ','ఞ',
+    'ట','ఠ','డ','ఢ','ణ',
+    'త','థ','ద','ధ','న',
+    'ప','ఫ','బ','భ','మ',
+    'య','ర','ఱ','ల','ళ','ఴ','వ','శ','ష','స','హ'
+  ]);
+
+  // Digits & Telugu numbers (0–99, hundreds, thousands, lakhs, crores)
+  const ONES = [
+    '', 'ఒకటి', 'రెండు', 'మూడు', 'నాలుగు', 'ఐదు', 'ఆరు', 'ఏడు', 'ఎనిమిది', 'తొమ్మిది',
+    'పది', 'పదకొండు', 'పన్నెండు', 'పదమూడు', 'పధ్నాలుగు', 'పదిహేను', 'పదహారు', 'పదిహేడు', 'పద్దెనిమిది', 'పంతొమ్మిది'
+  ];
+  const TENS = [
+    '', '', 'ఇరవై', 'ముప్పై', 'నలభై', 'యాభై', 'అరవై', 'డెబ్బై', 'ఎనభై', 'తొంభై'
+  ];
+
+  function numberToTeluguWords(num) {
+    let n = Math.floor(Number(num));
+    if (!Number.isFinite(n)) return String(num);
+    if (n === 0) return 'సున్నా';
+    if (n < 0) return `మైనస్ ${numberToTeluguWords(-n)}`;
+    if (n < 20) return ONES[n];
+    if (n < 100) {
+      const t = Math.floor(n / 10);
+      const r = n % 10;
+      return r ? `${TENS[t]} ${ONES[r]}` : TENS[t];
+    }
+    if (n < 1000) {
+      const h = Math.floor(n / 100);
+      const r = n % 100;
+      const hWord = h === 1 ? 'వంద' : `${ONES[h]} వందల`;
+      const prefix = h === 1 && r > 0 ? 'నూట' : hWord;
+      return r ? `${prefix} ${numberToTeluguWords(r)}` : (h === 1 ? 'వంద' : `${ONES[h]} వందలు`);
+    }
+    if (n < 100000) {
+      const th = Math.floor(n / 1000);
+      const r = n % 1000;
+      const prefix = th === 1 ? 'వెయ్యి' : `${numberToTeluguWords(th)} వేల`;
+      if (r === 0) return th === 1 ? 'వెయ్యి' : `${numberToTeluguWords(th)} వేలు`;
+      return `${th === 1 ? 'వెయ్యి' : prefix} ${numberToTeluguWords(r)}`;
+    }
+    if (n < 10000000) {
+      const lk = Math.floor(n / 100000);
+      const r = n % 100000;
+      const prefix = lk === 1 ? 'లక్ష' : `${numberToTeluguWords(lk)} లక్షల`;
+      return r ? `${prefix} ${numberToTeluguWords(r)}` : (lk === 1 ? 'ఒక లక్ష' : `${numberToTeluguWords(lk)} లక్షలు`);
+    }
+    const cr = Math.floor(n / 10000000);
+    const r = n % 10000000;
+    const prefix = cr === 1 ? 'కోటి' : `${numberToTeluguWords(cr)} కోట్ల`;
+    return r ? `${prefix} ${numberToTeluguWords(r)}` : (cr === 1 ? 'ఒక కోటి' : `${numberToTeluguWords(cr)} కోట్లు`);
+  }
+
+  // Common English/studio/village loanwords & Roman Tenglish -> crisp native Telugu script
+  const TENGLISH_DICT = {
+    // Family & village roles
+    'amma': 'అమ్మ', 'ammaa': 'అమ్మా', 'nanna': 'నాన్న', 'nannaa': 'నాన్నా',
+    'bujji': 'బుజ్జి', 'kodalu': 'కోడలు', 'koduku': 'కొడుకు', 'kodukaa': 'కొడుకా',
+    'babai': 'బాబాయ్', 'babayya': 'బాబయ్య', 'sarpanch': 'సర్పంచ్', 'divya': 'దివ్య',
+    'chanti': 'చంటి', 'pakkinti': 'పక్కింటి', 'aunty': 'ఆంటీ', 'uncle': 'అంకుల్',
+    'thatha': 'తాతయ్య', 'thatayya': 'తాతయ్య', 'bamma': 'బామ్మ', 'ammamma': 'అమ్మమ్మ',
+    'nannamma': 'నాన్నమ్మ', 'akka': 'అక్క', 'anna': 'అన్న', 'chelli': 'చెల్లి',
+    'tammudu': 'తమ్ముడు', 'atthamma': 'అత్తమ్మ', 'atthayya': 'అత్తయ్య', 'mamayya': 'మామయ్య',
+    'aaya': 'ఆయా', 'watchman': 'వాచ్‌మ్యాన్', 'teacher': 'టీచర్', 'student': 'స్టూడెంట్',
+    // Everyday village & modern studio words
+    'school': 'స్కూల్', 'shool': 'స్కూల్', 'schoolki': 'స్కూల్‌కి', 'schoollo': 'స్కూల్లో',
+    'college': 'కాలేజ్', 'office': 'ఆఫీస్', 'homework': 'హోమ్‌వర్క్', 'class': 'క్లాస్',
+    'test': 'టెస్ట్', 'exam': 'ఎగ్జామ్', 'marks': 'మార్కులు', 'prize': 'బహుమతి',
+    'tea': 'టీ', 'stall': 'స్టాల్', 'coffee': 'కాఫీ', 'tiffin': 'టిఫిన్',
+    'idli': 'ఇడ్లీ', 'dosa': 'దోసె', 'bus': 'బస్సు', 'auto': 'ఆటో', 'bike': 'బైక్',
+    'phone': 'ఫోన్', 'mobile': 'మొబైల్', 'message': 'మెసేజ్', 'video': 'వీడియో',
+    'reel': 'రీల్', 'reels': 'రీల్స్', 'viral': 'వైరల్', 'trending': 'ట్రెండింగ్',
+    'youtube': 'యూట్యూబ్', 'instagram': 'ఇన్‌స్టాగ్రామ్', 'business': 'బిజినెస్',
+    'idea': 'ఐడియా', 'startup': 'స్టార్టప్', 'influencer': 'ఇన్‌ఫ్లుయెన్సర్',
+    'doctor': 'డాక్టర్', 'hospital': 'హాస్పిటల్', 'medicine': 'మందులు', 'police': 'పోలీస్',
+    'market': 'మార్కెట్', 'money': 'డబ్బు', 'time': 'సమయం', 'work': 'పని',
+    'village': 'ఊరు', 'city': 'నగరం', 'cricket': 'క్రికెట్', 'match': 'మ్యాచ్',
+    'game': 'ఆట', 'party': 'పార్టీ', 'function': 'ఫంక్షన్', 'festival': 'పండుగ',
+    'rain': 'వాన', 'water': 'నీళ్లు', 'food': 'భోజనం', 'home': 'ఇల్లు', 'house': 'ఇల్లు',
+    'friend': 'స్నేహితుడు', 'friends': 'ఫ్రెండ్స్', 'family': 'కుటుంబం',
+    'hello': 'హలో', 'hi': 'హాయ్', 'hey': 'ఏయ్', 'bye': 'బై', 'ok': 'సరే', 'okay': 'సరే',
+    'yes': 'అవును', 'no': 'కాదు', 'please': 'దయచేసి', 'sorry': 'క్షమించండి', 'thanks': 'ధన్యవాదాలు',
+    'thank': 'ధన్యవాదాలు', 'sir': 'సర్', 'madam': 'మేడమ్', 'good': 'మంచి', 'bad': 'చెడ్డ',
+    'morning': 'ఉదయం', 'evening': 'సాయంత్రం', 'night': 'రాత్రి', 'today': 'ఈరోజు',
+    'tomorrow': 'రేపు', 'yesterday': 'నిన్న', 'now': 'ఇప్పుడు', 'later': 'తర్వాత',
+    // Common spoken Tenglish phrases/words users type
+    'nenu': 'నేను', 'nen': 'నేను', 'nuvvu': 'నువ్వు', 'nuv': 'నువ్వు', 'meeru': 'మీరు',
+    'memu': 'మేము', 'manam': 'మనం', 'vadu': 'వాడు', 'aame': 'ఆమె', 'athanu': 'అతను',
+    'ee': 'ఈ', 'aa': 'ఆ', 'roju': 'రోజు', 'roj': 'రోజు', 'eeroju': 'ఈరోజు', 'eroju': 'ఈరోజు',
+    'em': 'ఏం', 'emi': 'ఏమి', 'enti': 'ఏంటి', 'enduku': 'ఎందుకు', 'ekkada': 'ఎక్కడ',
+    'eppudu': 'ఎప్పుడు', 'ela': 'ఎలా', 'bagunnara': 'బాగున్నారా', 'bagundi': 'బాగుంది',
+    'baga': 'బాగా', 'chala': 'చాలా', 'konchem': 'కొంచెం', 'tvaraga': 'త్వరగా',
+    'ra': 'రా', 'randi': 'రండి', 'po': 'పో', 'vellu': 'వెళ్లు', 'vellanu': 'వెళ్లాను',
+    'vellaan': 'వెళ్లాను', 'velthunna': 'వెళ్తున్నాను', 'vasthunna': 'వస్తున్నాను',
+    'vachanu': 'వచ్చాను', 'vacchindi': 'వచ్చింది', 'chesanu': 'చేశాను', 'cheppu': 'చెప్పు',
+    'cheppandi': 'చెప్పండి', 'vinu': 'విను', 'vinandi': 'వినండి', 'chudu': 'చూడు',
+    'chudandi': 'చూడండి', 'kurchondi': 'కూర్చోండి', 'thinnava': 'తిన్నావా', 'tinnava': 'తిన్నావా',
+    'thinnanu': 'తిన్నాను', 'undi': 'ఉంది', 'unna': 'ఉన్నాను', 'unnam': 'ఉన్నాము',
+    'unnaru': 'ఉన్నారు', 'ledu': 'లేదు', 'leru': 'లేరు', 'kadhu': 'కాదు', 'kadu': 'కాదు',
+    'avunu': 'అవును', 'manchi': 'మంచి', 'pedda': 'పెద్ద', 'chinna': 'చిన్న',
+    'intiki': 'ఇంటికి', 'intlo': 'ఇంట్లో', 'oorlo': 'ఊరిలో', 'daggara': 'దగ్గర',
+    'namaskaram': 'నమస్కారం', 'namaskaramandi': 'నమస్కారమండీ', 'arey': 'అరేయ్',
+    'ayyo': 'అయ్యో', 'abbaa': 'అబ్బా', 'oho': 'ఓహో', 'ala': 'అలా', 'alaga': 'అలాగా',
+    'nijama': 'నిజమా', 'nijam': 'నిజం', 'nijangane': 'నిజంగానే', 'sare': 'సరే',
+    'emandi': 'ఏమండీ', 'garu': 'గారు', 'naaku': 'నాకు', 'neeku': 'నీకు', 'meeku': 'మీకు',
+    'manaki': 'మనకి', 'athaniki': 'అతనికి', 'aameki': 'ఆమెకి', 'ki': 'కి', 'lo': 'లో',
+    'nunchi': 'నుంచి', 'kosam': 'కోసం', 'gurinchi': 'గురించి', 'matladali': 'మాట్లాడాలి',
+    'thappakunda': 'తప్పకుండా', 'pillalu': 'పిల్లలు', 'manam': 'మనం', 'andariki': 'అందరికీ',
+    'andaru': 'అందరూ', 'follow': 'ఫాలో', 'subscribe': 'సబ్‌స్క్రైబ్', 'like': 'లైక్',
+    'share': 'షేర్', 'comment': 'కామెంట్', 'channel': 'ఛానల్', 'story': 'కథ',
+    'dialogue': 'డైలాగ్', 'drama': 'నాటకం', 'news': 'వార్త', 'plan': 'ప్రణాళిక',
+    'ready': 'సిద్ధం', 'fast': 'త్వరగా', 'stop': 'ఆగు', 'wait': 'ఆగండి',
+    'come': 'రండి', 'go': 'వెళ్లండి', 'look': 'చూడండి', 'listen': 'వినండి',
+    'emme': 'అమ్మా', 'kai': 'కి'
+  };
+
+  // Classic Telugu Literature, Padyalu, Samethalu (Proverbs) & Natural Village Dialogues
+  const LITERATURE_LIBRARY = [
+    {
+      id: 'lit_vemana_1',
+      category: 'Classic Padyam (వేమన)',
+      title: 'ఉప్పు కప్పురంబు — Vemana',
+      text: 'ఉప్పు కప్పురంబు ఒక్క పోలిక నుండు చూడ చూడ రుచుల జాడ వేరు పురుషులందు పుణ్యపురుషులు వేరయా విశ్వదాభిరామ వినుర వేమ.'
+    },
+    {
+      id: 'lit_sumathi_1',
+      category: 'Classic Padyam (సుమతి)',
+      title: 'అప్పిచ్చువాడు — Sumathi',
+      text: 'అప్పిచ్చువాడు వైద్యుడు ఎప్పుడు ఎడతెగక పారు ఏరును ద్విజుడున్ చొప్పడిన యూర నుండుము చొప్పడకున్నట్టి యూరు చొరకుము సుమతీ.'
+    },
+    {
+      id: 'lit_vemana_2',
+      category: 'Classic Padyam (వేమన)',
+      title: 'గంగిగోవు పాలు — Vemana',
+      text: 'గంగిగోవు పాలు గరిటెడైనను చాలు కడివెడైననేమి ఖరము పాలు భక్తి కలుగు కూడు పట్టెడైనను చాలు విశ్వదాభిరామ వినుర వేమ.'
+    },
+    {
+      id: 'proverb_1',
+      category: 'Andhra Sametha (సామెత)',
+      title: 'చెరువు నీళ్లు — Village Wisdom',
+      text: 'మన పెద్దలు ఎప్పుడూ ఒక మంచి మాట చెబుతారు ఏ పని చేసినా మనసు పెట్టి చేస్తేనే ఫలితం బాగుంటుంది తొందరపడితే పనులన్నీ తలకిందులవుతాయి.'
+    },
+    {
+      id: 'proverb_2',
+      category: 'Andhra Sametha (సామెత)',
+      title: 'ఇంటికన్న గుడి పదిలం',
+      text: 'చూడు నాన్నా ఇల్లు గెలిచి రచ్చ గెలవాలి అంటారు అందుకే ముందు మన కుటుంబంలో అందరితో ప్రేమగా మాట్లాడడం నేర్చుకోవాలి.'
+    },
+    {
+      id: 'village_bujji_school',
+      category: 'Village Story Scene',
+      title: 'Bujji School Morning',
+      text: 'అమ్మా ఈరోజు నేను స్కూల్‌కి తొందరగా వెళ్లాను దివ్య టీచర్ నా కథ విని చాలా మెచ్చుకున్నారు సాయంత్రం నాన్నమ్మకు కూడా వినిపిస్తాను!'
+    },
+    {
+      id: 'village_teastall',
+      category: 'Village Story Scene',
+      title: 'Tea Stall Babai Morning',
+      text: 'రాండి బాబూ వేడివేడి అల్లం టీ పోస్తాను నిన్న రాత్రి సర్పంచ్ గారి ఇంటి దగ్గర జరిగిన పంచాయతీ సంగతి విన్నారా అబ్బా ఊరంతా ఇదే మాట!'
+    },
+    {
+      id: 'village_aunty_gossip',
+      category: 'Village Story Scene',
+      title: 'Pakkinti Aunty Whisper',
+      text: 'ఓయమ్మా ఒక్క నిమిషం ఇటు రా పక్కవీధిలో చంటి పెట్టిన వీడియోకి లక్ష వ్యూస్ వచ్చాయట నిజంగా మన ఊరు పేరు మారుమోగిపోతుంది!'
+    },
+    {
+      id: 'modern_chanti_reel',
+      category: 'Modern Andhra',
+      title: 'Chanti Creator Intro',
+      text: 'నమస్కారం ఫ్రెండ్స్ నేను మీ చంటిని ఈరోజు మన గ్రామం నుంచి ఒక కొత్త బిజినెస్ ఐడియాతో మీ ముందుకు వచ్చాను చివరి వరకు చూడండి లైక్ చేయండి!'
+    },
+    {
+      id: 'emotional_family',
+      category: 'Emotional Drama',
+      title: 'Amma & Koduku Heartfelt',
+      text: 'ఎన్ని కష్టాలు వచ్చినా మనం ఒకరికొకరు తోడుగా ఉంటే చాలురా నాన్నా డబ్బు ఈరోజు ఉంటుంది రేపు పోతుంది కానీ మమకారం ఎప్పటికీ నిలుస్తుంది.'
+    }
+  ];
+
+  // Andhra Telugu compound/sandhi readability smoothers (keeps pronunciation crisp & authentic)
+  const SANDHI_FIXES = [
+    [/స్కూల్\s*కి/g, 'స్కూల్‌కి'],
+    [/స్కూల్\s*లో/g, 'స్కూల్లో'],
+    [/హోమ్\s*వర్క్/g, 'హోమ్‌వర్క్'],
+    [/వాచ్\s*మ్యాన్/g, 'వాచ్‌మ్యాన్'],
+    [/టీ\s*స్టాల్/g, 'టీ స్టాల్'],
+    [/ఫేస్\s*బుక్/g, 'ఫేస్‌బుక్'],
+    [/యూ\s*ట్యూబ్/g, 'యూట్యూబ్'],
+    [/ఇన్\s*స్టాగ్రామ్/g, 'ఇన్‌స్టాగ్రామ్'],
+    [/పోస్ట్\s*మ్యాన్/g, 'పోస్ట్‌మ్యాన్'],
+    [/అయి\s*పోయింది/g, 'అయిపోయింది'],
+    [/చేసు\s*కున్నాను/g, 'చేసుకున్నాను'],
+    [/చెప్ప\s*లేకపోయాను/g, 'చెప్పలేకపోయాను']
+  ];
+
+  /**
+   * Converts Roman Tenglish / mixed English words into proper Telugu script.
+   */
+  function convertTenglishToTelugu(input) {
+    if (!input) return '';
+    let text = String(input);
+    // Replace known words with case-insensitive matching while preserving punctuation
+    text = text.replace(/\b[A-Za-z][A-Za-z']*\b/g, (word) => {
+      const lower = word.toLowerCase();
+      return TENGLISH_DICT[lower] || word;
+    });
+    return text;
+  }
+
+  /**
+   * Converts numeric tokens (₹ amounts, clock times, integers) to spoken Telugu words.
+   */
+  function normalizeNumbersToTelugu(input) {
+    let text = String(input || '');
+    // Currency ₹500 or Rs. 500 (proper Telugu oblique plural: వందల/వేల/లక్షల/కోట్ల రూపాయలు)
+    text = text.replace(/(?:₹|Rs\.?\s*)(\d+)/gi, (_, num) => {
+      const words = numberToTeluguWords(num)
+        .replace(/వందలు$/, 'వందల')
+        .replace(/వేలు$/, 'వేల')
+        .replace(/లక్షలు$/, 'లక్షల')
+        .replace(/కోట్లు$/, 'కోట్ల');
+      return `${words} రూపాయలు`;
+    });
+    // Percentages 50%
+    text = text.replace(/(\d+)\s*%/g, (_, num) => `${numberToTeluguWords(num)} శాతం`);
+    // Simple times e.g. 6:30 or 10:00
+    text = text.replace(/\b(\d{1,2}):(\d{2})\b/g, (_, h, m) => {
+      const hr = numberToTeluguWords(Number(h));
+      const mn = Number(m);
+      if (mn === 0) return `${hr} గంటలకు`;
+      if (mn === 30) return `${hr}న్నరకు`;
+      return `${hr} గంటల ${numberToTeluguWords(mn)} నిమిషాలకు`;
+    });
+    // Standalone integers (up to 9 digits)
+    text = text.replace(/\b(\d{1,9})\b/g, (_, num) => numberToTeluguWords(num));
+    return text;
+  }
+
+  /**
+   * Full Telugu text understanding & normalization pipeline for proper pronunciation.
+   */
+  function prepareTeluguSpeech(rawText, options = {}) {
+    let text = String(rawText || '').trim();
+    if (!text) return '';
+
+    // Optionally convert mixed English/Tenglish words to Telugu script
+    if (options.convertTenglish !== false) {
+      text = convertTenglishToTelugu(text);
+    }
+
+    // Expand abbreviations & numbers into proper spoken Telugu
+    text = text
+      .replace(/\bDr\.\s*/gi, 'డాక్టర్ ')
+      .replace(/\bMr\.\s*/gi, 'శ్రీ ')
+      .replace(/\bMrs\.\s*/gi, 'శ్రీమతి ')
+      .replace(/\bMs\.\s*/gi, 'కుమారి ')
+      .replace(/\bNo\.\s*/gi, 'నంబర్ ')
+      .replace(/\bAM\b/gi, 'ఉదయం')
+      .replace(/\bPM\b/gi, 'సాయంత్రం');
+
+    text = normalizeNumbersToTelugu(text);
+
+    // Apply sandhi & compound readability fixes
+    SANDHI_FIXES.forEach(([pat, rep]) => {
+      text = text.replace(pat, rep);
+    });
+
+    // Clean invisible artifacts while keeping valid ZWNJ between Telugu virama and consonant
+    text = text.replace(/\u200B|\uFEFF/g, '');
+    text = text.replace(/[ \t]{2,}/g, ' ').trim();
+    return text;
+  }
+
+  /**
+   * Analyzes Telugu Unicode script deeply: counts aksharas, vowels, consonants,
+   * gunintalu (vowel signs), ottulu (conjuncts), and checks for untransliterated English.
+   */
+  function analyzeTeluguScript(rawText) {
+    const text = String(rawText || '');
+    const chars = Array.from(text);
+    let teluguChars = 0;
+    let latinChars = 0;
+    let vowels = 0;
+    let consonants = 0;
+    let gunintalu = 0;
+    let ottulu = 0;
+    let yogavaha = 0;
+    let aksharas = 0;
+
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      const code = ch.codePointAt(0);
+      if (code >= 0x0C00 && code <= 0x0C7F) {
+        teluguChars++;
+        if (INDEPENDENT_VOWELS.has(ch)) { vowels++; aksharas++; }
+        else if (CONSONANTS.has(ch)) {
+          consonants++;
+          if (i > 0 && chars[i - 1] === VIRAMA) ottulu++;
+          else aksharas++;
+        } else if (VOWEL_SIGNS.has(ch)) gunintalu++;
+        else if (YOGAVAHA.has(ch)) yogavaha++;
+      } else if (/[A-Za-z]/.test(ch)) {
+        latinChars++;
+      }
+    }
+
+    const totalLetters = teluguChars + latinChars;
+    const purity = totalLetters ? Math.round((teluguChars / totalLetters) * 100) : 100;
+    return {
+      aksharas,
+      vowels,
+      consonants,
+      gunintalu,
+      ottulu,
+      yogavaha,
+      teluguChars,
+      latinChars,
+      purity,
+      needsTransliteration: latinChars > 0
+    };
+  }
+
+  /**
+   * Splits Telugu text into natural TTS-safe chunks (<= maxLen chars) at clause boundaries.
+   */
+  function chunkTeluguForTts(text, maxLen = 170) {
+    const clean = String(text || '').trim();
+    if (!clean) return [];
+    if (clean.length <= maxLen) return [clean];
+
+    const words = clean.split(/\s+/);
+    const chunks = [];
+    let current = '';
+    for (const w of words) {
+      if ((current + ' ' + w).trim().length <= maxLen) {
+        current = (current + ' ' + w).trim();
+      } else {
+        if (current) chunks.push(current);
+        current = w;
+      }
+    }
+    if (current) chunks.push(current);
+    return chunks;
+  }
+
+  const API = {
+    TENGLISH_DICT,
+    LITERATURE_LIBRARY,
+    numberToTeluguWords,
+    convertTenglishToTelugu,
+    normalizeNumbersToTelugu,
+    prepareTeluguSpeech,
+    analyzeTeluguScript,
+    chunkTeluguForTts
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = API;
+  }
+  global.MIK_TELUGU_LEXICON = API;
+})(typeof window !== 'undefined' ? window : globalThis);

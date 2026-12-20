@@ -6,6 +6,7 @@
   'use strict';
 
   const V = window.MIK_VOICE_DATA;
+  const L = window.MIK_TELUGU_LEXICON;
   const P = window.MIK_PROSODY;
   const A = window.MIK_AUDIO;
   const I = window.MIK_INTEGRATION;
@@ -179,6 +180,14 @@
       P.QUICK_PHRASES.map((p, idx) =>
         `<button type="button" class="chip" data-phrase-idx="${idx}">${p.label}</button>`
       ).join('');
+
+    const litSel = $('literatureSelect');
+    if (litSel && L) {
+      litSel.innerHTML = `<option value="">📚 Literature &amp; Padyalu...</option>` +
+        L.LITERATURE_LIBRARY.map((item) =>
+          `<option value="${item.id}">${item.category} — ${item.title}</option>`
+        ).join('');
+    }
   }
 
   function renderActiveVoiceBanner() {
@@ -196,10 +205,25 @@
   }
 
   function updateFlowAndCode() {
-    const text = $('scriptInput').value.trim() || currentVoice().sampleDialogue;
+    const raw = $('scriptInput').value.trim() || currentVoice().sampleDialogue;
     const dsp = currentDsp();
-    const flowText = P.normalizeTeluguFlow(text, { flowMode: state.flowMode, pauseMs: dsp.pauseMs });
+    const flowText = P.normalizeTeluguFlow(raw, { flowMode: state.flowMode, pauseMs: dsp.pauseMs, convertTenglish: true });
     $('flowPreviewText').textContent = flowText || '—';
+
+    if (L) {
+      const stats = L.analyzeTeluguScript(flowText);
+      $('teAksharaBadge').textContent = `అక్షరాలు: ${stats.aksharas}`;
+      $('teGunintamBadge').textContent = `గుణింతాలు: ${stats.gunintalu}`;
+      $('teOttuBadge').textContent = `ఒత్తులు: ${stats.ottulu}`;
+      const pBadge = $('tePurityBadge');
+      pBadge.textContent = stats.needsTransliteration
+        ? `Telugu: ${stats.purity}% (click convert)`
+        : `Telugu: ${stats.purity}%`;
+      pBadge.classList.toggle('good', !stats.needsTransliteration);
+      pBadge.classList.toggle('warn', stats.needsTransliteration);
+    }
+
+    const text = flowText;
 
     const est = P.estimateDurationSeconds(flowText, dsp.rate);
     $('durationBadge').textContent = `Est. ${est.toFixed(1)}s`;
@@ -321,15 +345,16 @@
     const txt = $('engineBadgeText');
     const labels = {
       local: `Local API (${res.info?.defaultEngine || 'online'})`,
+      'google-web': 'Google Telugu TTS (Proper te-IN)',
       sarvam: 'Sarvam AI Bulbul',
       gemini: 'Gemini 2.5 TTS',
       azure: 'Azure Neural te-IN',
       google: 'Google Cloud te-IN',
       elevenlabs: 'ElevenLabs v2',
-      browser: 'Browser Speech (te-IN)'
+      browser: A.listBrowserTeluguVoices().length > 0 ? 'Browser te-IN Voice' : 'Google Telugu TTS'
     };
     txt.textContent = labels[resolved] || resolved;
-    pill.classList.toggle('online', resolved !== 'browser' || A.listBrowserTeluguVoices().length > 0);
+    pill.classList.add('online');
   }
 
   async function handleSynthesize() {
@@ -579,7 +604,7 @@
       ['Azure Neural Key', cfg.azureKey ? `<span class="ok">Configured</span>` : `<span class="muted-xs">Not set</span>`],
       ['Google Cloud TTS Key', cfg.googleKey ? `<span class="ok">Configured</span>` : `<span class="muted-xs">Not set</span>`],
       ['ElevenLabs Key', cfg.elevenKey ? `<span class="ok">Configured</span>` : `<span class="muted-xs">Not set</span>`],
-      ['Browser te-IN Voices', teVoices.length ? `<span class="ok">${teVoices.length} installed</span>` : `<span class="warn">None detected</span>`]
+      ['Browser te-IN Voices', teVoices.length ? `<span class="ok">${teVoices.length} installed (${teVoices.map((v) => v.name).join(', ')})</span>` : `<span class="warn">None — using Google Telugu TTS instead (never English!)</span>`]
     ];
     $('diagList').innerHTML = rows.map(([k, v]) => `<div class="diag-row"><span>${k}</span>${v}</div>`).join('');
   }
@@ -691,6 +716,26 @@
         $('scriptInput').value = P.QUICK_PHRASES[Number(pBtn.dataset.phraseIdx)].text;
         updateFlowAndCode();
       }
+    });
+
+    // Telugu Lab controls
+    $('convertTenglishBtn').addEventListener('click', () => {
+      if (!L) return;
+      const cur = $('scriptInput').value.trim();
+      if (!cur) return showToast('Enter Telugu or Tenglish text first');
+      $('scriptInput').value = L.prepareTeluguSpeech(cur, { convertTenglish: true });
+      updateFlowAndCode();
+      showToast('Converted to proper Telugu script');
+    });
+    $('literatureSelect').addEventListener('change', (e) => {
+      if (!L || !e.target.value) return;
+      const item = L.LITERATURE_LIBRARY.find((x) => x.id === e.target.value);
+      if (item) {
+        $('scriptInput').value = item.text;
+        updateFlowAndCode();
+        showToast(`Loaded: ${item.title}`);
+      }
+      e.target.value = '';
     });
 
     // Transport

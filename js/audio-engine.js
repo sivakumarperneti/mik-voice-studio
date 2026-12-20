@@ -25,6 +25,8 @@
   let audioCtx = null;
   let currentSource = null;
   let currentAnalyser = null;
+  let currentHtmlAudio = null;
+  let htmlAudioAborted = false;
   let localServerOnline = false;
   let localServerInfo = null;
 
@@ -89,7 +91,10 @@
     if (cfg.azureKey) return 'azure';
     if (cfg.googleKey) return 'google';
     if (cfg.elevenKey) return 'elevenlabs';
-    return 'browser';
+    // Only pick browser speechSynthesis if a REAL Telugu (te-IN) voice exists!
+    if (listBrowserTeluguVoices().length > 0) return 'browser';
+    // Otherwise use genuine Google Telugu TTS stream directly (never English gibberish!)
+    return 'google-web';
   }
 
   function base64ToArrayBuffer(b64) {
@@ -551,23 +556,93 @@
   }
 
   /**
-   * Browser Web Speech API fallback (zero-config preview in Chrome/Edge/WebKit)
+   * Real Google Telugu TTS stream (zero API key!) using translate.googleapis.com/translate_tts.
+   * Splits dialogue into smooth Telugu chunks (<=170 chars) and plays them seamlessly back-to-back
+   * with proper speaking rate adjustment. Never uses an English fallback voice!
+   */
+  function speakWithGoogleWebTts(params, onEnd) {
+    return new Promise(async (resolve, reject) => {
+      stopAll();
+      htmlAudioAborted = false;
+      const chunks = global.MIK_TELUGU_LEXICON
+        ? global.MIK_TELUGU_LEXICON.chunkTeluguForTts(params.processedText, 165)
+        : [params.processedText];
+
+      const startedAt = performance.now();
+      const rate = Math.max(0.72, Math.min(1.38, params.dsp.rate || 1.0));
+      const volume = Math.max(0.25, Math.min(1.0, params.dsp.volume || 1.0));
+
+      try {
+        for (let i = 0; i < chunks.length; i++) {
+          if (htmlAudioAborted) break;
+          const q = encodeURIComponent(chunks[i]);
+          const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=te&q=${q}`;
+          await new Promise((resChunk, rejChunk) => {
+            const audio = new Audio();
+            audio.referrerPolicy = 'no-referrer';
+            audio.preload = 'auto';
+            audio.volume = volume;
+            audio.src = url;
+            currentHtmlAudio = audio;
+            let pitchApplied = false;
+            audio.addEventListener('loadedmetadata', () => {
+              if (!pitchApplied) {
+                pitchApplied = true;
+                try { audio.preservesPitch = false; } catch {}
+                audio.playbackRate = rate;
+              }
+            });
+            audio.onended = () => {
+              currentHtmlAudio = null;
+              resChunk();
+            };
+            audio.onerror = () => {
+              currentHtmlAudio = null;
+              rejChunk(new Error('Google Telugu TTS stream could not be reached in this browser. Launch the MIK Linux app (built-in Google Telugu + ffmpeg server) or add a free Gemini / Sarvam AI key in Providers.'));
+            };
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch((err) => {
+                currentHtmlAudio = null;
+                rejChunk(new Error(`Audio playback blocked or offline (${err.message}).`));
+              });
+            }
+          });
+        }
+        const dur = (performance.now() - startedAt) / 1000;
+        if (onEnd) onEnd(dur);
+        resolve({
+          engine: 'google-telugu-tts',
+          duration: Number(dur.toFixed(2)),
+          hasTeluguVoice: true,
+          isLiveSpeech: true
+        });
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  /**
+   * Browser Web Speech API — STRICTLY requires a genuine te-IN / Telugu voice.
+   * Refuses to feed Telugu script into an English/Hindi voice (which produces gibberish).
    */
   function speakWithBrowserSpeech(params, onEnd, onBoundary) {
     return new Promise((resolve, reject) => {
       if (!('speechSynthesis' in global)) {
-        return reject(new Error('Web Speech API unavailable in this browser. Connect the Local MIK Server or add an API key in Providers.'));
+        return reject(new Error('Web Speech API unavailable. Switching to Google Telugu TTS or Local Server is recommended.'));
       }
-      global.speechSynthesis.cancel();
-      const voices = global.speechSynthesis.getVoices() || [];
-      const teVoices = voices.filter((v) => /te[-_]IN|telugu/i.test(`${v.lang} ${v.name}`));
-      const picked = teVoices.length
-        ? teVoices[params.voice.gender === 'female' ? Math.min(1, teVoices.length - 1) : 0]
-        : null;
+      const teVoices = listBrowserTeluguVoices();
+      if (!teVoices.length) {
+        // Automatically use real Google Telugu TTS instead of broken English pronunciation!
+        return speakWithGoogleWebTts(params, onEnd).then(resolve).catch(reject);
+      }
 
+      global.speechSynthesis.cancel();
+      const picked = teVoices[params.voice.gender === 'female' ? Math.min(1, teVoices.length - 1) : 0];
       const utter = new SpeechSynthesisUtterance(params.processedText);
       utter.lang = 'te-IN';
-      if (picked) utter.voice = picked;
+      utter.voice = picked;
       utter.rate = Math.max(0.55, Math.min(1.6, params.dsp.rate));
       utter.pitch = Math.max(0.45, Math.min(1.9, 1.0 + params.dsp.pitchSemitones / 10));
       utter.volume = Math.max(0.2, Math.min(1.0, params.dsp.volume));
@@ -578,17 +653,17 @@
         const dur = (performance.now() - startedAt) / 1000;
         if (onEnd) onEnd(dur);
         resolve({
-          engine: picked ? `browser:${picked.name}` : 'browser:web-speech-te-IN',
+          engine: `browser:${picked.name}`,
           duration: Number(dur.toFixed(2)),
-          hasTeluguVoice: Boolean(picked),
+          hasTeluguVoice: true,
           isLiveSpeech: true
         });
       };
       utter.onerror = (ev) => {
         if (ev.error === 'interrupted' || ev.error === 'canceled') {
-          resolve({ engine: 'browser:stopped', duration: 0, isLiveSpeech: true });
+          resolve({ engine: 'browser:stopped', duration: 0, hasTeluguVoice: true, isLiveSpeech: true });
         } else {
-          reject(new Error(`Browser speech error: ${ev.error}`));
+          reject(new Error(`Browser Telugu speech error: ${ev.error}`));
         }
       };
       global.speechSynthesis.speak(utter);
@@ -621,6 +696,14 @@
   }
 
   function stopAll() {
+    htmlAudioAborted = true;
+    if (currentHtmlAudio) {
+      try {
+        currentHtmlAudio.pause();
+        currentHtmlAudio.src = '';
+      } catch {}
+      currentHtmlAudio = null;
+    }
     if (currentSource) {
       try { currentSource.stop(); } catch {}
       currentSource = null;
@@ -669,10 +752,14 @@
     const provider = resolveProvider(request.provider);
     const processedText = global.MIK_PROSODY.normalizeTeluguFlow(request.text, {
       flowMode: request.flowMode,
-      pauseMs: request.dsp.pauseMs
+      pauseMs: request.dsp.pauseMs,
+      convertTenglish: request.convertTenglish !== false
     });
     const params = Object.assign({}, request, { processedText });
 
+    if (provider === 'google-web') {
+      return await speakWithGoogleWebTts(params, callbacks.onEnd);
+    }
     if (provider === 'browser') {
       return await speakWithBrowserSpeech(params, callbacks.onEnd, callbacks.onBoundary);
     }
@@ -682,12 +769,14 @@
     if (provider === 'azure') return await synthAzure(params);
     if (provider === 'google') return await synthGoogle(params);
     if (provider === 'elevenlabs') return await synthEleven(params);
-    return await speakWithBrowserSpeech(params, callbacks.onEnd, callbacks.onBoundary);
+    return await speakWithGoogleWebTts(params, callbacks.onEnd);
   }
 
   function listBrowserTeluguVoices() {
     if (!('speechSynthesis' in global)) return [];
-    return (global.speechSynthesis.getVoices() || []).filter((v) => /te[-_]IN|telugu/i.test(`${v.lang} ${v.name}`));
+    return (global.speechSynthesis.getVoices() || []).filter((v) =>
+      /\bte([-_]IN)?\b|telugu|తెలుగు/i.test(`${v.lang || ''} ${v.name || ''}`)
+    );
   }
 
   const API = {

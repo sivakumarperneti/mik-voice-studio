@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -28,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
 
 APP_NAME = "MIK voice studio"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT_DIR / "assets" / "voices.json"
@@ -69,32 +70,118 @@ def detect_capabilities() -> Dict[str, Any]:
         default_engine = "elevenlabs"
     elif has_edge_py or has_edge_cli:
         default_engine = "edge-tts"
-    elif has_espeak:
-        default_engine = "espeak-ng"
+    else:
+        default_engine = "google-telugu-tts"
 
     return {
         "ffmpeg": has_ffmpeg,
+        "googleTeluguTts": True,
         "edgeTts": has_edge_py or has_edge_cli,
         "espeakNg": has_espeak,
         "defaultEngine": default_engine,
     }
 
 
-def normalize_telugu_flow(text: str, flow_mode: bool = True, pause_ms: int = 60) -> str:
+_ONES = [
+    "", "ఒకటి", "రెండు", "మూడు", "నాలుగు", "ఐదు", "ఆరు", "ఏడు", "ఎనిమిది", "తొమ్మిది",
+    "పది", "పదకొండు", "పన్నెండు", "పదమూడు", "పధ్నాలుగు", "పదిహేను", "పదహారు", "పదిహేడు", "పద్దెనిమిది", "పంతొమ్మిది",
+]
+_TENS = ["", "", "ఇరవై", "ముప్పై", "నలభై", "యాభై", "అరవై", "డెబ్బై", "ఎనభై", "తొంభై"]
+
+_TENGLISH_MAP = {
+    "amma": "అమ్మ", "ammaa": "అమ్మా", "emme": "అమ్మా", "nanna": "నాన్న", "bujji": "బుజ్జి",
+    "kodalu": "కోడలు", "koduku": "కొడుకు", "babai": "బాబాయ్", "sarpanch": "సర్పంచ్",
+    "divya": "దివ్య", "chanti": "చంటి", "pakkinti": "పక్కింటి", "aunty": "ఆంటీ",
+    "watchman": "వాచ్‌మ్యాన్", "aaya": "ఆయా", "teacher": "టీచర్", "school": "స్కూల్",
+    "shool": "స్కూల్", "schoolki": "స్కూల్‌కి", "homework": "హోమ్‌వర్క్", "tea": "టీ",
+    "stall": "స్టాల్", "coffee": "కాఫీ", "nenu": "నేను", "nen": "నేను", "ee": "ఈ",
+    "roju": "రోజు", "roj": "రోజు", "eeroju": "ఈరోజు", "vellanu": "వెళ్లాను",
+    "vellaan": "వెళ్లాను", "kai": "కి", "ki": "కి", "lo": "లో", "randi": "రండి",
+    "cheppandi": "చెప్పండి", "bagunnara": "బాగున్నారా", "namaskaram": "నమస్కారం",
+}
+
+
+def number_to_telugu_words(n: int) -> str:
+    if n == 0:
+        return "సున్నా"
+    if n < 0:
+        return f"మైనస్ {number_to_telugu_words(-n)}"
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        t, r = divmod(n, 10)
+        return f"{_TENS[t]} {_ONES[r]}" if r else _TENS[t]
+    if n < 1000:
+        h, r = divmod(n, 100)
+        if r == 0:
+            return "వంద" if h == 1 else f"{_ONES[h]} వందలు"
+        prefix = "నూట" if h == 1 else f"{_ONES[h]} వందల"
+        return f"{prefix} {number_to_telugu_words(r)}"
+    if n < 100000:
+        th, r = divmod(n, 1000)
+        if r == 0:
+            return "వెయ్యి" if th == 1 else f"{number_to_telugu_words(th)} వేలు"
+        prefix = "వెయ్యి" if th == 1 else f"{number_to_telugu_words(th)} వేల"
+        return f"{prefix} {number_to_telugu_words(r)}"
+    if n < 10000000:
+        lk, r = divmod(n, 100000)
+        prefix = "లక్ష" if lk == 1 else f"{number_to_telugu_words(lk)} లక్షల"
+        return f"{prefix} {number_to_telugu_words(r)}" if r else ("ఒక లక్ష" if lk == 1 else f"{number_to_telugu_words(lk)} లక్షలు")
+    cr, r = divmod(n, 10000000)
+    prefix = "కోటి" if cr == 1 else f"{number_to_telugu_words(cr)} కోట్ల"
+    return f"{prefix} {number_to_telugu_words(r)}" if r else ("ఒక కోటి" if cr == 1 else f"{number_to_telugu_words(cr)} కోట్లు")
+
+
+def chunk_telugu_text(text: str, max_len: int = 165) -> List[str]:
+    clean = str(text or "").strip()
+    if not clean:
+        return []
+    if len(clean) <= max_len:
+        return [clean]
+    chunks: List[str] = []
+    cur = ""
+    for w in clean.split():
+        cand = f"{cur} {w}".strip()
+        if len(cand) <= max_len:
+            cur = cand
+        else:
+            if cur:
+                chunks.append(cur)
+            cur = w
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+def normalize_telugu_flow(text: str, flow_mode: bool = True, pause_ms: int = 60, convert_tenglish: bool = True) -> str:
     t = str(text or "").strip()
     if not t:
         return ""
+    if convert_tenglish:
+        t = re.sub(r"\b[A-Za-z][A-Za-z']*\b", lambda m: _TENGLISH_MAP.get(m.group(0).lower(), m.group(0)), t)
     repls = [
         (r"\bDr\.\s*", "డాక్టర్ "),
         (r"\bMr\.\s*", "శ్రీ "),
         (r"\bMrs\.\s*", "శ్రీమతి "),
         (r"\bMs\.\s*", "కుమారి "),
         (r"\bNo\.\s*", "నంబర్ "),
-        (r"\bRs\.?\s*", "రూపాయలు "),
-        (r"₹\s*", "రూపాయలు "),
     ]
     for pat, rep in repls:
         t = re.sub(pat, rep, t, flags=re.IGNORECASE)
+    # Currency & numbers -> proper Telugu oblique plural (వందల/వేల/లక్షల/కోట్ల రూపాయలు)
+    def _currency(m: re.Match) -> str:
+        w = number_to_telugu_words(int(m.group(1)))
+        w = re.sub(r"వందలు$", "వందల", w)
+        w = re.sub(r"వేలు$", "వేల", w)
+        w = re.sub(r"లక్షలు$", "లక్షల", w)
+        w = re.sub(r"కోట్లు$", "కోట్ల", w)
+        return f"{w} రూపాయలు"
+
+    t = re.sub(r"(?:₹|Rs\.?\s*)(\d+)", _currency, t, flags=re.IGNORECASE)
+    t = re.sub(r"(\d+)\s*%", lambda m: f"{number_to_telugu_words(int(m.group(1)))} శాతం", t)
+    t = re.sub(r"\b(\d{1,9})\b", lambda m: number_to_telugu_words(int(m.group(1))), t)
+    t = re.sub(r"స్కూల్\s*కి", "స్కూల్‌కి", t)
+    t = re.sub(r"స్కూల్\s*లో", "స్కూల్లో", t)
     t = re.sub(r"\.{2,}|…+", " " if flow_mode else ", ", t)
     t = re.sub(r"[–—]+|-{2,}", " ", t)
     t = re.sub(r"[\r\n]+", " " if flow_mode else ". ", t)
@@ -104,7 +191,7 @@ def normalize_telugu_flow(text: str, flow_mode: bool = True, pause_ms: int = 60)
     elif flow_mode and pause_ms <= 180:
         t = re.sub(r"[,;:|]", " ", t)
     t = re.sub(r"([!?।.]){2,}", r"\1", t)
-    t = re.sub(r"\u200B", "", t)
+    t = re.sub(r"\u200B|\uFEFF", "", t)
     t = re.sub(r"[ \t]{2,}", " ", t).strip()
     return t
 
@@ -144,6 +231,44 @@ def _http_json(url: str, payload: Dict[str, Any], headers: Dict[str, str], timeo
     req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **headers}, method="POST")
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read(), dict(resp.headers.items())
+
+
+def _synth_google_translate_tts(text: str, out_path: Path) -> bool:
+    """Zero-API-key genuine Google Telugu TTS engine (translate.googleapis.com/translate_tts)."""
+    chunks = chunk_telugu_text(text, max_len=165)
+    if not chunks:
+        return False
+    ffmpeg = shutil.which("ffmpeg")
+    parts: List[Path] = []
+    with tempfile.TemporaryDirectory(prefix="mik_gtts_") as tmpdir:
+        tmp = Path(tmpdir)
+        for idx, ch in enumerate(chunks):
+            q = urllib.parse.quote(ch)
+            url = f"https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=te&q={q}"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            try:
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    mp3_bytes = resp.read()
+            except Exception:
+                return False
+            if len(mp3_bytes) < 200:
+                return False
+            p = tmp / f"chunk_{idx:03d}.mp3"
+            p.write_bytes(mp3_bytes)
+            parts.append(p)
+        if len(parts) == 1:
+            shutil.copyfile(parts[0], out_path)
+            return True
+        if ffmpeg:
+            lst = tmp / "concat.txt"
+            lst.write_text("\n".join(f"file '{p}'" for p in parts), encoding="utf-8")
+            subprocess.run([ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out_path)], capture_output=True, timeout=30)
+            return out_path.exists() and out_path.stat().st_size > 200
+        # Raw MP3 byte concatenation fallback
+        with open(out_path, "wb") as out_f:
+            for p in parts:
+                out_f.write(p.read_bytes())
+        return out_path.exists() and out_path.stat().st_size > 200
 
 
 def _synth_edge(text: str, voice: Dict[str, Any], dsp: Dict[str, float], out_path: Path) -> bool:
@@ -326,6 +451,11 @@ def synthesize_request(payload: Dict[str, Any]) -> Tuple[bytes, str, Dict[str, A
             raw_audio = tmp / "raw.mp3"
             if _synth_edge(text, voice, dsp, raw_audio):
                 engine_used = f"edge-tts:{voice['providerHints']['edge']}"
+
+        if not engine_used and requested in ("auto", "google-web", "google-telugu"):
+            raw_audio = tmp / "raw_gtts.mp3"
+            if _synth_google_translate_tts(text, raw_audio):
+                engine_used = "google-telugu-tts"
 
         if not engine_used:
             raw_audio = tmp / "raw.wav"

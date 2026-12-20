@@ -30,6 +30,8 @@
 
   /**
    * Normalizes Telugu text for smooth, pause-free dialogue flow.
+   * Uses MIK_TELUGU_LEXICON for number-to-Telugu-words, Tenglish loanword conversion,
+   * and Andhra sandhi cleanup when available.
    */
   function normalizeTeluguFlow(rawText, options = {}) {
     const flowMode = options.flowMode !== false; // default ON: seamless flow without pauses
@@ -38,10 +40,16 @@
     let text = String(rawText || '').trim();
     if (!text) return '';
 
-    // Expand common abbreviations into spoken Telugu words
-    COMMON_ABBREVIATIONS.forEach(([pattern, replacement]) => {
-      text = text.replace(pattern, replacement);
-    });
+    // Deep Telugu understanding: convert Tenglish/numbers/abbreviations/sandhi
+    if (global.MIK_TELUGU_LEXICON) {
+      text = global.MIK_TELUGU_LEXICON.prepareTeluguSpeech(text, {
+        convertTenglish: options.convertTenglish !== false
+      });
+    } else {
+      COMMON_ABBREVIATIONS.forEach(([pattern, replacement]) => {
+        text = text.replace(pattern, replacement);
+      });
+    }
 
     // Collapse ellipses, double dashes, repeated punctuation that trigger long silences
     text = text.replace(/\.{2,}|…+/g, flowMode ? ' ' : ', ');
@@ -53,14 +61,13 @@
     // In strict zero-pause flow mode, strip inner commas/periods between short clauses
     if (flowMode && pauseMs <= 60) {
       text = text.replace(/[,;]/g, ' ');
-      // Keep sentence-final ? or ! for proper Telugu intonation, collapse internal periods
       text = text.replace(/\.(?=\s+\S)/g, ' ');
     } else if (flowMode && pauseMs <= 180) {
       text = text.replace(/[,;]/g, ' ');
     }
 
-    // Normalize whitespace & Telugu ZWJ artifacts
-    text = text.replace(/\u200B/g, '');
+    // Normalize whitespace & invisible artifacts
+    text = text.replace(/\u200B|\uFEFF/g, '');
     text = text.replace(/[ \t]{2,}/g, ' ').trim();
     return text;
   }

@@ -90,8 +90,47 @@ def test_rest_api() -> None:
         httpd.server_close()
 
 
+def test_telugu_engine() -> None:
+    out = subprocess.run(
+        [
+            "node", "-e",
+            """
+            const L = require('./js/telugu-lexicon.js');
+            const stats = L.analyzeTeluguScript('అమ్మా ఈరోజు నేను స్కూల్‌కి వెళ్లాను');
+            if (stats.purity !== 100 || stats.aksharas < 10 || stats.ottulu < 2) {
+              throw new Error('Bad Telugu analysis: ' + JSON.stringify(stats));
+            }
+            const conv = L.prepareTeluguSpeech('emme ee roj nen shool kai vellaan');
+            if (!conv.includes('అమ్మా') || !conv.includes('స్కూల్') || !conv.includes('వెళ్లాను')) {
+              throw new Error('Bad Tenglish conversion: ' + conv);
+            }
+            const nums = L.normalizeNumbersToTelugu('₹500 6:30 25');
+            if (!nums.includes('ఐదు వందల రూపాయలు') || !nums.includes('ఆరున్నరకు') || !nums.includes('ఇరవై ఐదు')) {
+              throw new Error('Bad number conversion: ' + nums);
+            }
+            if (L.LITERATURE_LIBRARY.length < 8) {
+              throw new Error('Literature library too small');
+            }
+            console.log('JS Telugu engine ok:', JSON.stringify({ conv, nums, purity: stats.purity, lit: L.LITERATURE_LIBRARY.length }));
+            """
+        ],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+    )
+    assert out.returncode == 0, f"Telugu engine test failed: {out.stderr} {out.stdout}"
+    print(f"[PASS] {out.stdout.strip()}")
+
+    import server as mik_server
+    py_conv = mik_server.normalize_telugu_flow("emme ee roj nen shool kai vellaan ₹500")
+    assert "అమ్మా" in py_conv and "స్కూల్" in py_conv and "ఐదు వందల రూపాయలు" in py_conv, f"Bad Python Telugu norm: {py_conv}"
+    chunks = mik_server.chunk_telugu_text("అమ్మా " * 60, max_len=165)
+    assert len(chunks) >= 2 and all(len(c) <= 165 for c in chunks)
+    print(f"[PASS] Python Telugu normalization & chunking ok ({len(chunks)} chunks)")
+
+
 def test_deb() -> None:
-    deb = ROOT / "dist" / "mik-voice-studio_1.1.0_all.deb"
+    deb = ROOT / "dist" / "mik-voice-studio_1.2.0_all.deb"
     assert deb.exists() and deb.stat().st_size > 10000, f"Missing or tiny .deb: {deb}"
     info = subprocess.run(["dpkg-deb", "--info", str(deb)], capture_output=True, text=True)
     assert info.returncode == 0 and "Package: mik-voice-studio" in info.stdout
@@ -105,6 +144,7 @@ def test_deb() -> None:
 if __name__ == "__main__":
     test_manifest()
     test_syntax()
+    test_telugu_engine()
     test_rest_api()
     test_deb()
     print("\nALL MIK VOICE STUDIO CHECKS PASSED.")
